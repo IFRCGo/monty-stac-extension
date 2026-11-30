@@ -2,6 +2,16 @@
 
 EM-DAT is a global database on natural and technological disasters, containing essential core data on the occurrence and effects of more than 22,000 disasters in the world, from 1900 to the present day. The database is compiled from various sources, including UN agencies, non-governmental organizations, insurance companies, research institutes, and press agencies. The main objective of the database is to serve the purposes of humanitarian action at national and international levels. It is maintained by the Centre for Research on the Epidemiology of Disasters (CRED) at the School of Public Health of the Université catholique de Louvain (UCLouvain) in Brussels, Belgium.
 
+## Scope
+
+This document maps one EM-DAT record (one `DisNo.`) to one [event item](#event-item), one [hazard item](#hazard-item) and zero to six [impact items](#impact-item).
+
+- **Mapped:** the EM-DAT classification keys that have a code in the [Hazard Type Mapping](#hazard-type-mapping) of the transformer.
+- **Not mapped now:** 13 keys have an UNDRR 2025 code in the [taxonomy](../../taxonomy.md#cross-classification-mapping), but the transformer has no mapping for them. A record with one of these keys gives no item. See [Known limits](#known-limits), item 1.
+  `nat-bio-epi-bac`, `nat-bio-epi-fun`, `nat-bio-epi-par`, `nat-bio-epi-pri`, `nat-bio-epi-vir`, `nat-bio-inf-gra`, `nat-bio-inf-inf`, `nat-bio-inf-loc`, `nat-bio-inf-wor`, `nat-ext-spa-ene`, `tec-ind-gas-gas`, `tec-ind-oil-oil`, `tec-ind-poi-poi`
+- **Not mapped:** 5 keys have no UNDRR 2025 code in the taxonomy: `nat-bio-ani-ani`, `nat-geo-mmd-roc`, `nat-hyd-mmw-roc`, `nat-hyd-mmw-sub`, `tec-mis-mis-mis`.
+- **Columns not mapped:** `Associated Types`, `Historic` (see [Known limits](#known-limits)), and the impact columns listed in [Impact Field Mapping](#impact-field-mapping).
+
 ## Collection: `emdat-events`
 
 A STAC collection hold all the EM-DAT events. An example of the EM-DAT collection is [here](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-events/emdat-events.json).
@@ -201,8 +211,8 @@ The hazard item is a copy of the [event item](#event-item). It has the same geom
 | [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id) | DisNo. | `emdat-hazard-` + the disaster number: `emdat-hazard-2024-0796-ESP` |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `emdat-hazards` | The collection for EM-DAT hazards |
 | roles | Generated | `["source", "hazard"]` |
-| [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes) | Classification Key | Only the UNDRR-ISC 2025 code of the [Hazard Type Mapping](#hazard-type-mapping): `["MH0600"]`. The event item has the three codes |
-| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_value | Magnitude | The magnitude of the disaster: `56.0`. When EM-DAT gives no magnitude, the value is `-1` |
+| [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes) | Classification Key | Only the UNDRR-ISC 2025 code of the [Hazard Type Mapping](#hazard-type-mapping): `["MH0600"]`. The event item has the three codes. This will change: see [Decisions (resolved)](#decisions-resolved), item 4 |
+| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_value | Magnitude | The magnitude of the disaster: `56.0`. When EM-DAT gives no magnitude, or a magnitude of `0`, the value is `-1`. See [Known limits](#known-limits), item 6 |
 | [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_unit | Magnitude Scale | The unit of the magnitude: `Km2`. When EM-DAT gives no scale, the value is `emdat` |
 | [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).estimate_type | Generated | Always `primary` |
 
@@ -242,3 +252,25 @@ The transformer does not map the other impact columns of EM-DAT: the reconstruct
 > **Total Damage.** EM-DAT gives this column in thousands of US dollars. The transformer multiplies the value by 1000 and writes it in `USD`. The example disaster has `11000000` in EM-DAT, and the item has `value: 11000000000` with `unit: USD`.
 >
 > **No. Affected and Total Affected.** In EM-DAT, No. Affected is the number of people who need immediate assistance, and Total Affected is the sum of No. Injured, No. Affected and No. Homeless. The two columns thus give two types: `affected_direct` and `affected_total`. Do not add the two values.
+
+## Known limits
+
+These questions are open. Each one has an issue.
+
+| # | Limit | Issue |
+| --- | ----- | ----- |
+| 1 | 13 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see [Scope](#scope)). A record with one of these keys fails, and the transformer only writes a warning to the log. The [source template](../SOURCE_TEMPLATE.md) asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243), [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
+| 2 | 5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0503 Dzud, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243) |
+| 3 | The hazard item has only the UNDRR 2025 code. EM-DAT subtypes that share a code (forest fire and land fire → EN0205) are then the same on the hazard item | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
+| 4 | `Associated Types` is not mapped. EM-DAT gives secondary hazards "cascading from or co-occurring" with the main type for about 14% of the records (EM-DAT documentation). A flood with a landslide is found only as a flood. The model has a rule for multi-hazard events, and this mapping does not apply it yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#246](https://github.com/IFRCGo/monty-stac-extension/issues/246) |
+| 5 | `Historic` is not kept. EM-DAT marks records before 2000 as historic and "of lesser quality". An item does not show this. It will go to a common quality field of the spec, which is not designed yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#245](https://github.com/IFRCGo/monty-stac-extension/issues/245) |
+| 6 | An unknown magnitude is written as `severity_value: -1` with the unit `emdat`. A reader can take `-1` as a real value. A magnitude of `0` also becomes `-1` | [#244](https://github.com/IFRCGo/monty-stac-extension/issues/244) |
+
+## Decisions (resolved)
+
+| # | Decision | Resolution |
+| --- | -------- | ---------- |
+| 1 | Which hazard codes the event item has | The UNDRR 2025 code of the crosswalk, with the EM-DAT classification key and the GLIDE code ([pystac-monty#114](https://github.com/IFRCGo/pystac-monty/issues/114)). The UNDRR code is the precise profile, and the EM-DAT and GLIDE codes are the family key ([#94](https://github.com/IFRCGo/monty-stac-extension/issues/94)) |
+| 2 | EM-DAT subtypes that UNDRR 2025 does not separate (forest fire, land fire and general wildfire → EN0205) | Keep one UNDRR code. The EM-DAT key next to it keeps the subtype ([#94](https://github.com/IFRCGo/monty-stac-extension/issues/94)) |
+| 3 | The title, the impact units and the type of No. Affected | As described in [Event Item](#event-item) and [Impact Item](#impact-item) ([pystac-monty#305](https://github.com/IFRCGo/pystac-monty/pull/305)) |
+| 4 | Which hazard codes the hazard item has | The same codes as the event item: one UNDRR 2025 code, at most one GLIDE code and at most one EM-DAT code. Decided on 2026-11-30, not implemented yet ([pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309)). Until then, the transformer writes only the UNDRR code, as [Hazard Item](#hazard-item) shows |
