@@ -1298,6 +1298,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#observed-hazards-only-temporary-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observed hazards only (temporary rule)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1496,6 +1507,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#observed-hazards-only-temporary-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observed hazards only (temporary rule)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1639,8 +1661,10 @@
 (<code>pystac_monty/sources/pdc.py</code>). Each statement about the items was checked by a run of that
 transformer on the upstream fixtures in
 <a href="https://github.com/IFRCGo/pystac-monty/tree/b831436a02deedbee6effaf5a3d1a1d76ddd3000/tests/data/pdc"><code>tests/data/pdc/</code></a>
-(hazard <code>313159</code>, a landslide in Peru), and on variants of them: no exposure data, two snapshots,
-two countries and an unknown hazard type.</p>
+(hazard <code>313159</code>, a landslide warning in Peru), and on variants of them: no exposure data, two snapshots,
+two countries and an unknown hazard type. The examples and the sample data of this repository use
+hazard <code>352320</code>, an observed volcano in Mexico, because the transformer now makes no item for a
+warning (see <a href="#observed-hazards-only-temporary-rule">Observed hazards only</a>).</p>
 <h2 id="collection-pdc-events">Collection: <code>pdc-events</code></h2>
 <p>A STAC collection hold all the PDC events.</p>
 <ul>
@@ -1656,14 +1680,121 @@ two countries and an unknown hazard type.</p>
 </ul>
 <p>The three PDC collections (<code>pdc-events</code>, <code>pdc-hazards</code>, <code>pdc-impacts</code>) are marked private
 (<a href="https://github.com/IFRCGo/monty-stac-extension/pull/195">#195</a>), because of this license.</p>
-<p>Examples: the transformer output for the upstream fixture, with the <code>self</code>, <code>collection</code> and
+<p>Examples: the transformer output for the sample data of this folder, with the <code>self</code>, <code>collection</code> and
 <code>related</code> links changed to point into this repository, and only two of the 19 impact items:</p>
 <ul>
-<li>Event: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-events/pdc-event-f2762e72-5169-487e-a3fa-30e21fc55893-313159.json">pdc-event-f2762e72-5169-487e-a3fa-30e21fc55893-313159.json</a></li>
-<li>Hazard: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-hazards/pdc-hazard-f2762e72-5169-487e-a3fa-30e21fc55893-313159.json">pdc-hazard-f2762e72-5169-487e-a3fa-30e21fc55893-313159.json</a></li>
-<li>Impact, total population: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-f2762e72-5169-487e-a3fa-30e21fc55893-313159-1738897884777-1-population-total-PER-0.json">pdc-impact-…-population-total-PER-0.json</a></li>
-<li>Impact, capital: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-f2762e72-5169-487e-a3fa-30e21fc55893-313159-1738897884777-1-capital-total-PER-0.json">pdc-impact-…-capital-total-PER-0.json</a></li>
+<li>Event: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-events/pdc-event-62006159-a6da-45d8-b739-8d0940876fa1-352320.json">pdc-event-62006159-a6da-45d8-b739-8d0940876fa1-352320.json</a></li>
+<li>Hazard: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-hazards/pdc-hazard-62006159-a6da-45d8-b739-8d0940876fa1-352320.json">pdc-hazard-62006159-a6da-45d8-b739-8d0940876fa1-352320.json</a></li>
+<li>Impact, total population: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0.json">pdc-impact-…-population-total-MEX-0.json</a></li>
+<li>Impact, capital: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-capital-total-MEX-0.json">pdc-impact-…-capital-total-MEX-0.json</a></li>
 </ul>
+<p>The fixture is in this folder, as sample data: the hazard record
+<a href="352320-hazard_data.json">352320-hazard_data.json</a> and the exposure snapshot
+<a href="352320-exposure_detail.json">352320-exposure_detail.json</a>. The bundle
+<a href="352320-bundle.json">352320-bundle.json</a> names the two files for the batch exporter <code>pdc</code>.
+<code>scripts/check_example_drift.py</code> runs the transformer on the bundle and compares the result with
+the four examples.</p>
+<h2 id="observed-hazards-only-temporary-rule">Observed hazards only (temporary rule)</h2>
+<p>PDC publishes two kinds of hazard record with the same fields:</p>
+<ul>
+<li>an <strong>observed hazard</strong>: the hazard occurred, or an instrument or a person detected or reported it
+  (an earthquake, a fire that a satellite detected, volcanic activity that was reported);</li>
+<li>a <strong>warning</strong>: an agency or a model says that a hazard is expected or possible (a flood watch, a
+  fire weather statement, a landslide warning from a model, a tropical cyclone forecast).</li>
+</ul>
+<p>Monty has no field that says "this is a forecast", and no class for exposure
+(<a href="https://github.com/IFRCGo/monty-stac-extension/discussions/110">Discussion #110</a>,
+<a href="https://github.com/IFRCGo/monty-stac-extension/discussions/168">Discussion #168</a>). Before this rule,
+the transformer wrote a warning as an observed event and hazard. So, as a temporary rule, <strong>the
+transformer makes items only for an observed hazard</strong>. A warning gives no item. The decision, the
+evidence and the evaluation are in <a href="https://github.com/IFRCGo/monty-stac-extension/issues/232">#232</a>.</p>
+<p>No PDC field tells the two kinds apart: <code>severity_ID</code> is a threat level (<code>WARNING</code> means "imminent or
+occurring"), and <code>category_ID</code> and <code>status</code> are the same for the two. The transformer reads the
+<strong>first sentence of <code>description</code></strong>, which PDC writes from one template for each product:</p>
+<table>
+<thead>
+<tr>
+<th>First sentence (pattern)</th>
+<th>Example</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>has occurred</code></td>
+<td>"An earthquake with a magnitude of 5.5 … has occurred …, as reported by … USGS"</td>
+<td>observed</td>
+</tr>
+<tr>
+<td><code>has been detected</code></td>
+<td>"A Potential Large and/or Intense Wildfire has been detected for …"</td>
+<td>observed</td>
+</tr>
+<tr>
+<td><code>reports … activity</code></td>
+<td>"National Interagency Fire Center (NIFC) reports Wildfire activity for …"</td>
+<td>observed</td>
+</tr>
+<tr>
+<td><code>has been reported</code>, <code>have been reported</code></td>
+<td>"Volcanic activity has been reported for Popocatepetl in Mexico, by …"</td>
+<td>observed</td>
+</tr>
+<tr>
+<td>issuer <code>National Bushfire Extents</code></td>
+<td>"Geoscience Australia National Bushfire Extents (NRT) has issued a Wildfire warning" (the mapped extent of an active fire)</td>
+<td>observed</td>
+</tr>
+<tr>
+<td><code>forecast has been issued</code></td>
+<td>"A tropical cyclone forecast has been issued by National Hurricane Center (NHC) …"</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>has been indicated by</code></td>
+<td>"A Landslide Warning has been indicated by the Landslide Hazard Assessment Model (LHASA) …"</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>has issued</code>, <code>have issued</code></td>
+<td>"NWS Miami FL has issued a FA Watch for …"</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>was issued</code>, <code>were issued</code>, <code>has been issued</code>, <code>have been issued</code></td>
+<td>"A Mekong River Commission (MRC) Riverine Flood Warning was issued for …"</td>
+<td>warning</td>
+</tr>
+<tr>
+<td>no pattern</td>
+<td></td>
+<td>unknown</td>
+</tr>
+</tbody>
+</table>
+<p>The patterns are tried in this order, so the observed patterns come first. One more check uses the
+dates: when <code>start_Date</code> is after <code>create_Date</code>, the status is <code>warning</code>. The reverse is not a sign
+of an observed hazard, because most warnings start on the day of their creation.</p>
+<p>Only the status <code>observed</code> gives items. A <code>warning</code> or an <code>unknown</code> record is skipped, and the
+transform summary counts it in <code>skipped_rows</code> (not in <code>failed_rows</code>). An <code>unknown</code> record also gives a
+warning in the log, so a new PDC template shows as a count that rises.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Limits of this rule.</strong></p>
+<ul>
+<li>It reads text templates. PDC can change them.</li>
+<li>The patterns come from 197 records of four hazard types (flood, wildfire, earthquake, tropical
+  cyclone), one landslide and one volcano. On these records, no warning is kept as observed. One
+  observed record and 10 records that are both observed and forecast are skipped: 7 flood warnings
+  where flooding already occurs, 2 tropical cyclones (an observed position and a forecast) and 1
+  fire weather statement.</li>
+<li>Most floods and all tropical cyclones of PDC give no item with this rule.</li>
+<li>Most observed wildfire records are satellite heat detections that PDC calls "potential". The
+  heat can come from an industrial source or from agricultural burning.</li>
+<li>The population and capital figures of an observed hazard are still exposure from a model, not
+  observed impacts (see <a href="#impact-detail">Impact Detail</a>).</li>
+</ul>
+</div>
 <h2 id="data-flow">Data flow</h2>
 <p>The ETL (<a href="https://github.com/IFRCGo/montandon-etl">montandon-etl</a>, <code>apps/etl/etl_tasks/pdc.py</code> and
 <code>apps/etl/extraction/sources/pdc/extract.py</code>) uses these PDC Sentry endpoints:</p>
@@ -1702,7 +1833,7 @@ content as the one before it is not sent again to the transformer.</p>
 <tr>
 <td>Event</td>
 <td>1</td>
-<td>Always, when <code>type_ID</code> is in the <a href="#hazard-type-mapping">Hazard Type Mapping</a></td>
+<td>When the hazard is <a href="#observed-hazards-only-temporary-rule">observed</a> and <code>type_ID</code> is in the <a href="#hazard-type-mapping">Hazard Type Mapping</a></td>
 </tr>
 <tr>
 <td>Hazard</td>
@@ -1716,7 +1847,7 @@ content as the one before it is not sent again to the transformer.</p>
 </tr>
 </tbody>
 </table>
-<p>For the upstream fixture (one snapshot, one <code>totalByAdmin</code> row), the transformer makes 21 items: the
+<p>For the sample data (one snapshot, one <code>totalByAdmin</code> row), the transformer makes 21 items: the
 event, the hazard and 19 impact items. With a second snapshot that has three <code>totalByAdmin</code> rows,
 it makes 78 items: the event, the hazard, 19 impact items for the first snapshot and 57 for the
 second.</p>
@@ -1733,7 +1864,7 @@ second.</p>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id">id</a></td>
 <td><code>uuid</code>, <code>hazard_ID</code></td>
-<td><code>pdc-event-{uuid}-{hazard_ID}</code>, e.g. <code>pdc-event-f2762e72-5169-487e-a3fa-30e21fc55893-313159</code>. The id does not change when a new snapshot comes</td>
+<td><code>pdc-event-{uuid}-{hazard_ID}</code>, e.g. <code>pdc-event-62006159-a6da-45d8-b739-8d0940876fa1-352320</code>. The id does not change when a new snapshot comes</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#geometry">geometry</a></td>
@@ -1771,11 +1902,6 @@ second.</p>
 <td>HTML converted to Markdown. <code>NA</code> when it is empty</td>
 </tr>
 <tr>
-<td><code>category_id</code></td>
-<td><code>category_ID</code></td>
-<td>Copied, e.g. <code>EVENT</code>. This property is not declared by the Monty schema</td>
-</tr>
-<tr>
 <td>roles</td>
 <td>Fixed</td>
 <td><code>["source", "event"]</code></td>
@@ -1798,17 +1924,17 @@ second.</p>
 <tr>
 <td><a href="https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json#monty:src_event_id">monty:src_event_id</a></td>
 <td><code>hazard_ID</code></td>
-<td>e.g. <code>313159</code></td>
+<td>e.g. <code>352320</code></td>
 </tr>
 <tr>
 <td><a href="https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json#monty:corr_id">monty:corr_id</a></td>
 <td>Generated</td>
-<td>Generated following the <a href="../../correlation_identifier/">event correlation</a> convention, with the first country code, e.g. <code>20250207-PER-720514-GH0300-1-GCDB</code></td>
+<td>Generated following the <a href="../../correlation_identifier/">event correlation</a> convention, with the first country code, e.g. <code>20250627-MEX-979608-GH0201-1-GCDB</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">keywords</a></td>
 <td>Derived</td>
-<td>The hazard keywords, then the <code>admin0</code> names of <code>totalByCountry</code> of all the snapshots, with no duplicates, e.g. <code>["Geological", "Gravitational Mass Movement (Landslide)", "Ground Failure", "Peru"]</code>. Without exposure data, no country name</td>
+<td>The hazard keywords, then the <code>admin0</code> names of <code>totalByCountry</code> of all the snapshots, with no duplicates, e.g. <code>["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico"]</code>. Without exposure data, no country name</td>
 </tr>
 <tr>
 <td><code>Maps</code> asset</td>
@@ -1916,15 +2042,6 @@ second.</p>
 <td>Flooding (chapeau)</td>
 </tr>
 <tr>
-<td>High Surf</td>
-<td><code>HIGHSURF</code></td>
-<td>OT</td>
-<td>nat-hyd-wav-wav</td>
-<td><strong>MH0702</strong></td>
-<td>MH-MARINE</td>
-<td>Wave Action</td>
-</tr>
-<tr>
 <td>High Wind</td>
 <td><code>HIGHWIND</code></td>
 <td>VW</td>
@@ -1941,15 +2058,6 @@ second.</p>
 <td><strong>GH0300</strong></td>
 <td>GEO-GFAIL</td>
 <td>Gravitational Mass Movement</td>
-</tr>
-<tr>
-<td>Marine</td>
-<td><code>MARINE</code></td>
-<td>OT</td>
-<td>nat-hyd-wav-wav</td>
-<td><strong>MH0700</strong></td>
-<td>MH-MARINE</td>
-<td>Marine-related (chapeau)</td>
 </tr>
 <tr>
 <td>Severe Weather</td>
@@ -2025,7 +2133,7 @@ second.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Geopolitical &amp; Technological Hazards:</strong></p>
+<p><strong>Geopolitical Hazards:</strong></p>
 <table>
 <thead>
 <tr>
@@ -2040,102 +2148,100 @@ second.</p>
 </thead>
 <tbody>
 <tr>
-<td>Accident</td>
-<td><code>ACCIDENT</code></td>
-<td>AC</td>
-<td>tec-mis-col-col</td>
-<td><strong>TL0200</strong></td>
-<td>TECH-STRFAIL</td>
-<td>Structural Failure (chapeau)</td>
-</tr>
-<tr>
 <td>Active Shooter</td>
 <td><code>ACTIVESHOOTER</code></td>
 <td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0201</strong></td>
-<td>SOC-CONF</td>
-<td>Armed Conflict</td>
+<td></td>
+<td><strong>SO0301</strong></td>
+<td>SOC-BEH</td>
+<td>Violence</td>
 </tr>
 <tr>
 <td>Civil Unrest</td>
 <td><code>CIVILUNREST</code></td>
-<td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0202</strong></td>
+<td>CE</td>
+<td></td>
+<td><strong>SO0103</strong></td>
 <td>SOC-CONF</td>
 <td>Civil Unrest</td>
 </tr>
 <tr>
-<td>Combat</td>
-<td><code>COMBAT</code></td>
-<td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0201</strong></td>
-<td>SOC-CONF</td>
-<td>Armed Conflict</td>
-</tr>
-<tr>
-<td>Cyber</td>
-<td><code>CYBER</code></td>
-<td>OT</td>
-<td>N/A</td>
-<td><strong>TL0601</strong></td>
-<td>TECH-CYBER</td>
-<td>Cyber Incidents</td>
-</tr>
-<tr>
-<td>Man Made</td>
-<td><code>MANMADE</code></td>
-<td>OT</td>
-<td>tec-tec-tec-tec</td>
-<td><strong>TL0000</strong></td>
-<td>TECH</td>
-<td>Technological (general)</td>
-</tr>
-<tr>
-<td>Occurrence</td>
-<td><code>OCCURRENCE</code></td>
-<td>OT</td>
-<td>N/A</td>
-<td><strong>OT0000</strong></td>
-<td>OTHER</td>
-<td>Other/Unspecified</td>
-</tr>
-<tr>
 <td>Political Conflict</td>
 <td><code>POLITICALCONFLICT</code></td>
-<td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0201</strong></td>
+<td>CE</td>
+<td></td>
+<td><strong>SO0103</strong></td>
 <td>SOC-CONF</td>
-<td>Armed Conflict</td>
+<td>Civil Unrest (nearest code)</td>
 </tr>
 <tr>
 <td>Terrorism</td>
 <td><code>TERRORISM</code></td>
 <td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0203</strong></td>
-<td>SOC-CONF</td>
-<td>Terrorism</td>
-</tr>
-<tr>
-<td>Weapons</td>
-<td><code>WEAPONS</code></td>
-<td>OT</td>
-<td>soc-soc-vio-vio</td>
-<td><strong>SO0201</strong></td>
-<td>SOC-CONF</td>
-<td>Armed Conflict</td>
+<td></td>
+<td><strong>SO0301</strong></td>
+<td>SOC-BEH</td>
+<td>Violence</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>All three classification codes (GLIDE, EM-DAT, UNDRR-ISC 2025) should be included in the <code>monty:hazard_codes</code> array for maximum interoperability. A type with no EM-DAT code (<code>CYBER</code>, <code>OCCURRENCE</code>) gets only two codes. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
+<p>The codes of a type come from one row of the <a href="../../taxonomy/#cross-classification-mapping">Cross-Classification Mapping</a>. The four geopolitical types have no EM-DAT code in that table, so they get only two codes. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
 <p><strong>Extreme Temperature:</strong> the transformer always uses <code>MH0501</code> (Heatwave) and <code>HT</code>, also for a cold event. The correct codes for a cold event are <code>MH0502</code> and <code>CW</code>. PDC gives no field that tells heat from cold, so this is not fixed yet.</p>
 <p><strong>Unknown <code>type_ID</code>:</strong> the transformer logs a warning, makes no item for the hazard, and counts the hazard as a failed row.</p>
+<p><strong>Types with no UNDRR-ISC 2025 code:</strong> the transformer makes no item for the eight types below, logs a warning, and counts the hazard as a failed row. A hazard item must have one UNDRR-ISC 2025 code, and the 2025 profiles have no code at the granularity that PDC states for these types. A specific code would add precision that PDC does not give (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>).</p>
+<table>
+<thead>
+<tr>
+<th>PDC Type</th>
+<th><code>type_ID</code></th>
+<th>Why no code fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accident</td>
+<td><code>ACCIDENT</code></td>
+<td>General accident. The Technological type has no general code.</td>
+</tr>
+<tr>
+<td>Combat</td>
+<td><code>COMBAT</code></td>
+<td>The type does not say if the conflict is international (<code>SO0101</code>) or not (<code>SO0102</code>).</td>
+</tr>
+<tr>
+<td>Cyber</td>
+<td><code>CYBER</code></td>
+<td>The Cyberhazards cluster has seven specific codes and no general code.</td>
+</tr>
+<tr>
+<td>High Surf</td>
+<td><code>HIGHSURF</code></td>
+<td>The 2025 profiles have no code for wave action.</td>
+</tr>
+<tr>
+<td>Man Made</td>
+<td><code>MANMADE</code></td>
+<td>General man-made hazard. The Technological type has no general code.</td>
+</tr>
+<tr>
+<td>Marine</td>
+<td><code>MARINE</code></td>
+<td>The Marine-related cluster has no general code.</td>
+</tr>
+<tr>
+<td>Occurrence</td>
+<td><code>OCCURRENCE</code></td>
+<td>The type has no hazard meaning.</td>
+</tr>
+<tr>
+<td>Weapons</td>
+<td><code>WEAPONS</code></td>
+<td>The type does not say which weapon or which use.</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Scope decision — <code>HIGHWIND</code> (<a href="https://github.com/IFRCGo/pystac-monty/issues/196">pystac-monty#196</a>):</strong> PDC issues <code>HighWind</code> from NWS High Wind Warnings/Advisories — sustained wind of 40 mph (35 kt) or more for 1 hour or more, or gusts of 58 mph (50 kt) or more, when no tropical cyclone or thunderstorm is present. This is a general wind event, not a Beaufort-scale term. So it maps to <strong>MH0301 (Wind)</strong>, not <strong>MH0303 (Gale)</strong>. This choice follows the existing GLIDE↔EM-DAT↔UNDRR crosswalk in <a href="../../taxonomy/#complete-2025-hazard-list">taxonomy.md</a> (<code>VW</code> → <code>nat-met-sto-sto</code> → <code>MH0301</code>).</p>
 </div>
 <h2 id="hazard-item">Hazard Item</h2>
@@ -2231,6 +2337,16 @@ snapshots have the same timestamp, the transformer keeps the last one.</p>
 <td><code>["source", "impact"]</code></td>
 </tr>
 <tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">title</a></td>
+<td>Generated</td>
+<td>The title of the event, then the title text of the <a href="#impact-detail">impact field</a>, then the place of the row in parentheses (<code>admin2</code>, <code>admin1</code>, <code>country</code>, when they have a value): <code>Volcano - Popocatepetl, Mexico - Total population (MEX)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">keywords</a></td>
+<td>Generated</td>
+<td>The keywords of the event, then the label of the impact type and the label of the exposure category from the <a href="../../taxonomy/#impact">taxonomy</a>: <code>["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico", "Total Affected", "People (All Demographics)"]</code></td>
+</tr>
+<tr>
 <td><a href="https://github.com/IFRCGo/monty-stac-extension#montycountry_codes">monty:country_codes</a></td>
 <td><code>totalByAdmin[].country</code></td>
 <td>The country of the row. One code</td>
@@ -2247,27 +2363,28 @@ snapshots have the same timestamp, the transformer keeps the last one.</p>
 </tr>
 </tbody>
 </table>
-<p>The geometry (the hazard point), <code>monty:hazard_codes</code> (all three codes), <code>monty:corr_id</code>, keywords
-and assets are the same as the event. So the keywords of an impact item can name other countries
-than its <code>monty:country_codes</code>.</p>
+<p>The geometry (the hazard point), <code>monty:hazard_codes</code> (all three codes), <code>monty:corr_id</code> and the
+assets are the same as the event. The first keywords are those of the event, so the keywords of an
+impact item can name other countries than its <code>monty:country_codes</code>.</p>
 <p>The parts of the impact id:</p>
 <ul>
 <li><code>{timestamp_ms}</code>: the snapshot <code>timestamp</code> in milliseconds. PDC sends milliseconds or seconds
-  with decimals (<code>1738897884.7774327</code> in the fixture). A value below 10¹¹ is read as seconds.</li>
+  with decimals (<code>1751032040.9863468</code> in the fixture). A value below 10¹¹ is read as seconds.</li>
 <li><code>{episode}</code>: always <code>1</code>.</li>
 <li><code>{group}-{field}</code>: the impact field, e.g. <code>population-total0_4</code>, <code>capital-total</code>.</li>
 <li><code>{admin}</code>: the <code>country</code> of the row, then <code>admin1</code> and <code>admin2</code> when they have a value, in
   lowercase ASCII (<code>San Martín</code> → <code>san-martin</code>), then <code>-0</code>. When a row has the same
   <code>country</code>/<code>admin1</code>/<code>admin2</code> as a row before it, <code>-0</code> becomes the row index (<code>-1</code>, <code>-2</code>, …).</li>
 </ul>
-<p>Example: <code>pdc-impact-f2762e72-5169-487e-a3fa-30e21fc55893-313159-1738897884777-1-population-total-PER-0</code>.</p>
+<p>Example: <code>pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0</code>.</p>
 <h3 id="impact-detail">Impact Detail</h3>
 <p>Each impact field is read from <code>totalByAdmin[].{group}.{field}.value</code>. <code>estimate_type</code> is always
-<code>primary</code>. <code>unit</code> is not set.</p>
+<code>modelled</code>. <code>unit</code> is <code>count</code> for the 18 people and asset counts. <code>capital.total</code> has no <code>unit</code>.</p>
 <table>
 <thead>
 <tr>
 <th><code>{group}.{field}</code></th>
+<th>Title text</th>
 <th>category</th>
 <th>type</th>
 </tr>
@@ -2275,108 +2392,133 @@ than its <code>monty:country_codes</code>.</p>
 <tbody>
 <tr>
 <td><code>population.total0_4</code></td>
+<td>Population aged 0 to 4</td>
 <td><code>children_0_4</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total5_9</code></td>
+<td>Population aged 5 to 9</td>
 <td><code>children_5_9</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total10_14</code></td>
+<td>Population aged 10 to 14</td>
 <td><code>children_10_14</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total15_19</code></td>
+<td>Population aged 15 to 19</td>
 <td><code>children_15_19</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total20_24</code></td>
+<td>Population aged 20 to 24</td>
 <td><code>adult_20_24</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total25_29</code></td>
+<td>Population aged 25 to 29</td>
 <td><code>adult_25_29</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total30_34</code></td>
+<td>Population aged 30 to 34</td>
 <td><code>adult_30_34</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total35_39</code></td>
+<td>Population aged 35 to 39</td>
 <td><code>adult_35_39</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total40_44</code></td>
+<td>Population aged 40 to 44</td>
 <td><code>adult_40_44</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total45_49</code></td>
+<td>Population aged 45 to 49</td>
 <td><code>adult_45_49</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total50_54</code></td>
+<td>Population aged 50 to 54</td>
 <td><code>adult_50_54</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total55_59</code></td>
+<td>Population aged 55 to 59</td>
 <td><code>adult_55_59</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total60_64</code></td>
+<td>Population aged 60 to 64</td>
 <td><code>adult_60_64</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total65_Plus</code></td>
+<td>Population aged 65 and over</td>
 <td><code>elderly</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.total</code></td>
+<td>Total population</td>
 <td><code>people</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>population.households</code></td>
+<td>Households</td>
 <td><code>households</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>capital.total</code></td>
+<td>Total capital</td>
 <td><code>global_currency</code></td>
 <td><code>cost</code></td>
 </tr>
 <tr>
 <td><code>capital.school</code></td>
+<td>School capital</td>
 <td><code>schools</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 <tr>
 <td><code>capital.hospital</code></td>
+<td>Hospital capital</td>
 <td><code>hospitals</code></td>
-<td><code>affected_total</code></td>
+<td><code>potentially_affected</code></td>
 </tr>
 </tbody>
 </table>
-<p>For the fixture, <code>capital.total</code> gives <code>{"category": "global_currency", "type": "cost", "value": 21096514700.0, "estimate_type": "primary"}</code>.</p>
+<p>For the fixture, <code>capital.total</code> gives <code>{"category": "global_currency", "type": "cost", "value": 39725685500.0, "estimate_type": "modelled"}</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>These values are PDC <strong>exposure</strong> estimates: the people and the assets in the hazard area. They are
-not observed impacts. The <code>capital.total</code> value is in USD, but the item has no <code>unit</code>. How Monty
-represents exposure is open in <a href="https://github.com/IFRCGo/monty-stac-extension/issues/169">#169</a>
-and <a href="https://github.com/IFRCGo/monty-stac-extension/discussions/110">Discussion #110</a>.</p>
+<p>These values are PDC <strong>exposure</strong> estimates from a model: the people and the assets in the hazard
+area. They are not observed impacts, and for a warning they describe an area where the hazard can
+still occur. Until Monty has a class for exposure and a forecast qualifier
+(<a href="https://github.com/IFRCGo/monty-stac-extension/issues/169">#169</a>,
+<a href="https://github.com/IFRCGo/monty-stac-extension/discussions/110">Discussion #110</a>), the items say
+this with two existing values: <code>estimate_type</code> is <code>modelled</code>, and the type of the people and
+asset counts is <code>potentially_affected</code>. GDACS uses the same two values for its exposure figures.
+Do not add these values to observed impacts. The <code>capital.total</code> value is the replacement value
+of the assets in the area, in USD; its type stays <code>cost</code>. The payload does not name the currency,
+so the item has no <code>unit</code>.</p>
 </div>
 <h2 id="limitations-and-exclusions">Limitations and exclusions</h2>
 <ul>
@@ -2388,8 +2530,10 @@ and <a href="https://github.com/IFRCGo/monty-stac-extension/discussions/110">Dis
   offered targeted exports of its historical database on request.</li>
 <li><strong>Unchanged snapshots.</strong> The ETL does not send a snapshot that has the same content as the one
   before it, so such a snapshot gives no impact item.</li>
+<li><strong>Warnings.</strong> A hazard that is not observed gives no item (see
+  <a href="#observed-hazards-only-temporary-rule">Observed hazards only</a>).</li>
 <li><strong>Unknown hazard types.</strong> A <code>type_ID</code> that is not in the <a href="#hazard-type-mapping">Hazard Type Mapping</a>
-  gives no item.</li>
+  gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.</li>
 <li><strong>Fields not mapped.</strong> A <code>totalByAdmin</code> row has more fields than the 19 in <a href="#impact-detail">Impact Detail</a>.
   These are not mapped: the other <code>population</code> groups (<code>total0_14</code>, <code>total15_64</code>, <code>total65_69</code> to
   <code>total95_99</code>, <code>total100AndOver</code>, <code>vulnerable</code>, <code>vulnerable0_14</code>, <code>vulnerable15_64</code>,
