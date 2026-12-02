@@ -1063,6 +1063,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collection-emdat-events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1141,8 +1152,69 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#hazard-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hazard Item
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact Item
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Impact Item">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#impact-field-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact Field Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions (resolved)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1441,6 +1513,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collection-emdat-events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1519,8 +1602,69 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#hazard-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hazard Item
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact Item
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Impact Item">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#impact-field-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impact Field Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions (resolved)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1546,6 +1690,15 @@
 
 <h1 id="em-dat">EM-DAT</h1>
 <p>EM-DAT is a global database on natural and technological disasters, containing essential core data on the occurrence and effects of more than 22,000 disasters in the world, from 1900 to the present day. The database is compiled from various sources, including UN agencies, non-governmental organizations, insurance companies, research institutes, and press agencies. The main objective of the database is to serve the purposes of humanitarian action at national and international levels. It is maintained by the Centre for Research on the Epidemiology of Disasters (CRED) at the School of Public Health of the Université catholique de Louvain (UCLouvain) in Brussels, Belgium.</p>
+<h2 id="scope">Scope</h2>
+<p>This document maps one EM-DAT record (one <code>DisNo.</code>) to one <a href="#event-item">event item</a>, one <a href="#hazard-item">hazard item</a> and zero to six <a href="#impact-item">impact items</a>.</p>
+<ul>
+<li><strong>Mapped:</strong> the EM-DAT classification keys that have a code in the <a href="#hazard-type-mapping">Hazard Type Mapping</a> of the transformer.</li>
+<li><strong>Not mapped now:</strong> 13 keys have an UNDRR 2025 code in the <a href="../../taxonomy/#cross-classification-mapping">taxonomy</a>, but the transformer has no mapping for them. A record with one of these keys gives no item. See <a href="#known-limits">Known limits</a>, item 1.
+  <code>nat-bio-epi-bac</code>, <code>nat-bio-epi-fun</code>, <code>nat-bio-epi-par</code>, <code>nat-bio-epi-pri</code>, <code>nat-bio-epi-vir</code>, <code>nat-bio-inf-gra</code>, <code>nat-bio-inf-inf</code>, <code>nat-bio-inf-loc</code>, <code>nat-bio-inf-wor</code>, <code>nat-ext-spa-ene</code>, <code>tec-ind-gas-gas</code>, <code>tec-ind-oil-oil</code>, <code>tec-ind-poi-poi</code></li>
+<li><strong>Not mapped:</strong> 5 keys have no UNDRR 2025 code in the taxonomy: <code>nat-bio-ani-ani</code>, <code>nat-geo-mmd-roc</code>, <code>nat-hyd-mmw-roc</code>, <code>nat-hyd-mmw-sub</code>, <code>tec-mis-mis-mis</code>.</li>
+<li><strong>Columns not mapped:</strong> <code>Associated Types</code>, <code>Historic</code> (see <a href="#known-limits">Known limits</a>), and the impact columns listed in <a href="#impact-field-mapping">Impact Field Mapping</a>.</li>
+</ul>
 <h2 id="collection-emdat-events">Collection: <code>emdat-events</code></h2>
 <p>A STAC collection hold all the EM-DAT events. An example of the EM-DAT collection is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-events/emdat-events.json">here</a>.</p>
 <ul>
@@ -1669,7 +1822,7 @@ Include historical events in the results (they are by default excluded unless th
 <h3 id="event-item">Event Item</h3>
 <p>A <a href="https://doc.emdat.be/docs/data-structure-and-content/general-definitions-and-concepts/">EM-DAT disaster</a> will <strong>ALWAYS</strong> produce an <a href="https://github.com/IFRCGo/monty-stac-extension#event"><strong>event STAC item</strong></a> as in the example for the <a href="public_emdat_custom_request_2025-01-13_4cf1ccf1-9f6e-41a3-9aec-0a19903febae.xlsx">flood in Spain from 27 Oct 2024 04 Nov 2024</a>.</p>
 <ul>
-<li>The source events is the output of the <a href="https://public.emdat.be/data"><code>data</code></a> API endpoint. The example is <a href="public_emdat_custom_request_2025-01-13_4cf1ccf1-9f6e-41a3-9aec-0a19903febae.xlsx">public_emdat_custom_request_2025-01-13_4cf1ccf1-9f6e-41a3-9aec-0a19903febae.xlsx</a> and the STAC item is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-events/2024-0796-ESP.json">emdat-events/2024-0796-ESP.json</a>.</li>
+<li>The source events is the output of the <a href="https://public.emdat.be/data"><code>data</code></a> API endpoint. The example is <a href="public_emdat_custom_request_2025-01-13_4cf1ccf1-9f6e-41a3-9aec-0a19903febae.xlsx">public_emdat_custom_request_2025-01-13_4cf1ccf1-9f6e-41a3-9aec-0a19903febae.xlsx</a> and the STAC item is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-events/emdat-event-2024-0796-ESP.json">emdat-events/emdat-event-2024-0796-ESP.json</a>.</li>
 </ul>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -1688,7 +1841,7 @@ Include historical events in the results (they are by default excluded unless th
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id">id</a></td>
 <td>DisNo.</td>
-<td>Unique identifier for the event</td>
+<td><code>emdat-event-</code> + the disaster number: <code>emdat-event-2024-0796-ESP</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#bbox">bbox</a></td>
@@ -1707,18 +1860,18 @@ Include historical events in the results (they are by default excluded unless th
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">title</a></td>
-<td>Event Name</td>
-<td>Name of the disaster. Not always available</td>
+<td>Event Name, or Disaster Subtype + Country; then Start Month + Start Year</td>
+<td>The Event Name when EM-DAT gives one, then the month and year of the start: <code>Hurricane 'Milton' of October 2024</code>. Most records have no name. The title is then the disaster subtype and the country, with the same date: <code>Flood (General) in Spain of October 2024</code>. It uses the disaster type when there is no subtype, and only the year when there is no start month</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">description</a></td>
-<td>properties.description<br/>properties.htmldescription</td>
-<td>Description of the event. HTML description should be privileged over plain text description and translated to markdown</td>
+<td>Disaster Type, Disaster Subtype, Location, Country, Start Month, Start Year</td>
+<td>A generated text: <code>&lt;type&gt; (&lt;subtype&gt;) in &lt;location&gt;, &lt;country&gt; of &lt;month&gt; &lt;year&gt;</code>. The subtype is shown only when it is different from the type. EM-DAT has no description field</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">keywords</a></td>
 <td>Derived from Classification Key and Country</td>
-<td>The hazard keywords of <code>monty:hazard_codes</code> in alphabetical order, then the country name from the <code>Country</code> field (not the ISO3 code), with no duplicates: <code>["Flooding", "Meteorological &amp; Hydrological", "Water-related", "Spain"]</code>. The hazard and impact items of the event have the same list</td>
+<td>The hazard keywords of <code>monty:hazard_codes</code> in alphabetical order, then the country name from the <code>Country</code> field (not the ISO3 code), with no duplicates: <code>["Flooding", "Meteorological &amp; Hydrological", "Water-related", "Spain"]</code>. The hazard item of the event has the same list. An <a href="#impact-item">impact item</a> adds two keywords</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time">datetime</a></td>
@@ -1752,8 +1905,8 @@ Include historical events in the results (they are by default excluded unless th
 </tr>
 <tr>
 <td><a href="https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json#monty:src_event_id">monty:src_event_id</a></td>
-<td>Source event ID</td>
-<td>Unique identifier of the event</td>
+<td>DisNo.</td>
+<td>The full disaster number: <code>2024-0796-ESP</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/stac-extensions/processing">processing:version</a></td>
@@ -1877,6 +2030,256 @@ Include historical events in the results (they are by default excluded unless th
 <p>All three classification codes (GLIDE, EM-DAT, UNDRR-ISC 2025) should be included in the <code>monty:hazard_codes</code> array for maximum interoperability. The complete mapping table with all EM-DAT disaster types is available in the <a href="../../taxonomy/#cross-classification-mapping">taxonomy cross-classification mapping</a>. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
 </div>
 <p>This mapping enables standardized hazard categorization while preserving EM-DAT's original classification in the source properties.</p>
+<h3 id="hazard-item">Hazard Item</h3>
+<p>An EM-DAT disaster <strong>ALWAYS</strong> produces one <a href="https://github.com/IFRCGo/monty-stac-extension#hazard"><strong>hazard STAC item</strong></a> with its event item. The example is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-hazards/emdat-hazard-2024-0796-ESP.json">emdat-hazards/emdat-hazard-2024-0796-ESP.json</a>.</p>
+<p>The hazard item is a copy of the <a href="#event-item">event item</a>. It has the same geometry, dates, title, description, keywords, country codes and correlation identifier. These fields are different:</p>
+<table>
+<thead>
+<tr>
+<th>STAC field</th>
+<th>EM-DAT column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id">id</a></td>
+<td>DisNo.</td>
+<td><code>emdat-hazard-</code> + the disaster number: <code>emdat-hazard-2024-0796-ESP</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection">collection</a></td>
+<td><code>emdat-hazards</code></td>
+<td>The collection for EM-DAT hazards</td>
+</tr>
+<tr>
+<td>roles</td>
+<td>Generated</td>
+<td><code>["source", "hazard"]</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes">monty:hazard_codes</a></td>
+<td>Classification Key</td>
+<td>Only the UNDRR-ISC 2025 code of the <a href="#hazard-type-mapping">Hazard Type Mapping</a>: <code>["MH0600"]</code>. The event item has the three codes. This will change: see <a href="#decisions-resolved">Decisions (resolved)</a>, item 4</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail">monty:hazard_detail</a>.severity_value</td>
+<td>Magnitude</td>
+<td>The magnitude of the disaster: <code>56.0</code>. When EM-DAT gives no magnitude, or a magnitude of <code>0</code>, the value is <code>-1</code>. See <a href="#known-limits">Known limits</a>, item 6</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail">monty:hazard_detail</a>.severity_unit</td>
+<td>Magnitude Scale</td>
+<td>The unit of the magnitude: <code>Km2</code>. When EM-DAT gives no scale, the value is <code>emdat</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail">monty:hazard_detail</a>.estimate_type</td>
+<td>Generated</td>
+<td>Always <code>primary</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact-item">Impact Item</h3>
+<p>An EM-DAT disaster produces one <a href="https://github.com/IFRCGo/monty-stac-extension#impact"><strong>impact STAC item</strong></a> for each impact column that has a value higher than 0. A disaster can thus have from zero to six impact items. The example disaster has four: <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-impacts/emdat-impact-2024-0796-ESP-total_deaths.json">total_deaths</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-impacts/emdat-impact-2024-0796-ESP-no_affected.json">no_affected</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-impacts/emdat-impact-2024-0796-ESP-total_affected.json">total_affected</a> and <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-impacts/emdat-impact-2024-0796-ESP-total_dam.json">total_dam</a>.</p>
+<p>The impact item is a copy of the <a href="#event-item">event item</a>, with the three hazard codes. These fields are different:</p>
+<table>
+<thead>
+<tr>
+<th>STAC field</th>
+<th>EM-DAT column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id">id</a></td>
+<td>DisNo.</td>
+<td><code>emdat-impact-</code> + the disaster number + <code>-</code> + the field name of the <a href="#impact-field-mapping">Impact Field Mapping</a>: <code>emdat-impact-2024-0796-ESP-total_deaths</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection">collection</a></td>
+<td><code>emdat-impacts</code></td>
+<td>The collection for EM-DAT impacts</td>
+</tr>
+<tr>
+<td>roles</td>
+<td>Generated</td>
+<td><code>["source", "impact"]</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">title</a></td>
+<td>Generated</td>
+<td>The title of the event item + <code>-</code> + the title text of the <a href="#impact-field-mapping">Impact Field Mapping</a>: <code>Flood (General) in Spain of October 2024 - Total deaths</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">keywords</a></td>
+<td>Generated</td>
+<td>The keywords of the event item, then the label of the impact type and the label of the exposure category from the <a href="../../taxonomy/#impact">taxonomy</a>: <code>["Flooding", "Meteorological &amp; Hydrological", "Water-related", "Spain", "Death", "People (All Demographics)"]</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail">monty:impact_detail</a>.category</td>
+<td>Generated</td>
+<td>See the <a href="#impact-field-mapping">Impact Field Mapping</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail">monty:impact_detail</a>.type</td>
+<td>Generated</td>
+<td>See the <a href="#impact-field-mapping">Impact Field Mapping</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail">monty:impact_detail</a>.value</td>
+<td>The impact column</td>
+<td>The value of the column. Total Damage is multiplied by 1000</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail">monty:impact_detail</a>.unit</td>
+<td>Generated</td>
+<td><code>count</code> for the people columns, <code>USD</code> for Total Damage</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail">monty:impact_detail</a>.estimate_type</td>
+<td>Generated</td>
+<td>Always <code>primary</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="impact-field-mapping">Impact Field Mapping</h4>
+<table>
+<thead>
+<tr>
+<th>EM-DAT column</th>
+<th>Field name (in the id)</th>
+<th>Title text</th>
+<th>Category</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Deaths</td>
+<td><code>total_deaths</code></td>
+<td>Total deaths</td>
+<td><code>people</code></td>
+<td><code>death</code></td>
+</tr>
+<tr>
+<td>No. Injured</td>
+<td><code>no_injured</code></td>
+<td>Injured</td>
+<td><code>people</code></td>
+<td><code>injured</code></td>
+</tr>
+<tr>
+<td>No. Affected</td>
+<td><code>no_affected</code></td>
+<td>Affected</td>
+<td><code>people</code></td>
+<td><code>affected_direct</code></td>
+</tr>
+<tr>
+<td>No. Homeless</td>
+<td><code>no_homeless</code></td>
+<td>Homeless</td>
+<td><code>people</code></td>
+<td><code>displaced_total</code></td>
+</tr>
+<tr>
+<td>Total Affected</td>
+<td><code>total_affected</code></td>
+<td>Total affected</td>
+<td><code>people</code></td>
+<td><code>affected_total</code></td>
+</tr>
+<tr>
+<td>Total Damage ('000 US$)</td>
+<td><code>total_dam</code></td>
+<td>Total damage</td>
+<td><code>global_currency</code></td>
+<td><code>cost</code></td>
+</tr>
+</tbody>
+</table>
+<p>The transformer does not map the other impact columns of EM-DAT: the reconstruction costs, the insured damage, and the adjusted values.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Total Damage.</strong> EM-DAT gives this column in thousands of US dollars. The transformer multiplies the value by 1000 and writes it in <code>USD</code>. The example disaster has <code>11000000</code> in EM-DAT, and the item has <code>value: 11000000000</code> with <code>unit: USD</code>.</p>
+<p><strong>No. Affected and Total Affected.</strong> In EM-DAT, No. Affected is the number of people who need immediate assistance, and Total Affected is the sum of No. Injured, No. Affected and No. Homeless. The two columns thus give two types: <code>affected_direct</code> and <code>affected_total</code>. Do not add the two values.</p>
+</div>
+<h2 id="known-limits">Known limits</h2>
+<p>These questions are open. Each one has an issue.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Limit</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>13 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see <a href="#scope">Scope</a>). A record with one of these keys fails, and the transformer only writes a warning to the log. The <a href="../SOURCE_TEMPLATE/">source template</a> asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/243">#243</a>, <a href="https://github.com/IFRCGo/pystac-monty/issues/309">pystac-monty#309</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0503 Dzud, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/243">#243</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The hazard item has only the UNDRR 2025 code. EM-DAT subtypes that share a code (forest fire and land fire → EN0205) are then the same on the hazard item</td>
+<td><a href="https://github.com/IFRCGo/pystac-monty/issues/309">pystac-monty#309</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Associated Types</code> is not mapped. EM-DAT gives secondary hazards "cascading from or co-occurring" with the main type for about 14% of the records (EM-DAT documentation). A flood with a landslide is found only as a flood. The model has a rule for multi-hazard events, and this mapping does not apply it yet</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/247">#247</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/246">#246</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Historic</code> is not kept. EM-DAT marks records before 2000 as historic and "of lesser quality". An item does not show this. It will go to a common quality field of the spec, which is not designed yet</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/247">#247</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/245">#245</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>An unknown magnitude is written as <code>severity_value: -1</code> with the unit <code>emdat</code>. A reader can take <code>-1</code> as a real value. A magnitude of <code>0</code> also becomes <code>-1</code></td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/244">#244</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="decisions-resolved">Decisions (resolved)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Which hazard codes the event item has</td>
+<td>The UNDRR 2025 code of the crosswalk, with the EM-DAT classification key and the GLIDE code (<a href="https://github.com/IFRCGo/pystac-monty/issues/114">pystac-monty#114</a>). The UNDRR code is the precise profile, and the EM-DAT and GLIDE codes are the family key (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/94">#94</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>EM-DAT subtypes that UNDRR 2025 does not separate (forest fire, land fire and general wildfire → EN0205)</td>
+<td>Keep one UNDRR code. The EM-DAT key next to it keeps the subtype (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/94">#94</a>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The title, the impact units and the type of No. Affected</td>
+<td>As described in <a href="#event-item">Event Item</a> and <a href="#impact-item">Impact Item</a> (<a href="https://github.com/IFRCGo/pystac-monty/pull/305">pystac-monty#305</a>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Which hazard codes the hazard item has</td>
+<td>The same codes as the event item: one UNDRR 2025 code, at most one GLIDE code and at most one EM-DAT code. Decided on 2026-11-30, not implemented yet (<a href="https://github.com/IFRCGo/pystac-monty/issues/309">pystac-monty#309</a>). Until then, the transformer writes only the UNDRR code, as <a href="#hazard-item">Hazard Item</a> shows</td>
+</tr>
+</tbody>
+</table>
 
 
 
