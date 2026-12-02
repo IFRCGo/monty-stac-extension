@@ -18,6 +18,8 @@ The first step in the process is to normalize the Monty model.
 This is done by converting the Monty model into a format that is easier to work with and compliant with the STAC specifications model.
 The normalized model must keep all the information from the Monty model and cover the applications intented that will use the eoAPI risk data.
 
+A source-specific property must keep one JSON type across a collection. Use `null` or omit the property for unknown values, never placeholder strings such as `"-"` or `""`: the STAC GeoParquet export infers one Arrow type per column, and a property that holds a number in one item and a string in another makes the export fail.
+
 ### Data Overview
 
 The Monty model is based on **Event** data type that consititutes the core of the model.
