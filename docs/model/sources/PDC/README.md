@@ -220,16 +220,18 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 >
 > **Types with no UNDRR-ISC 2025 code:** the transformer makes no item for the eight types below, logs a warning, and counts the hazard as a failed row. A hazard item must have one UNDRR-ISC 2025 code, and the 2025 profiles have no code at the granularity that PDC states for these types. A specific code would add precision that PDC does not give ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296)).
 >
-> | PDC Type   | `type_ID`    | Why no code fits                                                                      |
-> | ---------- | ------------ | ------------------------------------------------------------------------------------- |
-> | Accident   | `ACCIDENT`   | General accident. The Technological type has no general code.                         |
-> | Combat     | `COMBAT`     | The type does not say if the conflict is international (`SO0101`) or not (`SO0102`).  |
-> | Cyber      | `CYBER`      | The Cyberhazards cluster has seven specific codes and no general code.                |
-> | High Surf  | `HIGHSURF`   | The 2025 profiles have no code for wave action.                                       |
-> | Man Made   | `MANMADE`    | General man-made hazard. The Technological type has no general code.                  |
-> | Marine     | `MARINE`     | The Marine-related cluster has no general code.                                       |
-> | Occurrence | `OCCURRENCE` | The type has no hazard meaning.                                                       |
-> | Weapons    | `WEAPONS`    | The type does not say which weapon or which use.                                      |
+> | PDC Type   | `type_ID`    | Hazards in PDC | Old code (before [#227](https://github.com/IFRCGo/monty-stac-extension/pull/227)) | Why the old code was wrong            | Why no code fits                                                                      |
+> | ---------- | ------------ | -------------: | ------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
+> | Accident   | `ACCIDENT`   |          5,476 | `TL0200`                                                                        | Not in any version of the taxonomy    | General accident. The Technological type has no general code.                         |
+> | Combat     | `COMBAT`     |         22,760 | `SO0201`                                                                        | `SO0201` is Explosive Ordnance        | The type does not say if the conflict is international (`SO0101`) or not (`SO0102`).  |
+> | Cyber      | `CYBER`      |          1,694 | `TL0601`                                                                        | `TL0601` is Radioactive Waste         | The Cyberhazards cluster has seven specific codes and no general code.                |
+> | High Surf  | `HIGHSURF`   |          2,689 | `MH0702`                                                                        | `MH0702` is Seiche                    | The 2025 profiles have no code for wave action.                                       |
+> | Man Made   | `MANMADE`    |            226 | `TL0000`                                                                        | Not in any version of the taxonomy    | General man-made hazard. The Technological type has no general code.                  |
+> | Marine     | `MARINE`     |          4,807 | `MH0700`                                                                        | Not in any version of the taxonomy    | The Marine-related cluster has no general code.                                       |
+> | Occurrence | `OCCURRENCE` |             34 | `OT0000`                                                                        | Not in any version of the taxonomy    | The type has no hazard meaning.                                                       |
+> | Weapons    | `WEAPONS`    |             31 | `SO0201`                                                                        | `SO0201` is Explosive Ordnance        | The type does not say which weapon or which use.                                      |
+>
+> The eight types are 37,717 of the 546,722 hazards that PDC lists, about 7%. Combat is 60% of them. The counts are PDC's totals for all time, from the `get_hazards_count_all` service, as [posted in #227](https://github.com/IFRCGo/monty-stac-extension/pull/227#issuecomment-7335459747) on 2 December 2026. They include warnings, which give no item under the [observed hazards rule](#observed-hazards-only-temporary-rule), so the number of items lost is smaller. PDC also lists three types that are not in the mapping and so give no item: `EQUIPMENT` (75), `INCIDENT` (391) and `UNIT` (267). A later rule that reads the PDC name and description could give some of these hazards a specific code ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296)); this is not scheduled.
 >
 > **Scope decision — `HIGHWIND` ([pystac-monty#196](https://github.com/IFRCGo/pystac-monty/issues/196)):** PDC issues `HighWind` from NWS High Wind Warnings/Advisories — sustained wind of 40 mph (35 kt) or more for 1 hour or more, or gusts of 58 mph (50 kt) or more, when no tropical cyclone or thunderstorm is present. This is a general wind event, not a Beaufort-scale term. So it maps to **MH0301 (Wind)**, not **MH0303 (Gale)**. This choice follows the existing GLIDE↔EM-DAT↔UNDRR crosswalk in [taxonomy.md](../../taxonomy.md#complete-2025-hazard-list) (`VW` → `nat-met-sto-sto` → `MH0301`).
 
