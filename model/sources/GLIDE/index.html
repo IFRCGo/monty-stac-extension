@@ -1768,6 +1768,11 @@
 <td>Unique identifier of the event</td>
 </tr>
 <tr>
+<td>magnitude</td>
+<td>magnitude</td>
+<td>GLIDE <code>magnitude</code> parsed to a number. Omitted when blank (e.g. <code>" "</code>) or not numeric (e.g. <code>"Category 4"</code>). Never a string</td>
+</tr>
+<tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md">asset.report</a></td>
 <td><code>https://www.glidenumber.net/glide/public/search/details.jsp?glide=</code> + docid</td>
 <td>Asset with the link to the GDACS report</td>
@@ -1861,6 +1866,11 @@
 <td>Unique identifier of the event</td>
 </tr>
 <tr>
+<td>magnitude</td>
+<td>magnitude</td>
+<td>GLIDE <code>magnitude</code> parsed to a number. Omitted when blank (e.g. <code>" "</code>) or not numeric (e.g. <code>"Category 4"</code>). Never a string</td>
+</tr>
+<tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md">asset.report</a></td>
 <td><code>https://www.glidenumber.net/glide/public/search/details.jsp?glide=</code> + docid</td>
 <td>Asset with the link to the GDACS report</td>
@@ -1948,7 +1958,7 @@
 <tr>
 <td>severity_value</td>
 <td>magnitude</td>
-<td>Magnitude of the event</td>
+<td>The parsed magnitude, or <code>-1</code> when it is missing or 0</td>
 </tr>
 </tbody>
 </table>

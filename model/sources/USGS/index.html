@@ -2186,8 +2186,8 @@ matching on <code>corr_id</code>.</p>
 </tr>
 <tr>
 <td>eq:depth</td>
-<td>properties.depth</td>
-<td>Depth of the earthquake in kilometers</td>
+<td><code>products.shakemap[0].properties.depth</code>, else <code>geometry.coordinates[2]</code> (hypocentre depth, km)</td>
+<td>Depth of the earthquake in kilometers. Always a number; omitted when neither is available (never a placeholder like <code>-</code>)</td>
 </tr>
 <tr>
 <td>eq:status</td>

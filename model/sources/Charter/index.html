@@ -1143,7 +1143,13 @@ assets, the imagery extensions (<code>eo:</code> / <code>sar:</code> / <code>sat
    <code>disaster:</code> v1.0.0 declaration to
    <a href="#the-terradue-disaster-extension">v1.1.0</a> (lowercase <code>disaster:class</code>,
    plural <code>disaster:types</code> / <code>disaster:regions</code>), set <code>stac_version</code>, drop
-   null/internal bookkeeping fields, and repair anything that fails STAC validation.</li>
+   null/internal bookkeeping fields, and repair anything that fails STAC validation.
+   It also normalises:</li>
+<li><code>sat:absolute_orbit</code> / <code>sat:relative_orbit</code> are cast to integers, as the
+     sat extension requires (upstream sometimes sends strings like <code>"43044"</code>);
+     values that can't be cast are dropped.</li>
+<li>The Terradue asset field <code>s_expressions</code> is always a list: a single string
+     is wrapped in a list, and an empty string is removed.</li>
 <li><strong>Add the Montandon specifics</strong> — the <code>monty</code> extension plus <code>monty:corr_id</code>,
    <code>monty:country_codes</code>, <code>monty:hazard_codes</code>, <code>monty:response_detail</code>, the
    <code>event</code> / <code>hazard</code> / <code>response</code> <code>roles</code>, the Monty <code>id</code> and <code>collection</code>, and
