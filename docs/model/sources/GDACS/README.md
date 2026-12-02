@@ -2,6 +2,41 @@
 
 GDACS is a cooperation framework between the United Nations, the European Commission and disaster managers worldwide to improve alerts, information exchange and coordination in the first phase after major sudden-onset disasters.
 
+## Selection and acceptance
+
+This is a retrospective assessment
+([stage 0 of the methodology](../METHODOLOGY.md#stage-0-source-selection-and-acceptance)).
+GDACS was in Montandon before stage 0 existed. The rationale column gives the
+evidence that this document and the source manifest already hold. The scores and
+the decision are empty: the Core Technical Partners give them.
+
+| Assessment details | Entry |
+|--------------------|-------|
+| Source / product | GDACS event feed: events, episodes, alert levels and impact estimates, from the `gdacsapi` endpoints in [Data](#data) |
+| Provider and source URL | European Commission - Joint Research Centre (JRC), <https://www.gdacs.org> |
+| Intended use and users (operational, analytical, research) | To be completed by the reviewers |
+| Proposed collections / data types | `gdacs-events` (event), `gdacs-hazards` (hazard), `gdacs-impacts` (impact) |
+| Coverage period and status (ongoing / time-bound / discontinued) | Ongoing. This document does not record the start date of the archive |
+| Assessment date | Draft of 2026-12-02 (retrospective) |
+
+| Dimension | Score | Rationale and limitations |
+|-----------|-------|---------------------------|
+| Humanitarian relevance | To be scored | GDACS exists to improve alerts, information exchange and coordination in the first phase after major sudden-onset disasters. The users of the GDACS data in Montandon are not recorded here. |
+| Added value | To be scored | One feed for seven event types (FL, EQ, TC, TS, VO, DR, WF). An alert level (`Green`, `Orange`, `Red`) for each episode ([Hazard Detail](#hazard-detail)). Exact identifiers of the same event in GLIDE and USGS, given by the provider ([Cross-references](#cross-references)). Modelled population exposure for TC and WF. |
+| Credibility and transparency | To be scored | GDACS is a cooperation framework of the United Nations and the European Commission. It publishes the model behind the alert level of each event type (see the links in the [hazard mapping](#mapping-from-gdacs-event-type-to-hazard-profile)). |
+| Fitness for intended use | To be scored | Limits: no structured impact figures for EQ, DR, TS and VO ([Event types without an impact mapping](#event-types-without-an-impact-mapping)). The `impacts[]` figures are modelled exposure, not observed losses ([Decision: exposure is not impact](#decision-exposure-is-not-impact)). The GLIDE number is set on a minority of events ([Cross-references](#cross-references)). This document has no measurement of timeliness. |
+| Responsible use | To be scored | [`sources.yml`](../sources.yml) records the license as "MIT License". The reviewers must confirm that this license applies to the data, not only to software. The figures in the fixtures are counts for an event or an area. |
+| Sustainability | To be scored | Status: ongoing. The API endpoints in this document need no key. The methods are public (see "Credibility and transparency"). |
+| Fit with the Monty model | To be scored | GDACS supplies events, hazards and impacts. It supplies no response data. Six event types map to one UNDRR-ISC 2025 code each ([hazard mapping](#mapping-from-gdacs-event-type-to-hazard-profile)). Known limits: the hazard mapping table has no row for WF (the `gdacs-events` collection example lists `EN0205` for it). Monty has no exposure class, thus `potentially_affected` carries the exposure figures as a compromise. Monty cannot mark an estimate as a forecast ([Open questions](#open-questions-raised-by-this-mapping)). |
+
+| Acceptance record | Agreement |
+|-------------------|-----------|
+| Decision | Pending |
+| Reason for the decision | |
+| Agreed uses and conditions | |
+| Reviewers and approving authority | |
+| Decision date and next review | |
+
 ## Collection: `gdacs-events`
 
 A STAC collection hold all the GDACS events. An example of the GDACS collection is [here](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/gdacs-events/gdacs-events.json).

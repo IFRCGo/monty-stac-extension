@@ -41,6 +41,47 @@ TODO: one-paragraph description.
 -->
 > **Scope / conversion principle:** TODO.
 
+## Selection and acceptance
+
+<!--
+  Stage 0 of METHODOLOGY.md: why Montandon takes this source, and who agreed.
+  Persons fill in the scores and the decision. One assessment for each product:
+  if the provider supplies products with different answers, repeat the three
+  tables for each one.
+  - Each score needs a rationale. Scores: 1 to 5, N/A (give the reason), or
+    Not assessed (the evidence is not sufficient). See the scoring guide in
+    METHODOLOGY.md. No sum and no average decides the acceptance.
+  - "Fit with the Monty model" needs a first look only. Record each part that
+    does not fit as a known limit; do not fill it with an approximate code.
+-->
+
+| Assessment details | Entry |
+|--------------------|-------|
+| Source / product | TODO |
+| Provider and source URL | TODO |
+| Intended use and users (operational, analytical, research) | TODO |
+| Proposed collections / data types | TODO |
+| Coverage period and status (ongoing / time-bound / discontinued) | TODO |
+| Assessment date | TODO |
+
+| Dimension | Score | Rationale and limitations |
+|-----------|-------|---------------------------|
+| Humanitarian relevance | TODO | TODO |
+| Added value | TODO | TODO |
+| Credibility and transparency | TODO | TODO |
+| Fitness for intended use | TODO | TODO |
+| Responsible use | TODO | TODO |
+| Sustainability | TODO | TODO |
+| Fit with the Monty model | TODO | TODO |
+
+| Acceptance record | Agreement |
+|-------------------|-----------|
+| Decision | Accept in principle / Accept with conditions / Defer / Decline |
+| Reason for the decision | TODO |
+| Agreed uses and conditions | TODO |
+| Reviewers and approving authority | TODO |
+| Decision date and next review | TODO |
+
 ## Collections
 
 <!--
