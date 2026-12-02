@@ -2196,6 +2196,9 @@ second.</p>
 <tr>
 <th>PDC Type</th>
 <th><code>type_ID</code></th>
+<th style="text-align: right;">Hazards in PDC</th>
+<th>Old code (before <a href="https://github.com/IFRCGo/monty-stac-extension/pull/227">#227</a>)</th>
+<th>Why the old code was wrong</th>
 <th>Why no code fits</th>
 </tr>
 </thead>
@@ -2203,45 +2206,70 @@ second.</p>
 <tr>
 <td>Accident</td>
 <td><code>ACCIDENT</code></td>
+<td style="text-align: right;">5,476</td>
+<td><code>TL0200</code></td>
+<td>Not in any version of the taxonomy</td>
 <td>General accident. The Technological type has no general code.</td>
 </tr>
 <tr>
 <td>Combat</td>
 <td><code>COMBAT</code></td>
+<td style="text-align: right;">22,760</td>
+<td><code>SO0201</code></td>
+<td><code>SO0201</code> is Explosive Ordnance</td>
 <td>The type does not say if the conflict is international (<code>SO0101</code>) or not (<code>SO0102</code>).</td>
 </tr>
 <tr>
 <td>Cyber</td>
 <td><code>CYBER</code></td>
+<td style="text-align: right;">1,694</td>
+<td><code>TL0601</code></td>
+<td><code>TL0601</code> is Radioactive Waste</td>
 <td>The Cyberhazards cluster has seven specific codes and no general code.</td>
 </tr>
 <tr>
 <td>High Surf</td>
 <td><code>HIGHSURF</code></td>
+<td style="text-align: right;">2,689</td>
+<td><code>MH0702</code></td>
+<td><code>MH0702</code> is Seiche</td>
 <td>The 2025 profiles have no code for wave action.</td>
 </tr>
 <tr>
 <td>Man Made</td>
 <td><code>MANMADE</code></td>
+<td style="text-align: right;">226</td>
+<td><code>TL0000</code></td>
+<td>Not in any version of the taxonomy</td>
 <td>General man-made hazard. The Technological type has no general code.</td>
 </tr>
 <tr>
 <td>Marine</td>
 <td><code>MARINE</code></td>
+<td style="text-align: right;">4,807</td>
+<td><code>MH0700</code></td>
+<td>Not in any version of the taxonomy</td>
 <td>The Marine-related cluster has no general code.</td>
 </tr>
 <tr>
 <td>Occurrence</td>
 <td><code>OCCURRENCE</code></td>
+<td style="text-align: right;">34</td>
+<td><code>OT0000</code></td>
+<td>Not in any version of the taxonomy</td>
 <td>The type has no hazard meaning.</td>
 </tr>
 <tr>
 <td>Weapons</td>
 <td><code>WEAPONS</code></td>
+<td style="text-align: right;">31</td>
+<td><code>SO0201</code></td>
+<td><code>SO0201</code> is Explosive Ordnance</td>
 <td>The type does not say which weapon or which use.</td>
 </tr>
 </tbody>
 </table>
+<p>The eight types are 37,717 of the 546,722 hazards that PDC lists, about 7%. Combat is 60% of them. The counts are PDC's totals for all time, from the <code>get_hazards_count_all</code> service, as <a href="https://github.com/IFRCGo/monty-stac-extension/pull/227#issuecomment-7335459747">posted in #227</a> on 2 December 2026. They include warnings, which give no item under the <a href="#observed-hazards-only-temporary-rule">observed hazards rule</a>, so the number of items lost is smaller. PDC also lists three types that are not in the mapping and so give no item: <code>EQUIPMENT</code> (75), <code>INCIDENT</code> (391) and <code>UNIT</code> (267). A later rule that reads the PDC name and description could give some of these hazards a specific code (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>); this is not scheduled.</p>
 <p><strong>Scope decision — <code>HIGHWIND</code> (<a href="https://github.com/IFRCGo/pystac-monty/issues/196">pystac-monty#196</a>):</strong> PDC issues <code>HighWind</code> from NWS High Wind Warnings/Advisories — sustained wind of 40 mph (35 kt) or more for 1 hour or more, or gusts of 58 mph (50 kt) or more, when no tropical cyclone or thunderstorm is present. This is a general wind event, not a Beaufort-scale term. So it maps to <strong>MH0301 (Wind)</strong>, not <strong>MH0303 (Gale)</strong>. This choice follows the existing GLIDE↔EM-DAT↔UNDRR crosswalk in <a href="../../taxonomy/#complete-2025-hazard-list">taxonomy.md</a> (<code>VW</code> → <code>nat-met-sto-sto</code> → <code>MH0301</code>).</p>
 </div>
 <h2 id="hazard-item">Hazard Item</h2>
