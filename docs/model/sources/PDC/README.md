@@ -44,6 +44,19 @@ The fixture is in this folder, as sample data: the hazard record
 `scripts/check_example_drift.py` runs the transformer on the bundle and compares the result with
 the four examples.
 
+## Real events only
+
+A PDC hazard record has a `category_ID`: `EVENT`, `EXERCISE`, `RESPONSE` or `OTHER`. PDC confirmed
+that only `EVENT` is a real hazard
+([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). **The transformer makes no
+item for a record of another category**, and counts it as skipped. This check comes before the
+observed-only rule below, and it has no switch.
+
+The ETL request has no filter on the category at this time, so the transformer is the safeguard.
+All the records that we examined are `EVENT` (the sample data of this repository, the upstream
+fixtures, and 400 records of a 2025 extraction), so no real record of another category is
+available as a fixture. The transformer test changes the category of a fixture record.
+
 ## Observed hazards only (temporary rule)
 
 PDC publishes two kinds of hazard record with the same fields:
@@ -61,7 +74,11 @@ transformer makes items only for an observed hazard**. A warning gives no item. 
 evidence and the evaluation are in [#232](https://github.com/IFRCGo/monty-stac-extension/issues/232).
 
 No PDC field tells the two kinds apart: `severity_ID` is a threat level (`WARNING` means "imminent or
-occurring"), and `category_ID` and `status` are the same for the two. The transformer reads the
+occurring"), and `category_ID` and `status` are the same for the two. PDC confirmed that the API has
+no field for this, and that `creator` is an internal value that is not a signal. PDC plans a
+certainty field; the rule stays until then
+([#232](https://github.com/IFRCGo/monty-stac-extension/issues/232#issuecomment-7369010083)). The
+`type_ID` of a hazard does not change between updates. The transformer reads the
 **first sentence of `description`**, which PDC writes from one template for each product:
 
 | First sentence (pattern) | Example | Status |
@@ -136,7 +153,7 @@ PDCDataSourceType(
 
 | Item | Number | Condition |
 | --- | --- | --- |
-| Event | 1 | When the hazard is [observed](#observed-hazards-only-temporary-rule) and `type_ID` is in the [Hazard Type Mapping](#hazard-type-mapping) |
+| Event | 1 | When the record is a [real event](#real-events-only), the hazard is [observed](#observed-hazards-only-temporary-rule) and `type_ID` is in the [Hazard Type Mapping](#hazard-type-mapping) |
 | Hazard | 1 | Same as the event |
 | Impact | One per snapshot × [impact field](#impact-detail) × `totalByAdmin` row | Only for a valid snapshot, and only when the field has a value |
 
@@ -154,7 +171,7 @@ second.
 | [bbox](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#bbox) | `longitude`, `latitude` | The bbox of the point |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-events` | |
 | [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date` | Milliseconds since epoch, converted to UTC |
-| [start_datetime, end_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date`, `end_Date` | Milliseconds since epoch, converted to UTC |
+| [start_datetime, end_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date`, `end_Date` | Milliseconds since epoch, converted to UTC. `end_Date` is the time when the hazard expires in the PDC system. It is **not** an observed end of the hazard (see [Limitations](#limitations-and-exclusions)) |
 | [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `hazard_Name` | |
 | [description](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `description` | HTML converted to Markdown. `NA` when it is empty |
 | roles | Fixed | `["source", "event"]` |
@@ -233,6 +250,10 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 >
 > The eight types are 37,717 of the 546,722 hazards that PDC lists, about 7%. Combat is 60% of them. The counts are PDC's totals for all time, from the `get_hazards_count_all` service, as [posted in #227](https://github.com/IFRCGo/monty-stac-extension/pull/227#issuecomment-7335459747) on 2 December 2026. They include warnings, which give no item under the [observed hazards rule](#observed-hazards-only-temporary-rule), so the number of items lost is smaller. PDC also lists three types that are not in the mapping and so give no item: `EQUIPMENT` (75), `INCIDENT` (391) and `UNIT` (267). A later rule that reads the PDC name and description could give some of these hazards a specific code ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296)); this is not scheduled.
 >
+> **A second count, on a different base.** PDC also gave its count of **public** hazards from 2015 to 2 December 2026: 479,713 hazards, of which 30,860 are of the eight types (`COMBAT` 18,228, `MARINE` 4,658, `ACCIDENT` 4,458, `HIGHSURF` 1,927, `CYBER` 1,513, `MANMADE` 33, `OCCURRENCE` 22, `WEAPONS` 21), as [posted in pystac-monty#304](https://github.com/IFRCGo/pystac-monty/issues/304#issuecomment-7368958856). The two counts do not have the same period and the same visibility, so do not mix them: `INCIDENT` is 391 in the first one and 8 in the second one.
+>
+> **PDC definitions of two of the eight types.** `HIGHSURF`: high surf and large coastal surf alerts, mostly from national meteorological agencies. `MARINE`: alerts for coastal waters, offshore waters and high seas, usually warnings for shipping and marine activities. The two types are alerts for people at sea or on the shore, and the 2025 profiles have no code at this level, so they still give no item.
+>
 > **Scope decision — `HIGHWIND` ([pystac-monty#196](https://github.com/IFRCGo/pystac-monty/issues/196)):** PDC issues `HighWind` from NWS High Wind Warnings/Advisories — sustained wind of 40 mph (35 kt) or more for 1 hour or more, or gusts of 58 mph (50 kt) or more, when no tropical cyclone or thunderstorm is present. This is a general wind event, not a Beaufort-scale term. So it maps to **MH0301 (Wind)**, not **MH0303 (Gale)**. This choice follows the existing GLIDE↔EM-DAT↔UNDRR crosswalk in [taxonomy.md](../../taxonomy.md#complete-2025-hazard-list) (`VW` → `nat-met-sto-sto` → `MH0301`).
 
 ## Hazard Item
@@ -253,16 +274,30 @@ are the same as the event.
 
 ```json
 {
-  "severity_value": 0.1,
-  "severity_unit": "PDC Severity Score",
-  "severity_label": "<severity_ID, e.g. WARNING>",
+  "severity_value": 4,
+  "severity_unit": "PDC alert level (rank 1 to 4)",
+  "severity_label": "WARNING",
   "estimate_type": "primary"
 }
 ```
 
+PDC has no number for the severity of a hazard. `severity_ID` is one of four ordered alert levels
+([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). The schema requires a number,
+so `severity_value` is the rank of the level:
+
+| `severity_ID` | `severity_value` |
+| --- | ---: |
+| `INFORMATION` | 1 |
+| `ADVISORY` | 2 |
+| `WATCH` | 3 |
+| `WARNING` | 4 |
+| Another value | 0, with a warning in the log |
+
 > [!WARNING]
-> `severity_value` is always `0.1`. It is a placeholder, because the schema requires a value and PDC
-> gives no number. Do not use it. The PDC severity is in `severity_label`.
+> The rank is ordinal. It is not a measure of the hazard: PDC describes the level as the likelihood
+> of impact, from the severity and the certainty that the source gives. Do not calculate with it,
+> and do not compare it with the severity of another source. Use it only to sort or to filter PDC
+> hazards. Before this change, the value was always the placeholder `0.1`.
 
 ## Impact item
 
@@ -270,6 +305,20 @@ The transformer makes one impact item for each snapshot, each [impact field](#im
 row of `totalByAdmin`, when the field has a value in that row. A field without a value gives no item.
 An invalid snapshot is skipped with a warning; the event and the hazard are still made. When two
 snapshots have the same timestamp, the transformer keeps the last one.
+
+> [!IMPORTANT]
+> **Do not add the impact items of a hazard together.**
+>
+> - **Snapshots.** Each snapshot is a new estimate for the same hazard, and it gives its own full
+>   set of impact items. A sum over the snapshots counts the same people many times. Use the latest
+>   snapshot (the latest `datetime`), or the maximum.
+> - **Categories.** In one snapshot, `people` (`population.total`) is the total of the age groups,
+>   not one more group. In the sample data, `population.total` is 1,620,000 and the 14 age groups
+>   (`total0_4` to `total65_Plus`) add up to 1,620,000. A sum over the people categories counts
+>   each person two times.
+>
+> A measured case with six snapshots is in
+> [#176](https://github.com/IFRCGo/monty-stac-extension/issues/176#issuecomment-7275677694).
 
 The impact item is a copy of the event item, with these differences:
 
@@ -352,8 +401,26 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   offered targeted exports of its historical database on request.
 - **Unchanged snapshots.** The ETL does not send a snapshot that has the same content as the one
   before it, so such a snapshot gives no impact item.
+- **Exercises and other categories.** A record whose `category_ID` is not `EVENT` gives no item (see
+  [Real events only](#real-events-only)).
 - **Warnings.** A hazard that is not observed gives no item (see
   [Observed hazards only](#observed-hazards-only-temporary-rule)).
+- **No observed end.** `end_datetime` is `end_Date`, the time when the hazard expires in the PDC
+  system. In the sample data, the volcano record starts on 2025-06-27 and expires on 2025-07-18.
+  This is not the end of the volcanic activity. It is not decided yet what the PDC items must have
+  as end ([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)).
+- **No source of the record.** PDC makes its hazards from many feeds (national weather services,
+  USGS, models, its own operations), and the API has no field that names the feed. PDC plans one
+  for version 2 of the API. The items do not say where the hazard comes from.
+  `master_Incident_ID` is not mapped: it starts with a number that seems to identify the feed
+  (`130` in the sample data), and PDC gave the meaning of two values only (`2000` for the AI Hazard
+  Finder and `3000` for a manual hazard).
+- **Earthquakes repeat USGS.** PDC confirmed that all its earthquakes come from USGS. A PDC
+  earthquake event and the [USGS](../USGS/README.md) event of the same earthquake are two source
+  events, with no `related` link between them: we have no PDC earthquake record that shows a USGS
+  identifier. The pairing of the two is a task of the cross-source correlation
+  ([#190](https://github.com/IFRCGo/monty-stac-extension/issues/190)), not of a `monty:corr_id`
+  equality.
 - **Unknown hazard types.** A `type_ID` that is not in the [Hazard Type Mapping](#hazard-type-mapping)
   gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.
 - **Fields not mapped.** A `totalByAdmin` row has more fields than the 19 in [Impact Detail](#impact-detail).
@@ -364,3 +431,36 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   overlap.
 - **No polygon geometry.** All the items have the hazard point as geometry. The hazard area is only
   in the `Maps` asset.
+
+## Decisions (resolved)
+
+The reasons are in the linked threads. The open points are below the table and in
+[#257](https://github.com/IFRCGo/monty-stac-extension/issues/257).
+
+| # | Decision | Resolution |
+|---|----------|------------|
+| 1 | **Which records are real events** | Only `category_ID` `EVENT`. A record of another category (`EXERCISE`, `RESPONSE`, `OTHER`) gives no item ([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). |
+| 2 | **Observed hazard or warning** | Items only for an observed hazard, by the first sentence of `description`. Temporary, until PDC has a certainty field or Monty has a forecast qualifier ([#232](https://github.com/IFRCGo/monty-stac-extension/issues/232)). |
+| 3 | **Types with no UNDRR-ISC 2025 code** | The eight types give no item. No code is used that is more specific than the PDC type ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296), [#227](https://github.com/IFRCGo/monty-stac-extension/pull/227)). |
+| 4 | **`HIGHWIND`** | In scope, as `MH0301` ([pystac-monty#196](https://github.com/IFRCGo/pystac-monty/issues/196)). |
+| 5 | **Item cardinality and ids** | One event and one hazard for each PDC hazard, with ids that have no snapshot time. Impact items for each snapshot ([pystac-monty#276](https://github.com/IFRCGo/pystac-monty/pull/276)). |
+| 6 | **Country order** | The source order, earliest snapshot first, so `monty:corr_id` is stable ([pystac-monty#273](https://github.com/IFRCGo/pystac-monty/pull/273)). |
+| 7 | **What the figures are** | Modelled exposure, not observed impact: `estimate_type` `modelled`, type `potentially_affected`. Interim values until Monty has an exposure class ([pystac-monty#306](https://github.com/IFRCGo/pystac-monty/pull/306), [#169](https://github.com/IFRCGo/monty-stac-extension/issues/169)). |
+| 8 | **Units** | `count` for the 18 people and asset counts. No unit for `capital.total`, because the payload does not name the currency. |
+| 9 | **Hazard severity** | The rank of the PDC alert level, 1 to 4, with a unit that says so. PDC has no number ([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). |
+
+### Open decisions
+
+| Point | Thread | What it waits for |
+| --- | --- | --- |
+| What the items have as end, because `end_Date` is an expiry | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The answer of PDC on an observed end |
+| How the items show the feed of a hazard (`master_Incident_ID`) | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The list of prefixes from PDC, and a count in the extraction data |
+| PDC earthquakes and USGS events | [#190](https://github.com/IFRCGo/monty-stac-extension/issues/190) | A PDC earthquake record as fixture |
+| The five mapped types that the ETL does not fetch (`BIOMEDICAL`, `CIVILUNREST`, `POLITICALCONFLICT`, `ACTIVESHOOTER`, `TERRORISM`) | [#176](https://github.com/IFRCGo/monty-stac-extension/issues/176) | The scope decision for societal hazards |
+| `EXTREMETEMPERATURE` for a cold event | [pystac-monty#113](https://github.com/IFRCGo/pystac-monty/issues/113) | The type definitions from PDC |
+| Narrow codes for the broad types `STORM`, `SEVEREWEATHER`, `WINTERSTORM`, `VOLCANO` | [pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296) | The type definitions from PDC |
+| `CYCLONE` as `MH0306` or `MH0309` | [#94](https://github.com/IFRCGo/monty-stac-extension/issues/94) | Evidence that the type is not only tropical |
+| The hazard item keeps only the UNDRR-ISC code | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) | A decision for PDC |
+| A text rule for the eight types with no item | [pystac-monty#304](https://github.com/IFRCGo/pystac-monty/issues/304) | A decision, mostly for `ACCIDENT` |
+| The types `INCIDENT`, `EQUIPMENT` and `UNIT` | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The type definitions from PDC |
+| The `Maps` asset links | [montandon-etl#467](https://github.com/IFRCGo/montandon-etl/issues/467) | A stable link from PDC |
