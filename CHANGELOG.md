@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- IDMC data license: IDMC confirmed that its data (GIDD and IDU) is openly available under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO license (CC BY-NC-SA 3.0 IGO). Use is non-commercial only, attribution to IDMC is required, and no bilateral Data Use Agreement is needed. `license` of `idmc-gidd` and `idmc-idu` in `docs/model/sources/sources.yml` (and so `docs/sources.json`) was `null` and now gives these terms, and the `Source Data license` lines of `docs/model/sources/IDMC/README.md` and `docs/model/sources/IDU/README.md` no longer say "None stated by the source". The `license` comment in `sources.yml` now records that IDMC answered; GLIDE and IFRC DREF stay `null`
+- IDMC data license: IDMC confirmed that its data (GIDD and IDU) is openly available under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO license (CC BY-NC-SA 3.0 IGO). Use is non-commercial only, attribution to IDMC is required, and no bilateral Data Use Agreement is needed. `license` of `idmc-gidd` and `idmc-idu` in `docs/model/sources/sources.yml` (and so `docs/sources.json`) was `null` and now gives these terms, and the `Source Data license` lines of `docs/model/sources/IDMC/README.md` and `docs/model/sources/IDU/README.md` no longer say "None stated by the source". The `license` comment in `sources.yml` now records that IDMC answered; GLIDE and IFRC DREF stay `null`. The four IDMC example collections (`idmc-gidd-events`, `idmc-gidd-impacts`, `idmc-idu-events`, `idmc-idu-impacts`) had `"license": "TBD"` and now have the SPDX identifier `CC-BY-NC-SA-3.0-IGO`
 
 ### Fixed
 
