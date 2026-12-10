@@ -199,7 +199,7 @@
       "org_type": "International NGO",
       "url": "https://www.internal-displacement.org/database",
       "contact": "info@idmc.ch",
-      "license": null,
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO) — non-commercial use only, attribution to IDMC required; no bilateral Data Use Agreement needed",
       "status": "production",
       "types": [
         "event",
@@ -219,7 +219,7 @@
       "org_type": "International NGO",
       "url": "https://www.internal-displacement.org/internal-displacement-updates/",
       "contact": "info@idmc.ch",
-      "license": null,
+      "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO) — non-commercial use only, attribution to IDMC required; no bilateral Data Use Agreement needed",
       "status": "production",
       "types": [
         "event",
