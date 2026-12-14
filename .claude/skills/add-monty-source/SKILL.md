@@ -32,6 +32,11 @@ source with example collections but no doc (`status: undocumented`) is the
 natural candidate — `alerthub` is one. Note the `id`, and the collections that
 already exist under `examples/<id>-*/`.
 
+Then check stage 0 of `METHODOLOGY.md`: the source needs an acceptance record
+("Selection and acceptance") with a decision. Persons give the scores and the
+decision. If the record is missing, collect the evidence for it, then stop and
+ask.
+
 ## 1. Familiarisation → `FINDINGS.md` + `api-files/`
 
 Explore the live source hands-on: endpoints/bucket, auth, pagination, the payload
