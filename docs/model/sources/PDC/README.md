@@ -220,7 +220,8 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 | Biomedical          | `BIOMEDICAL`         | EP    | nat-bio-epi-dis     | **BI0101**                     | BIO-INFECT   | Airborne Diseases (wrong for most records, see the note)|  |
 | Drought             | `DROUGHT`            | DR    | nat-cli-dro-dro     | **MH0401**                     | MH-PRECIP    | Drought                          |  |
 | Earthquake          | `EARTHQUAKE`         | EQ    | nat-geo-ear-gro     | **GH0101**                     | GEO-SEIS     | Earthquake                       |  |
-| Extreme Temperature | `EXTREMETEMPERATURE` | HT    | nat-met-ext-hea     | **MH0501**                     | MH-TEMP      | Heatwave (also for cold, see the note) | Extreme heat and extreme cold, including wind chill |
+| Extreme Temperature (heat) | `EXTREMETEMPERATURE` | HT | nat-met-ext-hea | **MH0501**                     | MH-TEMP      | Heatwave (see the note)          | Extreme heat and extreme cold, including wind chill |
+| Extreme Temperature (cold) | `EXTREMETEMPERATURE` | CW | nat-met-ext-col | **MH0502**                     | MH-TEMP      | Cold Wave (see the note)         | Extreme heat and extreme cold, including wind chill |
 | Flood               | `FLOOD`              | FL    | nat-hyd-flo-flo     | **MH0600**                     | MH-WATER     | Flooding (chapeau)               |  |
 | High Wind           | `HIGHWIND`           | VW    | nat-met-sto-sto     | **MH0301**                     | MH-WIND      | Wind (general)                   |  |
 | Landslide           | `LANDSLIDE`          | LS    | nat-geo-mmd-lan     | **GH0300**                     | GEO-GFAIL    | Gravitational Mass Movement      |  |
@@ -247,7 +248,12 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 >
 > **PDC definitions:** the last column has the words of PDC for six broad types, as [posted in #257](https://github.com/IFRCGo/monty-stac-extension/issues/257#issuecomment-7581032572).
 >
-> **Extreme Temperature:** the transformer always uses `MH0501` (Heatwave) and `HT`, also for a cold event. The correct codes for a cold event are `MH0502` and `CW`. PDC confirms that the type holds heat and cold (wind chill included) and gives no field to tell them apart; see [pystac-monty#113](https://github.com/IFRCGo/pystac-monty/issues/113).
+> **Extreme Temperature:** PDC confirms that the type holds heat and cold (wind chill included), and gives no field that tells heat from cold, so the transformer reads the words of `hazard_Name` and `description` ([pystac-monty#319](https://github.com/IFRCGo/pystac-monty/pull/319), closes [#113](https://github.com/IFRCGo/pystac-monty/issues/113)). The match ignores case and starts at a word boundary:
+>
+> - **Cold** (`MH0502`, `nat-met-ext-col`, `CW`): `cold`, `freeze`, `freezing`, `chill`, `wind chill`, `windchill` or `winter`.
+> - **Heat** (`MH0501`, `nat-met-ext-hea`, `HT`): `heat` (also as the start of `heatwave`), or the whole word `hot` (not `hotel`).
+>
+> When the words are of both kinds (e.g. "Heat after the cold") or of neither kind (e.g. "Extreme Temperature" with no other clue), the transformer makes no item, logs a warning, and counts the hazard as a skipped row (not a failed row). No committed fixture is an `EXTREMETEMPERATURE` hazard, so how many PDC records fall in each class is not known.
 >
 > **Cyclone:** PDC says that the type also holds extra-tropical cyclones. So the code is `MH0306` (Depression or Cyclone), not `MH0309` (Tropical Cyclone), by the rule of the [taxonomy](../../taxonomy.md#cross-classification-mapping) for `nat-met-sto-tro` ([#94](https://github.com/IFRCGo/monty-stac-extension/issues/94)).
 >
@@ -507,6 +513,9 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   equality.
 - **Unknown hazard types.** A `type_ID` that is not in the [Hazard Type Mapping](#hazard-type-mapping)
   gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.
+- **Extreme temperature not clearly heat or cold.** An `EXTREMETEMPERATURE` hazard whose name and
+  description have words of both heat and cold, or of neither, gives no item (see the
+  [Hazard Type Mapping](#hazard-type-mapping) note).
 - **Fields not mapped.** A `totalByAdmin` row has more fields than the 19 in [Impact Detail](#impact-detail).
   These are not mapped: the other `population` groups (`total0_14`, `total15_64`, `total65_69` to
   `total95_99`, `total100AndOver`, `vulnerable`, `vulnerable0_14`, `vulnerable15_64`,
@@ -546,7 +555,7 @@ The reasons are in the linked threads. The open points are below the table and i
 | The four societal types that the ETL does not fetch (`CIVILUNREST`, `POLITICALCONFLICT`, `ACTIVESHOOTER`, `TERRORISM`) | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257), [#176](https://github.com/IFRCGo/monty-stac-extension/issues/176) | A sample of each type, tested with the observed-only rule |
 | The codes of `BIOMEDICAL`: one code for each disease that the name states, no item for air quality and water alerts | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257), [pystac-monty#321](https://github.com/IFRCGo/pystac-monty/pull/321) | Crosswalk rows in the taxonomy for the disease codes, as its own change. Then a fixture and the mapping table here |
 | A code for `COMBAT` | [pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296) | A taxonomy decision on an armed conflict whose class is not known |
-| `EXTREMETEMPERATURE` for a cold event | [pystac-monty#113](https://github.com/IFRCGo/pystac-monty/issues/113) | The text rule of [pystac-monty#319](https://github.com/IFRCGo/pystac-monty/pull/319) and [#277](https://github.com/IFRCGo/monty-stac-extension/pull/277) |
+| `EXTREMETEMPERATURE` for a cold event | [pystac-monty#113](https://github.com/IFRCGo/pystac-monty/issues/113) | The merge of the text rule, [pystac-monty#319](https://github.com/IFRCGo/pystac-monty/pull/319) |
 | The hazard item keeps only the UNDRR-ISC code | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) | A decision for PDC |
 | A text rule for the eight types with no item | [pystac-monty#304](https://github.com/IFRCGo/pystac-monty/issues/304) | A decision, mostly for `ACCIDENT` |
 | The types `EQUIPMENT` and `UNIT` | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The type definitions from PDC |
