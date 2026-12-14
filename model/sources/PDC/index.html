@@ -2024,13 +2024,22 @@ second.</p>
 <td>Earthquake</td>
 </tr>
 <tr>
-<td>Extreme Temperature</td>
+<td>Extreme Temperature (heat)</td>
 <td><code>EXTREMETEMPERATURE</code></td>
 <td>HT</td>
 <td>nat-met-ext-hea</td>
 <td><strong>MH0501</strong></td>
 <td>MH-TEMP</td>
-<td>Heatwave (also for cold, see the note)</td>
+<td>Heatwave (see the note)</td>
+</tr>
+<tr>
+<td>Extreme Temperature (cold)</td>
+<td><code>EXTREMETEMPERATURE</code></td>
+<td>CW</td>
+<td>nat-met-ext-col</td>
+<td><strong>MH0502</strong></td>
+<td>MH-TEMP</td>
+<td>Cold Wave (see the note)</td>
 </tr>
 <tr>
 <td>Flood</td>
@@ -2188,7 +2197,12 @@ second.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The codes of a type come from one row of the <a href="../../taxonomy/#cross-classification-mapping">Cross-Classification Mapping</a>. The four geopolitical types have no EM-DAT code in that table, so they get only two codes. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
-<p><strong>Extreme Temperature:</strong> the transformer always uses <code>MH0501</code> (Heatwave) and <code>HT</code>, also for a cold event. The correct codes for a cold event are <code>MH0502</code> and <code>CW</code>. PDC gives no field that tells heat from cold, so this is not fixed yet.</p>
+<p><strong>Extreme Temperature:</strong> PDC gives no field that tells heat from cold, so the transformer reads the words of <code>hazard_Name</code> and <code>description</code> (<a href="https://github.com/IFRCGo/pystac-monty/pull/319">pystac-monty#319</a>, closes <a href="https://github.com/IFRCGo/pystac-monty/issues/113">#113</a>). The match ignores case and starts at a word boundary:</p>
+<ul>
+<li><strong>Cold</strong> (<code>MH0502</code>, <code>nat-met-ext-col</code>, <code>CW</code>): <code>cold</code>, <code>freeze</code>, <code>freezing</code>, <code>chill</code>, <code>wind chill</code>, <code>windchill</code> or <code>winter</code>.</li>
+<li><strong>Heat</strong> (<code>MH0501</code>, <code>nat-met-ext-hea</code>, <code>HT</code>): <code>heat</code> (also as the start of <code>heatwave</code>), or the whole word <code>hot</code> (not <code>hotel</code>).</li>
+</ul>
+<p>When the words are of both kinds (e.g. "Heat after the cold") or of neither kind (e.g. "Extreme Temperature" with no other clue), the transformer makes no item, logs a warning, and counts the hazard as a skipped row (not a failed row). No committed fixture is an <code>EXTREMETEMPERATURE</code> hazard, so how many PDC records fall in each class is not known.</p>
 <p><strong>Unknown <code>type_ID</code>:</strong> the transformer logs a warning, makes no item for the hazard, and counts the hazard as a failed row.</p>
 <p><strong>Types with no UNDRR-ISC 2025 code:</strong> the transformer makes no item for the eight types below, logs a warning, and counts the hazard as a failed row. A hazard item must have one UNDRR-ISC 2025 code, and the 2025 profiles have no code at the granularity that PDC states for these types. A specific code would add precision that PDC does not give (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>).</p>
 <table>
@@ -2562,6 +2576,9 @@ so the item has no <code>unit</code>.</p>
   <a href="#observed-hazards-only-temporary-rule">Observed hazards only</a>).</li>
 <li><strong>Unknown hazard types.</strong> A <code>type_ID</code> that is not in the <a href="#hazard-type-mapping">Hazard Type Mapping</a>
   gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.</li>
+<li><strong>Extreme temperature not clearly heat or cold.</strong> An <code>EXTREMETEMPERATURE</code> hazard whose name and
+  description have words of both heat and cold, or of neither, gives no item (see the
+  <a href="#hazard-type-mapping">Hazard Type Mapping</a> note).</li>
 <li><strong>Fields not mapped.</strong> A <code>totalByAdmin</code> row has more fields than the 19 in <a href="#impact-detail">Impact Detail</a>.
   These are not mapped: the other <code>population</code> groups (<code>total0_14</code>, <code>total15_64</code>, <code>total65_69</code> to
   <code>total95_99</code>, <code>total100AndOver</code>, <code>vulnerable</code>, <code>vulnerable0_14</code>, <code>vulnerable15_64</code>,
