@@ -15,7 +15,7 @@ The Internal Displacement Updates (IDU) of IDMC are a different source with thei
 - Source Type: International NGO
 - Source organization email: <info@idmc.ch>
 - Source URL: <https://www.internal-displacement.org/database>
-- Source Data license: None stated by the source (checked 2026-07)
+- Source Data license: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO ([CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)), confirmed by IDMC. Non-commercial use only, and attribution to IDMC is required. No bilateral Data Use Agreement is needed
 - Source for: event, impact
 - API Documentation: <https://helix-tools-api.idmcdb.org/external-api/>
 
