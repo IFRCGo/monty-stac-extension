@@ -2030,6 +2030,10 @@ Include historical events in the results (they are by default excluded unless th
 <p>All three classification codes (GLIDE, EM-DAT, UNDRR-ISC 2025) should be included in the <code>monty:hazard_codes</code> array for maximum interoperability. The complete mapping table with all EM-DAT disaster types is available in the <a href="../../taxonomy/#cross-classification-mapping">taxonomy cross-classification mapping</a>. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
 </div>
 <p>This mapping enables standardized hazard categorization while preserving EM-DAT's original classification in the source properties.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Known limits.</strong> For some EM-DAT keys, no UNDRR-ISC 2025 code is correct for all the records of the key. These are the epidemic keys (<code>nat-bio-epi-*</code>), which EM-DAT classifies by pathogen and UNDRR-ISC by transmission route, and the general keys <code>nat-met-sto-sto</code>, <code>nat-met-ext-sev</code>, <code>nat-geo-vol-vol</code> and <code>tec-ind-ind-ind</code>. The UNDRR-ISC code of these items is the least wrong code, and it can be wrong for one record. Use the EM-DAT key in <code>monty:hazard_codes</code> to search these hazards. The list of keys and the reason for each one are in <a href="../../taxonomy/#known-limits-of-the-em-dat-crosswalk">Known limits of the EM-DAT crosswalk</a>. When an EM-DAT key has several rows in the crosswalk, the transformer takes the row with the mark <strong>(default)</strong>.</p>
+</div>
 <h3 id="hazard-item">Hazard Item</h3>
 <p>An EM-DAT disaster <strong>ALWAYS</strong> produces one <a href="https://github.com/IFRCGo/monty-stac-extension#hazard"><strong>hazard STAC item</strong></a> with its event item. The example is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-hazards/emdat-hazard-2024-0796-ESP.json">emdat-hazards/emdat-hazard-2024-0796-ESP.json</a>.</p>
 <p>The hazard item is a copy of the <a href="#event-item">event item</a>. It has the same geometry, dates, title, description, keywords, country codes and correlation identifier. These fields are different:</p>
@@ -2223,7 +2227,7 @@ Include historical events in the results (they are by default excluded unless th
 </tr>
 <tr>
 <td>2</td>
-<td>5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0503 Dzud, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases</td>
+<td>5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0502 Cold Wave, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases</td>
 <td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/243">#243</a></td>
 </tr>
 <tr>

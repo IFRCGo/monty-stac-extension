@@ -518,6 +518,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Cross-Classification Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#known-limits-of-the-em-dat-crosswalk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits of the EM-DAT crosswalk
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -1587,6 +1604,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Cross-Classification Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#known-limits-of-the-em-dat-crosswalk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits of the EM-DAT crosswalk
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -6768,6 +6802,16 @@ stays per-source; it is not a cross-source join key
 (<a href="../correlation_identifier/">correlation identifier</a>). Decided in
 <a href="https://github.com/IFRCGo/monty-stac-extension/issues/94">#94</a>.</p>
 </div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>The default row.</strong> Some EM-DAT keys have several rows with different
+UNDRR-ISC 2025 codes. For each of these keys, one row has the mark
+<strong>(default)</strong> in the <code>Name</code> column. A source that gives only the EM-DAT key
+takes the default row. A source that states a more specific hazard takes the
+row of that hazard. For these keys, the <code>Name</code> of a row is the name of its
+UNDRR-ISC hazard, not the general EM-DAT label. The default is not always an
+equivalence: see <a href="#known-limits-of-the-em-dat-crosswalk">Known limits of the EM-DAT crosswalk</a>.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6793,7 +6837,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>EQ</td>
 <td>nat-geo-ear-gro</td>
-<td>Earthquake</td>
+<td>Earthquake <strong>(default)</strong></td>
 <td>GH0101</td>
 </tr>
 <tr>
@@ -6901,7 +6945,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>FL</td>
 <td>nat-hyd-flo-flo</td>
-<td>General flood</td>
+<td>General flood <strong>(default)</strong></td>
 <td>MH0600</td>
 </tr>
 <tr>
@@ -6949,14 +6993,14 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>IN</td>
 <td>nat-bio-inf-loc</td>
-<td>Insect pest infestation</td>
-<td>BI0401</td>
+<td>Locust infestation <strong>(default)</strong></td>
+<td>BI0402</td>
 </tr>
 <tr>
 <td>IN</td>
 <td>nat-bio-inf-loc</td>
-<td>Locust infestation</td>
-<td>BI0402</td>
+<td>Insect pest infestation</td>
+<td>BI0401</td>
 </tr>
 <tr>
 <td>IN</td>
@@ -7003,7 +7047,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>ST</td>
 <td>nat-met-sto-sto</td>
-<td>Severe local storm</td>
+<td>Thunderstorm <strong>(default)</strong></td>
 <td>MH0103</td>
 </tr>
 <tr>
@@ -7057,7 +7101,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>TC</td>
 <td>nat-met-sto-tro</td>
-<td>Tropical cyclone</td>
+<td>Tropical cyclone <strong>(default)</strong></td>
 <td>MH0309</td>
 </tr>
 <tr>
@@ -7135,7 +7179,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>VO</td>
 <td>nat-geo-vol-vol</td>
-<td>Volcanic activity (general)</td>
+<td>Lava flows <strong>(default)</strong></td>
 <td>GH0201</td>
 </tr>
 <tr>
@@ -7177,7 +7221,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>AC</td>
 <td>tec-mis-col-col</td>
-<td>Building collapse</td>
+<td>Building collapse <strong>(default)</strong></td>
 <td>TL0201</td>
 </tr>
 <tr>
@@ -7208,7 +7252,7 @@ stays per-source; it is not a cross-source join key
 <td>AC</td>
 <td>tec-ind-oil-oil</td>
 <td>Oil spill</td>
-<td>CH0203</td>
+<td>TL0301</td>
 </tr>
 <tr>
 <td>AC</td>
@@ -7285,7 +7329,13 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>OT</td>
 <td>nat-met-ext-sev</td>
-<td>Severe winter conditions</td>
+<td>Cold wave <strong>(default)</strong></td>
+<td>MH0502</td>
+</tr>
+<tr>
+<td>OT</td>
+<td>nat-met-ext-sev</td>
+<td>Dzud</td>
 <td>MH0503</td>
 </tr>
 <tr>
@@ -7375,7 +7425,7 @@ stays per-source; it is not a cross-source join key
 <tr>
 <td>OT</td>
 <td>nat-hyd-wav-rog</td>
-<td>Rogue wave</td>
+<td>Rogue wave <strong>(default)</strong></td>
 <td>MH0701</td>
 </tr>
 <tr>
@@ -7413,6 +7463,80 @@ stays per-source; it is not a cross-source join key
 <td>nat-geo-env-slr</td>
 <td>Salinity &amp; sodicity</td>
 <td>EN0303</td>
+</tr>
+</tbody>
+</table>
+<h4 id="known-limits-of-the-em-dat-crosswalk">Known limits of the EM-DAT crosswalk</h4>
+<p>A hazard item must have exactly one UNDRR-ISC 2025 code. For the EM-DAT keys
+below, no UNDRR-ISC 2025 code is correct for all the records of the key. The
+code in the table is then the least wrong code, and it can be wrong for one
+record. The EM-DAT key in <code>monty:hazard_codes</code> keeps the meaning of the source,
+so search and correlation must use the EM-DAT key for these hazards, not the
+UNDRR-ISC code. The review of these codes is in
+<a href="https://github.com/IFRCGo/monty-stac-extension/issues/243">#243</a>.</p>
+<table>
+<thead>
+<tr>
+<th>EM-DAT Classification Key</th>
+<th>EM-DAT label</th>
+<th>Code</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nat-bio-epi-vir</code>, <code>nat-bio-epi-bac</code>, <code>nat-bio-epi-fun</code></td>
+<td>Viral, bacterial, fungal disease</td>
+<td>BI0101</td>
+<td>EM-DAT classifies epidemics by pathogen. UNDRR-ISC 2025 classifies them by transmission route. BI0101 (Airborne Diseases) is wrong for an epidemic that is not airborne. Example: cholera is a bacterial disease, and its profile is BI0103 (Diarrhoeal Diseases).</td>
+</tr>
+<tr>
+<td><code>nat-bio-epi-par</code></td>
+<td>Parasitic disease</td>
+<td>BI0105</td>
+<td>Same cause. BI0105 (Neglected Tropical Diseases) is wrong for malaria.</td>
+</tr>
+<tr>
+<td><code>nat-bio-epi-dis</code></td>
+<td>Infectious disease (General)</td>
+<td>BI0101</td>
+<td>General key. UNDRR-ISC 2025 has no chapeau profile for infectious diseases.</td>
+</tr>
+<tr>
+<td><code>nat-met-sto-sto</code></td>
+<td>Storm (General)</td>
+<td>MH0103</td>
+<td>General key. UNDRR-ISC 2025 has no chapeau profile for storms. MH0103 (Thunderstorm) is wrong for a storm that is not convective.</td>
+</tr>
+<tr>
+<td><code>nat-met-ext-sev</code></td>
+<td>Severe winter conditions</td>
+<td>MH0502</td>
+<td>General key. MH0502 (Cold Wave) is the least specific code of the cluster. The default was MH0503 (Dzud) before, which is a specific phenomenon of the steppe.</td>
+</tr>
+<tr>
+<td><code>nat-geo-vol-vol</code></td>
+<td>Volcanic activity (General)</td>
+<td>GH0201</td>
+<td>General key. UNDRR-ISC 2025 has no chapeau profile for volcanic activity. GH0201 (Lava Flows) is wrong for an eruption with ash only.</td>
+</tr>
+<tr>
+<td><code>tec-ind-ind-ind</code></td>
+<td>Industrial accident (General)</td>
+<td>TL0309</td>
+<td>General key. UNDRR-ISC 2025 has no chapeau profile for industrial accidents. TL0309 (Natech) is an accident that a natural hazard causes, so it is wrong for most records.</td>
+</tr>
+<tr>
+<td><code>tec-ind-poi-poi</code></td>
+<td>Poisoning</td>
+<td>CH0602</td>
+<td>CH0602 (Substandard &amp; Falsified Medical Products) is too narrow for most poisonings.</td>
+</tr>
+<tr>
+<td><code>nat-bio-inf-wor</code></td>
+<td>Worms infestation</td>
+<td>BI0401</td>
+<td>BI0401 is Insect Pest Infestations. It is correct only when the worm is an insect larva.</td>
 </tr>
 </tbody>
 </table>
