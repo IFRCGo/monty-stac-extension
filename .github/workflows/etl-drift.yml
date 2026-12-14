@@ -75,12 +75,12 @@ jobs:
       # The example check needs the upstream code itself. It is installed from
       # main (not PyPI) so it matches the HEAD the step above reports against,
       # and editable because a plain wheel build drops pystac_monty's bundled
-      # HazardProfiles.csv. fiona is imported by pystac_monty.geocoding but not
-      # declared as a dependency upstream.
+      # HazardProfiles.csv. fiona and requests are imported by pystac_monty but
+      # not declared as dependencies upstream.
       - name: Install pystac-monty from main
         run: |
           git clone --depth 1 https://github.com/IFRCGo/pystac-monty.git "$RUNNER_TEMP/pystac-monty"
-          pip install fiona
+          pip install fiona requests
           pip install -e "$RUNNER_TEMP/pystac-monty"
 
       - name: Regenerate examples and compare
