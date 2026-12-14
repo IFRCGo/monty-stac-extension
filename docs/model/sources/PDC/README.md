@@ -185,7 +185,7 @@ second.
 | [bbox](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#bbox) | `longitude`, `latitude` | The bbox of the point |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-events` | |
 | [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date` | Milliseconds since epoch, converted to UTC |
-| [start_datetime, end_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date`, `end_Date` | Milliseconds since epoch, converted to UTC. `end_Date` is the time when the hazard expires in the PDC system. It is **not** an observed end of the hazard (see [Limitations](#limitations-and-exclusions)) |
+| [start_datetime, end_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date`, `end_Date` | Milliseconds since epoch, converted to UTC. `end_Date` is **not** an observed end of the hazard, and this mapping must change (see [Limitations](#limitations-and-exclusions)) |
 | [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `hazard_Name` | |
 | [description](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `description` | HTML converted to Markdown. `NA` when it is empty |
 | roles | Fixed | `["source", "event"]` |
@@ -491,8 +491,9 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   the future (about the year 2200) for hazards that a person closes by hand. In the sample data,
   the volcano record starts on 2025-06-27 and its `end_Date` is 2025-07-18; this is not the end of
   the volcanic activity. In Monty, `end_datetime` is the end of the hazard, not the end of the
-  record, so this mapping is not correct. The change is proposed in
-  [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280).
+  record, so this mapping is not correct. The model rule is proposed in
+  [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280), and the PDC change in
+  [pystac-monty#324](https://github.com/IFRCGo/pystac-monty/pull/324).
 - **No final exposure.** The exposure of a hazard has no "final" flag. The latest snapshot
   (`hazard/{uuid}/exposure/latest`) is the last one that PDC calculated, also for an expired hazard.
 - **Zero exposure.** An exposure of zero is a real PDC value (a hazard in an area with no
@@ -548,7 +549,7 @@ The reasons are in the linked threads. The open points are below the table and i
 
 | Point | Thread | What it waits for |
 | --- | --- | --- |
-| What the items have as end: `end_Date` is not the end of the hazard, and it is about the year 2200 when `autoexpire` is `N` | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257), [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280) | The review of the proposal: no `end_datetime`, and `expires` for the expiry of the record |
+| What the items have as end: `end_Date` is not the end of the hazard, and it is about the year 2200 when `autoexpire` is `N` | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257), [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280) | The model decision: no `end_datetime` for an expiry, and `expires` of the timestamps extension for the expiry of the record |
 | What a `RESPONSE` record is in Monty | [#279](https://github.com/IFRCGo/monty-stac-extension/issues/279) | The meaning of `RESPONSE` from PDC, and a response type in the taxonomy |
 | How the items show the feed of a hazard (`master_Incident_ID`) | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The list of prefixes from PDC, and a count in the extraction data |
 | PDC earthquakes and USGS events | [#190](https://github.com/IFRCGo/monty-stac-extension/issues/190) | A PDC earthquake record as fixture |
