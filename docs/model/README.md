@@ -160,6 +160,30 @@ classDiagram
     
 ```
 
+### Time of the fact and time of the record
+
+An item has two kinds of time, and they must not be mixed:
+
+- **The time of the fact.** `datetime`, `start_datetime` and `end_datetime` say when the thing that
+  the item describes occurs: the event, the hazard, the period of the impact estimate, or the
+  window of the response. For a forecast, they say when it is expected to occur.
+- **The time of the record.** A source can also say until when its record is valid or active: an
+  alert that expires, or a record that the source closes. This is not the end of the hazard.
+
+The rules:
+
+1. `end_datetime` is the end of the fact. A source that does not give the end of the event or of
+   the hazard gives no `end_datetime`. STAC requires `start_datetime` and `end_datetime` together,
+   so the item then has `datetime` only.
+2. The time when the record of the source expires goes in `expires`, of the
+   [timestamps extension](https://github.com/stac-extensions/timestamps). The item then declares
+   that extension. `expires` is **OPTIONAL**. No other field is used for this, and Monty adds no
+   field of its own, by the extension layering principle.
+3. A placeholder of the source (a date far in the future for "no end yet") is not written, in
+   `end_datetime` or in `expires`.
+4. `expires` says nothing about the item in the Monty catalogue. An item with an `expires` in the
+   past stays in the catalogue as the record of what the source said.
+
 ### Event
 
 The event class is the core of the Monty model. It represents a disaster event that has occured or is forecasted to occur.
