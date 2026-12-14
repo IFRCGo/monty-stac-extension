@@ -166,7 +166,7 @@ sources:
 
   pdc:
     extra_paths: [pystac_monty/validators/pdc.py]
-    reviewed: 513e044e89dfb81a3eda358abdd45ad4e654d56e
+    reviewed: 151227ae403da464cc10f3512705706ab8e5ea5a
     regenerate:
       batch: pdc
       # One observed hazard (the volcano 352320) with one exposure snapshot. The
