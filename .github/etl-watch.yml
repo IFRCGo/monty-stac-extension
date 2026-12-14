@@ -90,7 +90,7 @@ sources:
 
   charter:
     extra_paths: [pystac_monty/validators/charter.py]
-    reviewed: 1909155032c1f1c46dd3c15eb14626ffcd1070c1
+    reviewed: e52bb8b206ffdc88b4d2442c9e8119f22facc7fe
     regenerate:
       batch: charter
       input: docs/model/sources/Charter
@@ -123,7 +123,7 @@ sources:
 
   gfd:
     extra_paths: [pystac_monty/validators/gfd.py]
-    reviewed: 9566ff863bd8958da6cd9cd37f05230b841f5800
+    reviewed: e52bb8b206ffdc88b4d2442c9e8119f22facc7fe
     regenerate:
       batch: gfd
       input: docs/model/sources/GFD/DFO_1586_From_20000218_to_20000301.json
@@ -155,7 +155,7 @@ sources:
 
   idmc-idu:
     extra_paths: [pystac_monty/validators/idu.py]
-    reviewed: a2c62b3d86418e12f6aebe97a945efb50d9c01f3
+    reviewed: e52bb8b206ffdc88b4d2442c9e8119f22facc7fe
     regenerate:
       batch: idmc-idu
       input: docs/model/sources/IDMC/idu-export.json
