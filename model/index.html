@@ -587,6 +587,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#time-of-the-fact-and-time-of-the-record">
+<span class="md-ellipsis">
+      
+        Time of the fact and time of the record
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#event">
 <span class="md-ellipsis">
       
@@ -791,6 +800,29 @@ classDiagram
     Impact "*" --&gt; "*" HazardCode : has
 
 </code></pre>
+<h3 id="time-of-the-fact-and-time-of-the-record">Time of the fact and time of the record</h3>
+<p>An item has two kinds of time, and they must not be mixed:</p>
+<ul>
+<li><strong>The time of the fact.</strong> <code>datetime</code>, <code>start_datetime</code> and <code>end_datetime</code> say when the thing that
+  the item describes occurs: the event, the hazard, the period of the impact estimate, or the
+  window of the response. For a forecast, they say when it is expected to occur.</li>
+<li><strong>The time of the record.</strong> A source can also say until when its record is valid or active: an
+  alert that expires, or a record that the source closes. This is not the end of the hazard.</li>
+</ul>
+<p>The rules:</p>
+<ol>
+<li><code>end_datetime</code> is the end of the fact. A source that does not give the end of the event or of
+   the hazard gives no <code>end_datetime</code>. STAC requires <code>start_datetime</code> and <code>end_datetime</code> together,
+   so the item then has <code>datetime</code> only.</li>
+<li>The time when the record of the source expires goes in <code>expires</code>, of the
+   <a href="https://github.com/stac-extensions/timestamps">timestamps extension</a>. The item then declares
+   that extension. <code>expires</code> is <strong>OPTIONAL</strong>. No other field is used for this, and Monty adds no
+   field of its own, by the extension layering principle.</li>
+<li>A placeholder of the source (a date far in the future for "no end yet") is not written, in
+   <code>end_datetime</code> or in <code>expires</code>.</li>
+<li><code>expires</code> says nothing about the item in the Monty catalogue. An item with an <code>expires</code> in the
+   past stays in the catalogue as the record of what the source said.</li>
+</ol>
 <h3 id="event">Event</h3>
 <p>The event class is the core of the Monty model. It represents a disaster event that has occured or is forecasted to occur.
 The global crisis data bank records multiple instances of events that are related to a single event:</p>
