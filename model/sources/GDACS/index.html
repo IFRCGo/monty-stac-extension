@@ -1091,6 +1091,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#selection-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection and acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collection-gdacs-events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1591,6 +1602,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#selection-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection and acceptance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collection-gdacs-events" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1846,6 +1868,122 @@
 
 <h1 id="gdacs">GDACS</h1>
 <p>GDACS is a cooperation framework between the United Nations, the European Commission and disaster managers worldwide to improve alerts, information exchange and coordination in the first phase after major sudden-onset disasters.</p>
+<h2 id="selection-and-acceptance">Selection and acceptance</h2>
+<p>This is a retrospective assessment
+(<a href="../METHODOLOGY/#stage-0-source-selection-and-acceptance">stage 0 of the methodology</a>).
+GDACS was in Montandon before stage 0 existed. The rationale column gives the
+evidence that this document and the source manifest already hold. The scores and
+the decision are empty: the Core Technical Partners give them.</p>
+<table>
+<thead>
+<tr>
+<th>Assessment details</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source / product</td>
+<td>GDACS event feed: events, episodes, alert levels and impact estimates, from the <code>gdacsapi</code> endpoints in <a href="#data">Data</a></td>
+</tr>
+<tr>
+<td>Provider and source URL</td>
+<td>European Commission - Joint Research Centre (JRC), <a href="https://www.gdacs.org">https://www.gdacs.org</a></td>
+</tr>
+<tr>
+<td>Intended use and users (operational, analytical, research)</td>
+<td>To be completed by the reviewers</td>
+</tr>
+<tr>
+<td>Proposed collections / data types</td>
+<td><code>gdacs-events</code> (event), <code>gdacs-hazards</code> (hazard), <code>gdacs-impacts</code> (impact)</td>
+</tr>
+<tr>
+<td>Coverage period and status (ongoing / time-bound / discontinued)</td>
+<td>Ongoing. This document does not record the start date of the archive</td>
+</tr>
+<tr>
+<td>Assessment date</td>
+<td>Draft of 2026-12-02 (retrospective)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Score</th>
+<th>Rationale and limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humanitarian relevance</td>
+<td>To be scored</td>
+<td>GDACS exists to improve alerts, information exchange and coordination in the first phase after major sudden-onset disasters. The users of the GDACS data in Montandon are not recorded here.</td>
+</tr>
+<tr>
+<td>Added value</td>
+<td>To be scored</td>
+<td>One feed for seven event types (FL, EQ, TC, TS, VO, DR, WF). An alert level (<code>Green</code>, <code>Orange</code>, <code>Red</code>) for each episode (<a href="#hazard-detail">Hazard Detail</a>). Exact identifiers of the same event in GLIDE and USGS, given by the provider (<a href="#cross-references">Cross-references</a>). Modelled population exposure for TC and WF.</td>
+</tr>
+<tr>
+<td>Credibility and transparency</td>
+<td>To be scored</td>
+<td>GDACS is a cooperation framework of the United Nations and the European Commission. It publishes the model behind the alert level of each event type (see the links in the <a href="#mapping-from-gdacs-event-type-to-hazard-profile">hazard mapping</a>).</td>
+</tr>
+<tr>
+<td>Fitness for intended use</td>
+<td>To be scored</td>
+<td>Limits: no structured impact figures for EQ, DR, TS and VO (<a href="#event-types-without-an-impact-mapping">Event types without an impact mapping</a>). The <code>impacts[]</code> figures are modelled exposure, not observed losses (<a href="#decision-exposure-is-not-impact">Decision: exposure is not impact</a>). The GLIDE number is set on a minority of events (<a href="#cross-references">Cross-references</a>). This document has no measurement of timeliness.</td>
+</tr>
+<tr>
+<td>Responsible use</td>
+<td>To be scored</td>
+<td><a href="../sources.yml"><code>sources.yml</code></a> records the license as "MIT License". The reviewers must confirm that this license applies to the data, not only to software. The figures in the fixtures are counts for an event or an area.</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>To be scored</td>
+<td>Status: ongoing. The API endpoints in this document need no key. The methods are public (see "Credibility and transparency").</td>
+</tr>
+<tr>
+<td>Fit with the Monty model</td>
+<td>To be scored</td>
+<td>GDACS supplies events, hazards and impacts. It supplies no response data. Six event types map to one UNDRR-ISC 2025 code each (<a href="#mapping-from-gdacs-event-type-to-hazard-profile">hazard mapping</a>). Known limits: the hazard mapping table has no row for WF (the <code>gdacs-events</code> collection example lists <code>EN0205</code> for it). Monty has no exposure class, thus <code>potentially_affected</code> carries the exposure figures as a compromise. Monty cannot mark an estimate as a forecast (<a href="#open-questions-raised-by-this-mapping">Open questions</a>).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Acceptance record</th>
+<th>Agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>Reason for the decision</td>
+<td></td>
+</tr>
+<tr>
+<td>Agreed uses and conditions</td>
+<td></td>
+</tr>
+<tr>
+<td>Reviewers and approving authority</td>
+<td></td>
+</tr>
+<tr>
+<td>Decision date and next review</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="collection-gdacs-events">Collection: <code>gdacs-events</code></h2>
 <p>A STAC collection hold all the GDACS events. An example of the GDACS collection is <a href="https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/gdacs-events/gdacs-events.json">here</a>.</p>
 <ul>

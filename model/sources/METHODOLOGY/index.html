@@ -923,6 +923,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#stage-0-source-selection-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0: source selection and acceptance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage 0: source selection and acceptance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assessment-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assessment dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scoring-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rules-for-the-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules for the assessment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-and-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision and governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-five-stage-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1473,6 +1534,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#stage-0-source-selection-and-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 0: source selection and acceptance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stage 0: source selection and acceptance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assessment-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assessment dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scoring-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring guide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rules-for-the-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules for the assessment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-and-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision and governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-five-stage-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1624,6 +1746,149 @@ closest to the one you're adding alongside CEMS/Charter.</p>
 <p>The five stages below are reverse-engineered from the Charter and CEMS
 integrations, which are identical in shape. Each stage has a concrete <strong>output</strong>,
 a <strong>home</strong>, and a <strong>gate</strong> that must hold before the next stage starts.</p>
+<p>Before the five stages, <a href="#stage-0-source-selection-and-acceptance">stage 0</a>
+records why Montandon takes the source and who agreed.</p>
+<h2 id="stage-0-source-selection-and-acceptance">Stage 0: source selection and acceptance</h2>
+<p>The five stages tell how a source enters Montandon. Stage 0 tells why, and who
+agreed. It comes from
+<a href="https://github.com/IFRCGo/monty-stac-extension/discussions/166">Discussion #166</a>
+and from the Technical Working Group (TWG) meeting of 2026-10-29.</p>
+<p>Persons do stage 0. An agent can collect the evidence. It does not give the
+scores and it does not make the decision.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Output</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Selection and acceptance</td>
+<td>assessment + acceptance record</td>
+<td>the "Selection and acceptance" section of <code>docs/model/sources/&lt;SOURCE&gt;/README.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Write one assessment for each <strong>product</strong>, not for each provider. One provider
+can supply products with different answers (for example an event feed and an
+impact database). <a href="../SOURCE_TEMPLATE/"><code>SOURCE_TEMPLATE.md</code></a> has the tables to
+fill in. <a href="../GDACS/#selection-and-acceptance">GDACS</a> is the first
+reference case.</p>
+<h3 id="assessment-dimensions">Assessment dimensions</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humanitarian relevance</td>
+<td>Is the source relevant to humanitarian and disaster-risk work, for operations, analysis or research? Who will probably use it? The source does not have to answer a specific request that exists now.</td>
+</tr>
+<tr>
+<td>Added value</td>
+<td>What does the source add to the sources that Montandon has? Does it fill a gap, complete a source, or corroborate one?</td>
+</tr>
+<tr>
+<td>Credibility and transparency</td>
+<td>Are the origin, the methods and the evidence of the source clear and trustworthy?</td>
+</tr>
+<tr>
+<td>Fitness for intended use</td>
+<td>Are the coverage, the timeliness and the quality sufficient for the intended use? Are the limits known?</td>
+</tr>
+<tr>
+<td>Responsible use</td>
+<td>Can Montandon use and share the data with the necessary permissions and with acceptable risks?</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>Is continued access probable? If not, are the coverage period and the methods documented, so that the data stays usable?</td>
+</tr>
+<tr>
+<td>Fit with the Monty model</td>
+<td>Which parts of the model does the source supply (events, hazards, impacts, response)? Can its classifications map to the <a href="../../taxonomy/">taxonomy</a> without loss and without guesswork?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scoring-guide">Scoring guide</h3>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Does not meet the criteria</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Meets the criteria with major limitations</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Meets the criteria with known caveats</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Fit for the intended use</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fully meets the needs of the intended use</td>
+</tr>
+<tr>
+<td>N/A</td>
+<td>Not applicable. Give the reason</td>
+</tr>
+<tr>
+<td>Not assessed</td>
+<td>The evidence is not sufficient for a judgement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rules-for-the-assessment">Rules for the assessment</h3>
+<ol>
+<li><strong>Each score has a rationale.</strong> Write the evidence and the limits. Give a
+   link to the source documentation or to a fixture where one exists.</li>
+<li><strong>The scores support the discussion.</strong> No sum and no average decides the
+   acceptance.</li>
+<li><strong>Sustainability sets scope and priority.</strong> It is not, alone, a reason to
+   decline a source. A time-bound or discontinued source can be accepted if its
+   coverage period and its methods are documented.</li>
+<li><strong>The source does not change the model.</strong> If the source needs a hazard,
+   impact or response code that does not exist, that is a taxonomy proposal. It
+   gets its own discussion and its own decision first (rule 1 of
+   <a href="#rules-every-source-doc-follows">the source-doc rules</a>). Until then, the
+   decision can be "Accept with conditions".</li>
+<li><strong>A gap stays a gap.</strong> If a part of the source does not fit the model, record
+   it as a known limit. Do not fill it with an approximate code.</li>
+<li><strong>The model-fit dimension needs a first look only.</strong> The full mapping is the
+   work of stage 2.</li>
+</ol>
+<h3 id="decision-and-governance">Decision and governance</h3>
+<p>The decision is one of <strong>Accept in principle</strong>, <strong>Accept with conditions</strong>,
+<strong>Defer</strong> or <strong>Decline</strong>. "Accept in principle" means agreement to include the
+source for the stated use. The technical analysis of stages 1 and 2 can change
+the scope.</p>
+<p>The Core Technical Partners make the decision, with input from the TWG members.
+The pull request that adds or changes the acceptance record is the trace of the
+decision: it shows the reviewers, the date and the conditions.</p>
+<p>A funding opportunity, a partner initiative or available technical capacity can
+start an assessment. The record then also says how these conditions set the
+scope and the schedule of the implementation.</p>
+<p>The sources that were in Montandon before this stage existed get a retrospective
+assessment. These records are the reference cases for new requests.</p>
+<p><strong>Gate:</strong> the acceptance record has a decision of "Accept in principle" or
+"Accept with conditions", and the reviewers approved the pull request that
+contains it.</p>
 <h2 id="the-five-stage-pipeline">The five-stage pipeline</h2>
 <table>
 <thead>
@@ -1841,7 +2106,7 @@ change being re-reported.</p>
 <h2 id="the-document-template">The document template</h2>
 <p><a href="../SOURCE_TEMPLATE/"><code>SOURCE_TEMPLATE.md</code></a> is the skeleton for a source README,
 capturing the structure <a href="../CEMS/">CEMS</a> and <a href="../Charter/">Charter</a>
-converged on: Collections → Object model (+ Mermaid) → per-type field-carriage
+converged on: Selection and acceptance → Collections → Object model (+ Mermaid) → per-type field-carriage
 tables → Tracking over time → Cross-source linkage → Hazard codes → Examples →
 Reference files → Decisions → Resources. Copy it to
 <code>docs/model/sources/&lt;SOURCE&gt;/README.md</code> and fill it in. CEMS and Charter are the
