@@ -7,8 +7,8 @@ EM-DAT is a global database on natural and technological disasters, containing e
 This document maps one EM-DAT record (one `DisNo.`) to one [event item](#event-item), one [hazard item](#hazard-item) and zero to six [impact items](#impact-item).
 
 - **Mapped:** the EM-DAT classification keys that have a code in the [Hazard Type Mapping](#hazard-type-mapping) of the transformer.
-- **Not mapped now:** 13 keys have an UNDRR 2025 code in the [taxonomy](../../taxonomy.md#cross-classification-mapping), but the transformer has no mapping for them. A record with one of these keys gives no item. See [Known limits](#known-limits), item 1.
-  `nat-bio-epi-bac`, `nat-bio-epi-fun`, `nat-bio-epi-par`, `nat-bio-epi-pri`, `nat-bio-epi-vir`, `nat-bio-inf-gra`, `nat-bio-inf-inf`, `nat-bio-inf-loc`, `nat-bio-inf-wor`, `nat-ext-spa-ene`, `tec-ind-gas-gas`, `tec-ind-oil-oil`, `tec-ind-poi-poi`
+- **Not mapped now:** 11 keys have an UNDRR 2025 code in the [taxonomy](../../taxonomy.md#cross-classification-mapping), but the transformer has no mapping for them. A record with one of these keys gives no item. See [Known limits](#known-limits), item 1.
+  `nat-bio-epi-bac`, `nat-bio-epi-fun`, `nat-bio-epi-par`, `nat-bio-epi-pri`, `nat-bio-epi-vir`, `nat-bio-inf-gra`, `nat-bio-inf-inf`, `nat-bio-inf-wor`, `nat-ext-spa-ene`, `tec-ind-gas-gas`, `tec-ind-poi-poi`
 - **Not mapped:** 5 keys have no UNDRR 2025 code in the taxonomy: `nat-bio-ani-ani`, `nat-geo-mmd-roc`, `nat-hyd-mmw-roc`, `nat-hyd-mmw-sub`, `tec-mis-mis-mis`.
 - **Columns not mapped:** `Associated Types`, `Historic` (see [Known limits](#known-limits)), and the impact columns listed in [Impact Field Mapping](#impact-field-mapping).
 
@@ -262,7 +262,7 @@ These questions are open. Each one has an issue.
 
 | # | Limit | Issue |
 | --- | ----- | ----- |
-| 1 | 13 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see [Scope](#scope)). A record with one of these keys fails, and the transformer only writes a warning to the log. The [source template](../SOURCE_TEMPLATE.md) asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243), [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
+| 1 | 11 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see [Scope](#scope)). A record with one of these keys fails, and the transformer only writes a warning to the log. The [source template](../SOURCE_TEMPLATE.md) asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243), [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
 | 2 | 5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0502 Cold Wave, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243) |
 | 3 | The hazard item has only the UNDRR 2025 code. EM-DAT subtypes that share a code (forest fire and land fire → EN0205) are then the same on the hazard item | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
 | 4 | `Associated Types` is not mapped. EM-DAT gives secondary hazards "cascading from or co-occurring" with the main type for about 14% of the records (EM-DAT documentation). A flood with a landslide is found only as a flood. The model has a rule for multi-hazard events, and this mapping does not apply it yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#246](https://github.com/IFRCGo/monty-stac-extension/issues/246) |
