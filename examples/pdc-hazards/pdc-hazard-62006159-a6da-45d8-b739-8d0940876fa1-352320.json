@@ -44,8 +44,8 @@
     ],
     "monty:corr_id": "20250627-MEX-979608-GH0201-1-GCDB",
     "monty:hazard_detail": {
-      "severity_value": 0.1,
-      "severity_unit": "PDC Severity Score",
+      "severity_value": 4,
+      "severity_unit": "PDC alert level (rank 1 to 4)",
       "severity_label": "WARNING",
       "estimate_type": "primary"
     },
