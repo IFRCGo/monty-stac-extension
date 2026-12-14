@@ -200,6 +200,9 @@ The EM-DAT Classification Key (e.g., `nat-hyd-flo-flo`) should be used along wit
 
 This mapping enables standardized hazard categorization while preserving EM-DAT's original classification in the source properties.
 
+> [!WARNING]
+> **Known limits.** For some EM-DAT keys, no UNDRR-ISC 2025 code is correct for all the records of the key. These are the epidemic keys (`nat-bio-epi-*`), which EM-DAT classifies by pathogen and UNDRR-ISC by transmission route, and the general keys `nat-met-sto-sto`, `nat-met-ext-sev`, `nat-geo-vol-vol` and `tec-ind-ind-ind`. The UNDRR-ISC code of these items is the least wrong code, and it can be wrong for one record. Use the EM-DAT key in `monty:hazard_codes` to search these hazards. The list of keys and the reason for each one are in [Known limits of the EM-DAT crosswalk](../../taxonomy.md#known-limits-of-the-em-dat-crosswalk). When an EM-DAT key has several rows in the crosswalk, the transformer takes the row with the mark **(default)**.
+
 ### Hazard Item
 
 An EM-DAT disaster **ALWAYS** produces one [**hazard STAC item**](https://github.com/IFRCGo/monty-stac-extension#hazard) with its event item. The example is [emdat-hazards/emdat-hazard-2024-0796-ESP.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/emdat-hazards/emdat-hazard-2024-0796-ESP.json).
@@ -260,7 +263,7 @@ These questions are open. Each one has an issue.
 | # | Limit | Issue |
 | --- | ----- | ----- |
 | 1 | 13 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see [Scope](#scope)). A record with one of these keys fails, and the transformer only writes a warning to the log. The [source template](../SOURCE_TEMPLATE.md) asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243), [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
-| 2 | 5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0503 Dzud, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243) |
+| 2 | 5 general EM-DAT keys get a specific UNDRR 2025 code: Storm (General) → MH0103 Thunderstorm, Severe winter conditions → MH0502 Cold Wave, Volcanic activity (General) → GH0201 Lava Flows, Industrial accident (General) → TL0309 Natech, Infectious disease (General) → BI0101 Airborne Diseases | [#243](https://github.com/IFRCGo/monty-stac-extension/issues/243) |
 | 3 | The hazard item has only the UNDRR 2025 code. EM-DAT subtypes that share a code (forest fire and land fire → EN0205) are then the same on the hazard item | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
 | 4 | `Associated Types` is not mapped. EM-DAT gives secondary hazards "cascading from or co-occurring" with the main type for about 14% of the records (EM-DAT documentation). A flood with a landslide is found only as a flood. The model has a rule for multi-hazard events, and this mapping does not apply it yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#246](https://github.com/IFRCGo/monty-stac-extension/issues/246) |
 | 5 | `Historic` is not kept. EM-DAT marks records before 2000 as historic and "of lesser quality". An item does not show this. It will go to a common quality field of the spec, which is not designed yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#245](https://github.com/IFRCGo/monty-stac-extension/issues/245) |
