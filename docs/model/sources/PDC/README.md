@@ -189,7 +189,8 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 | Biomedical          | `BIOMEDICAL`         | EP    | nat-bio-epi-dis     | **BI0101**                     | BIO-INFECT   | Infectious Diseases              |
 | Drought             | `DROUGHT`            | DR    | nat-cli-dro-dro     | **MH0401**                     | MH-PRECIP    | Drought                          |
 | Earthquake          | `EARTHQUAKE`         | EQ    | nat-geo-ear-gro     | **GH0101**                     | GEO-SEIS     | Earthquake                       |
-| Extreme Temperature | `EXTREMETEMPERATURE` | HT    | nat-met-ext-hea     | **MH0501**                     | MH-TEMP      | Heatwave (also for cold, see the note) |
+| Extreme Temperature (heat) | `EXTREMETEMPERATURE` | HT | nat-met-ext-hea | **MH0501**                     | MH-TEMP      | Heatwave (see the note)          |
+| Extreme Temperature (cold) | `EXTREMETEMPERATURE` | CW | nat-met-ext-col | **MH0502**                     | MH-TEMP      | Cold Wave (see the note)         |
 | Flood               | `FLOOD`              | FL    | nat-hyd-flo-flo     | **MH0600**                     | MH-WATER     | Flooding (chapeau)               |
 | High Wind           | `HIGHWIND`           | VW    | nat-met-sto-sto     | **MH0301**                     | MH-WIND      | Wind (general)                   |
 | Landslide           | `LANDSLIDE`          | LS    | nat-geo-mmd-lan     | **GH0300**                     | GEO-GFAIL    | Gravitational Mass Movement      |
@@ -214,7 +215,12 @@ PDC (Pacific Disaster Center) tracks a wide range of natural and geopolitical ha
 > [!NOTE]
 > The codes of a type come from one row of the [Cross-Classification Mapping](../../taxonomy.md#cross-classification-mapping). The four geopolitical types have no EM-DAT code in that table, so they get only two codes. More specific [hazard codes](../../taxonomy.md#complete-2025-hazard-list) can be added following the characteristics of the event.
 >
-> **Extreme Temperature:** the transformer always uses `MH0501` (Heatwave) and `HT`, also for a cold event. The correct codes for a cold event are `MH0502` and `CW`. PDC gives no field that tells heat from cold, so this is not fixed yet.
+> **Extreme Temperature:** PDC gives no field that tells heat from cold, so the transformer reads the words of `hazard_Name` and `description` ([pystac-monty#319](https://github.com/IFRCGo/pystac-monty/pull/319), closes [#113](https://github.com/IFRCGo/pystac-monty/issues/113)). The match ignores case and starts at a word boundary:
+>
+> - **Cold** (`MH0502`, `nat-met-ext-col`, `CW`): `cold`, `freeze`, `freezing`, `chill`, `wind chill`, `windchill` or `winter`.
+> - **Heat** (`MH0501`, `nat-met-ext-hea`, `HT`): `heat` (also as the start of `heatwave`), or the whole word `hot` (not `hotel`).
+>
+> When the words are of both kinds (e.g. "Heat after the cold") or of neither kind (e.g. "Extreme Temperature" with no other clue), the transformer makes no item, logs a warning, and counts the hazard as a skipped row (not a failed row). No committed fixture is an `EXTREMETEMPERATURE` hazard, so how many PDC records fall in each class is not known.
 >
 > **Unknown `type_ID`:** the transformer logs a warning, makes no item for the hazard, and counts the hazard as a failed row.
 >
@@ -356,6 +362,9 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   [Observed hazards only](#observed-hazards-only-temporary-rule)).
 - **Unknown hazard types.** A `type_ID` that is not in the [Hazard Type Mapping](#hazard-type-mapping)
   gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.
+- **Extreme temperature not clearly heat or cold.** An `EXTREMETEMPERATURE` hazard whose name and
+  description have words of both heat and cold, or of neither, gives no item (see the
+  [Hazard Type Mapping](#hazard-type-mapping) note).
 - **Fields not mapped.** A `totalByAdmin` row has more fields than the 19 in [Impact Detail](#impact-detail).
   These are not mapped: the other `population` groups (`total0_14`, `total15_64`, `total65_69` to
   `total95_99`, `total100AndOver`, `vulnerable`, `vulnerable0_14`, `vulnerable15_64`,
