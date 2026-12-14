@@ -1298,6 +1298,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#real-events-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real events only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#observed-hazards-only-temporary-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1370,6 +1381,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#scope-by-pdc-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope by PDC type
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1422,6 +1444,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions (resolved)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decisions (resolved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1507,6 +1557,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#real-events-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real events only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#observed-hazards-only-temporary-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1579,6 +1640,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#scope-by-pdc-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope by PDC type
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1631,6 +1703,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions (resolved)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Decisions (resolved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1694,6 +1794,23 @@ warning (see <a href="#observed-hazards-only-temporary-rule">Observed hazards on
 <a href="352320-bundle.json">352320-bundle.json</a> names the two files for the batch exporter <code>pdc</code>.
 <code>scripts/check_example_drift.py</code> runs the transformer on the bundle and compares the result with
 the four examples.</p>
+<h2 id="real-events-only">Real events only</h2>
+<p>A PDC hazard record has a <code>category_ID</code>: <code>EVENT</code>, <code>EXERCISE</code>, <code>RESPONSE</code> or <code>OTHER</code>. PDC confirmed
+that only <code>EVENT</code> is a real hazard
+(<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>). <strong>The transformer makes no
+item for a record of another category</strong>, and counts it as skipped. This check comes before the
+observed-only rule below, and it has no switch.</p>
+<p>The ETL asks PDC for <code>EVENT</code> only, and the transformer skips any other category as a second
+safeguard. PDC confirmed that the filter on the category in the request is the correct method.</p>
+<p>The other categories are rare: from 2015 to 2026, PDC counts 113 <code>EXERCISE</code>, 145 <code>RESPONSE</code> and 3
+<code>OTHER</code> records of 505,281
+(<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257#issuecomment-7512995747">count</a>). The
+names of the <code>RESPONSE</code> records show a real event with a response label, for example "Hurricane
+Milton (Response Support)". Such a record is possibly a response, not a hazard, and its correct
+form in Monty is then a response item. This is not decided (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/279">#279</a>).</p>
+<p>All the records that we examined are <code>EVENT</code> (the sample data of this repository, the upstream
+fixtures, and 400 records of a 2025 extraction), so no real record of another category is
+available as a fixture. The transformer test changes the category of a fixture record.</p>
 <h2 id="observed-hazards-only-temporary-rule">Observed hazards only (temporary rule)</h2>
 <p>PDC publishes two kinds of hazard record with the same fields:</p>
 <ul>
@@ -1709,7 +1826,11 @@ the transformer wrote a warning as an observed event and hazard. So, as a tempor
 transformer makes items only for an observed hazard</strong>. A warning gives no item. The decision, the
 evidence and the evaluation are in <a href="https://github.com/IFRCGo/monty-stac-extension/issues/232">#232</a>.</p>
 <p>No PDC field tells the two kinds apart: <code>severity_ID</code> is a threat level (<code>WARNING</code> means "imminent or
-occurring"), and <code>category_ID</code> and <code>status</code> are the same for the two. The transformer reads the
+occurring"), and <code>category_ID</code> and <code>status</code> are the same for the two. PDC confirmed that the API has
+no field for this, and that <code>creator</code> is an internal value that is not a signal. PDC plans a
+certainty field; the rule stays until then
+(<a href="https://github.com/IFRCGo/monty-stac-extension/issues/232#issuecomment-7369010083">#232</a>). The
+<code>type_ID</code> of a hazard does not change between updates. The transformer reads the
 <strong>first sentence of <code>description</code></strong>, which PDC writes from one template for each product:</p>
 <table>
 <thead>
@@ -1805,7 +1926,12 @@ warning in the log, so a new PDC template shows as a count that rises.</p>
 <li><strong>Exposure list</strong> of each hazard: <code>https://sentry.pdc.org/hp_srv/services/hazard/{uuid}/exposure</code>.
    It gives the timestamps of the exposure snapshots.</li>
 <li><strong>Exposure detail</strong> of each snapshot: <code>https://sentry.pdc.org/hp_srv/services/hazard/{uuid}/exposure/{timestamp}</code>.</li>
-<li><strong>Hazard area</strong> (GeoJSON): <code>https://sentry.pdc.org/hp_srv/services/mags/1/json/get_mags?hazard_id={hazard_ID}</code>.</li>
+<li><strong>Hazard area</strong> (GeoJSON): <code>https://sentry.pdc.org/hp_srv/services/mags/1/json/get_mags?hazard_id={hazard_ID}</code>.
+   The response is a GeoJSON FeatureCollection (the PDC Smart Alert). Hazards from about ID 85333
+   (October 2018) can have one. An older hazard, or a hazard without a Smart Alert, gives an empty
+   collection, not a 404. When there are several features, the one with <code>isActive: true</code> is the
+   current alert. The area of the alert is larger than the hazard itself
+   (<a href="https://github.com/IFRCGo/montandon-etl/issues/467">montandon-etl#467</a>).</li>
 </ol>
 <p>The ETL keeps a hash of each exposure detail, without its timestamp. A snapshot with the same
 content as the one before it is not sent again to the transformer.</p>
@@ -1833,7 +1959,7 @@ content as the one before it is not sent again to the transformer.</p>
 <tr>
 <td>Event</td>
 <td>1</td>
-<td>When the hazard is <a href="#observed-hazards-only-temporary-rule">observed</a> and <code>type_ID</code> is in the <a href="#hazard-type-mapping">Hazard Type Mapping</a></td>
+<td>When the record is a <a href="#real-events-only">real event</a>, the hazard is <a href="#observed-hazards-only-temporary-rule">observed</a> and <code>type_ID</code> is in the <a href="#hazard-type-mapping">Hazard Type Mapping</a></td>
 </tr>
 <tr>
 <td>Hazard</td>
@@ -1889,7 +2015,7 @@ second.</p>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time">start_datetime, end_datetime</a></td>
 <td><code>start_Date</code>, <code>end_Date</code></td>
-<td>Milliseconds since epoch, converted to UTC</td>
+<td>Milliseconds since epoch, converted to UTC. <code>end_Date</code> is <strong>not</strong> an observed end of the hazard, and this mapping must change (see <a href="#limitations-and-exclusions">Limitations</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">title</a></td>
@@ -1939,7 +2065,7 @@ second.</p>
 <tr>
 <td><code>Maps</code> asset</td>
 <td><code>geojson_path</code></td>
-<td>The hazard area GeoJSON, with <code>type: geojson</code>. The ETL stores a copy of the <code>get_mags</code> response and gives its URL. The examples use the PDC <code>get_mags</code> URL</td>
+<td>The hazard area GeoJSON, with <code>type: geojson</code>. The ETL stores a copy of the <code>get_mags</code> response and gives its URL. The examples use the PDC <code>get_mags</code> URL. The response is the PDC Smart Alert, a FeatureCollection that can be empty (see <a href="#data-flow">Data flow</a>)</td>
 </tr>
 <tr>
 <td><code>report</code> asset</td>
@@ -1984,6 +2110,7 @@ second.</p>
 <th><strong>UNDRR-ISC 2025</strong> (Reference)</th>
 <th>Cluster</th>
 <th>Description</th>
+<th>PDC definition (9 Dec 2026)</th>
 </tr>
 </thead>
 <tbody>
@@ -1995,6 +2122,7 @@ second.</p>
 <td><strong>MH0801</strong></td>
 <td>MH-TERR</td>
 <td>Avalanche</td>
+<td></td>
 </tr>
 <tr>
 <td>Biomedical</td>
@@ -2003,7 +2131,8 @@ second.</p>
 <td>nat-bio-epi-dis</td>
 <td><strong>BI0101</strong></td>
 <td>BIO-INFECT</td>
-<td>Infectious Diseases</td>
+<td>Airborne Diseases (wrong for most records, see the note)</td>
+<td></td>
 </tr>
 <tr>
 <td>Drought</td>
@@ -2013,6 +2142,7 @@ second.</p>
 <td><strong>MH0401</strong></td>
 <td>MH-PRECIP</td>
 <td>Drought</td>
+<td></td>
 </tr>
 <tr>
 <td>Earthquake</td>
@@ -2022,6 +2152,7 @@ second.</p>
 <td><strong>GH0101</strong></td>
 <td>GEO-SEIS</td>
 <td>Earthquake</td>
+<td></td>
 </tr>
 <tr>
 <td>Extreme Temperature (heat)</td>
@@ -2031,6 +2162,7 @@ second.</p>
 <td><strong>MH0501</strong></td>
 <td>MH-TEMP</td>
 <td>Heatwave (see the note)</td>
+<td>Extreme heat and extreme cold, including wind chill</td>
 </tr>
 <tr>
 <td>Extreme Temperature (cold)</td>
@@ -2040,6 +2172,7 @@ second.</p>
 <td><strong>MH0502</strong></td>
 <td>MH-TEMP</td>
 <td>Cold Wave (see the note)</td>
+<td>Extreme heat and extreme cold, including wind chill</td>
 </tr>
 <tr>
 <td>Flood</td>
@@ -2049,6 +2182,7 @@ second.</p>
 <td><strong>MH0600</strong></td>
 <td>MH-WATER</td>
 <td>Flooding (chapeau)</td>
+<td></td>
 </tr>
 <tr>
 <td>High Wind</td>
@@ -2058,6 +2192,7 @@ second.</p>
 <td><strong>MH0301</strong></td>
 <td>MH-WIND</td>
 <td>Wind (general)</td>
+<td></td>
 </tr>
 <tr>
 <td>Landslide</td>
@@ -2067,15 +2202,17 @@ second.</p>
 <td><strong>GH0300</strong></td>
 <td>GEO-GFAIL</td>
 <td>Gravitational Mass Movement</td>
+<td></td>
 </tr>
 <tr>
 <td>Severe Weather</td>
 <td><code>SEVEREWEATHER</code></td>
 <td>ST</td>
-<td>nat-met-sto-sto</td>
+<td>nat-met-sto-sev</td>
 <td><strong>MH0103</strong></td>
 <td>MH-CONV</td>
-<td>Thunderstorm</td>
+<td>Thunderstorm (nearest code; the type is a catch-all, see the note)</td>
+<td>Rain, heavy rain, fog, freezing rain and general weather warnings</td>
 </tr>
 <tr>
 <td>Storm</td>
@@ -2085,6 +2222,7 @@ second.</p>
 <td><strong>MH0103</strong></td>
 <td>MH-CONV</td>
 <td>Thunderstorm</td>
+<td>Thunderstorms, squalls, severe local storms</td>
 </tr>
 <tr>
 <td>Tornado</td>
@@ -2094,6 +2232,7 @@ second.</p>
 <td><strong>MH0305</strong></td>
 <td>MH-WIND</td>
 <td>Tornado</td>
+<td></td>
 </tr>
 <tr>
 <td>Tropical Cyclone</td>
@@ -2102,7 +2241,8 @@ second.</p>
 <td>nat-met-sto-tro</td>
 <td><strong>MH0306</strong></td>
 <td>MH-WIND</td>
-<td>Tropical Cyclone</td>
+<td>Depression or cyclone</td>
+<td>Tropical cyclones, hurricanes, tropical storms, and extra-tropical cyclones</td>
 </tr>
 <tr>
 <td>Tsunami</td>
@@ -2112,6 +2252,7 @@ second.</p>
 <td><strong>MH0705</strong></td>
 <td>MH-MARINE</td>
 <td>Tsunami</td>
+<td></td>
 </tr>
 <tr>
 <td>Volcano</td>
@@ -2120,7 +2261,8 @@ second.</p>
 <td>nat-geo-vol-vol</td>
 <td><strong>GH0201</strong></td>
 <td>GEO-VOLC</td>
-<td>Lava Flows</td>
+<td>General volcanic activity, including ash. The ash code <code>GH0202</code> is not used, because the type is general</td>
+<td>Eruptions and ash, mainly from the Volcanic Ash Advisory Centers</td>
 </tr>
 <tr>
 <td>Wildfire</td>
@@ -2130,6 +2272,7 @@ second.</p>
 <td><strong>EN0205</strong></td>
 <td>ENV-FOREST</td>
 <td>Wildfires</td>
+<td></td>
 </tr>
 <tr>
 <td>Winter Storm</td>
@@ -2138,7 +2281,8 @@ second.</p>
 <td>nat-met-sto-bli</td>
 <td><strong>MH0403</strong></td>
 <td>MH-PRECIP</td>
-<td>Blizzard</td>
+<td>Blizzard (nearest code; the type also holds snow and ice storms)</td>
+<td>Snow, blizzard, ice storm</td>
 </tr>
 </tbody>
 </table>
@@ -2197,12 +2341,16 @@ second.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The codes of a type come from one row of the <a href="../../taxonomy/#cross-classification-mapping">Cross-Classification Mapping</a>. The four geopolitical types have no EM-DAT code in that table, so they get only two codes. More specific <a href="../../taxonomy/#complete-2025-hazard-list">hazard codes</a> can be added following the characteristics of the event.</p>
-<p><strong>Extreme Temperature:</strong> PDC gives no field that tells heat from cold, so the transformer reads the words of <code>hazard_Name</code> and <code>description</code> (<a href="https://github.com/IFRCGo/pystac-monty/pull/319">pystac-monty#319</a>, closes <a href="https://github.com/IFRCGo/pystac-monty/issues/113">#113</a>). The match ignores case and starts at a word boundary:</p>
+<p><strong>PDC definitions:</strong> the last column has the words of PDC for six broad types, as <a href="https://github.com/IFRCGo/monty-stac-extension/issues/257#issuecomment-7581032572">posted in #257</a>.</p>
+<p><strong>Extreme Temperature:</strong> PDC confirms that the type holds heat and cold (wind chill included), and gives no field that tells heat from cold, so the transformer reads the words of <code>hazard_Name</code> and <code>description</code> (<a href="https://github.com/IFRCGo/pystac-monty/pull/319">pystac-monty#319</a>, closes <a href="https://github.com/IFRCGo/pystac-monty/issues/113">#113</a>). The match ignores case and starts at a word boundary:</p>
 <ul>
 <li><strong>Cold</strong> (<code>MH0502</code>, <code>nat-met-ext-col</code>, <code>CW</code>): <code>cold</code>, <code>freeze</code>, <code>freezing</code>, <code>chill</code>, <code>wind chill</code>, <code>windchill</code> or <code>winter</code>.</li>
 <li><strong>Heat</strong> (<code>MH0501</code>, <code>nat-met-ext-hea</code>, <code>HT</code>): <code>heat</code> (also as the start of <code>heatwave</code>), or the whole word <code>hot</code> (not <code>hotel</code>).</li>
 </ul>
 <p>When the words are of both kinds (e.g. "Heat after the cold") or of neither kind (e.g. "Extreme Temperature" with no other clue), the transformer makes no item, logs a warning, and counts the hazard as a skipped row (not a failed row). No committed fixture is an <code>EXTREMETEMPERATURE</code> hazard, so how many PDC records fall in each class is not known.</p>
+<p><strong>Cyclone:</strong> PDC says that the type also holds extra-tropical cyclones. So the code is <code>MH0306</code> (Depression or Cyclone), not <code>MH0309</code> (Tropical Cyclone), by the rule of the <a href="../../taxonomy/#cross-classification-mapping">taxonomy</a> for <code>nat-met-sto-tro</code> (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/94">#94</a>).</p>
+<p><strong>Severe Weather:</strong> PDC uses the type as a catch-all for rain, fog, freezing rain and general weather warnings. The codes are those of the crosswalk row for severe weather: <code>ST</code>, <code>nat-met-sto-sev</code>, <code>MH0103</code>. <code>MH0103</code> (Thunderstorm) is the nearest code, not an exact one (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>).</p>
+<p><strong>Biomedical:</strong> the transformer gives <code>BI0101</code> (Airborne Diseases) to all the records, and this is wrong for most of them. Of the 1,366 <code>BIOMEDICAL</code> hazards from 2015 to 2026, about 84% are air quality alerts, 12% are disease outbreaks and 3% are water contamination alerts (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257#issuecomment-7584950770">count by name</a>). The ETL fetches the type. The codes are an open decision (see <a href="#scope-by-pdc-type">Scope by PDC type</a>).</p>
 <p><strong>Unknown <code>type_ID</code>:</strong> the transformer logs a warning, makes no item for the hazard, and counts the hazard as a failed row.</p>
 <p><strong>Types with no UNDRR-ISC 2025 code:</strong> the transformer makes no item for the eight types below, logs a warning, and counts the hazard as a failed row. A hazard item must have one UNDRR-ISC 2025 code, and the 2025 profiles have no code at the granularity that PDC states for these types. A specific code would add precision that PDC does not give (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>).</p>
 <table>
@@ -2283,9 +2431,134 @@ second.</p>
 </tr>
 </tbody>
 </table>
-<p>The eight types are 37,717 of the 546,722 hazards that PDC lists, about 7%. Combat is 60% of them. The counts are PDC's totals for all time, from the <code>get_hazards_count_all</code> service, as <a href="https://github.com/IFRCGo/monty-stac-extension/pull/227#issuecomment-7335459747">posted in #227</a> on 2 December 2026. They include warnings, which give no item under the <a href="#observed-hazards-only-temporary-rule">observed hazards rule</a>, so the number of items lost is smaller. PDC also lists three types that are not in the mapping and so give no item: <code>EQUIPMENT</code> (75), <code>INCIDENT</code> (391) and <code>UNIT</code> (267). A later rule that reads the PDC name and description could give some of these hazards a specific code (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>); this is not scheduled.</p>
+<p>The eight types are 37,717 of the 546,722 hazards that PDC lists, about 7%. Combat is 60% of them. The counts are PDC's totals for all time, from the <code>get_hazards_count_all</code> service, as <a href="https://github.com/IFRCGo/monty-stac-extension/pull/227#issuecomment-7335459747">posted in #227</a> on 2 December 2026. They include warnings, which give no item under the <a href="#observed-hazards-only-temporary-rule">observed hazards rule</a>, so the number of items lost is smaller. PDC also lists three types that are not in the mapping and so give no item: <code>EQUIPMENT</code> (75), <code>INCIDENT</code> (391) and <code>UNIT</code> (267). PDC retired <code>INCIDENT</code>. PDC did not give the meaning of <code>EQUIPMENT</code> and <code>UNIT</code>. PDC plans new types in 2027 (air quality, for example); a new type is an unknown <code>type_ID</code> until the mapping has it, so it shows as failed rows. A later rule that reads the PDC name and description could give some of these hazards a specific code (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>); this is not scheduled.</p>
+<p><strong>A second count, on a different base.</strong> PDC also gave its count of <strong>public</strong> hazards from 2015 to 2 December 2026: 479,713 hazards, of which 30,860 are of the eight types (<code>COMBAT</code> 18,228, <code>MARINE</code> 4,658, <code>ACCIDENT</code> 4,458, <code>HIGHSURF</code> 1,927, <code>CYBER</code> 1,513, <code>MANMADE</code> 33, <code>OCCURRENCE</code> 22, <code>WEAPONS</code> 21), as <a href="https://github.com/IFRCGo/pystac-monty/issues/304#issuecomment-7368958856">posted in pystac-monty#304</a>. The two counts do not have the same period and the same visibility, so do not mix them: <code>INCIDENT</code> is 391 in the first one and 8 in the second one.</p>
+<p><strong>PDC definitions of two of the eight types.</strong> <code>HIGHSURF</code>: high surf and large coastal surf alerts, mostly from national meteorological agencies. <code>MARINE</code>: alerts for coastal waters, offshore waters and high seas, usually warnings for shipping and marine activities. The two types are alerts for people at sea or on the shore, and the 2025 profiles have no code at this level, so they still give no item.</p>
 <p><strong>Scope decision — <code>HIGHWIND</code> (<a href="https://github.com/IFRCGo/pystac-monty/issues/196">pystac-monty#196</a>):</strong> PDC issues <code>HighWind</code> from NWS High Wind Warnings/Advisories — sustained wind of 40 mph (35 kt) or more for 1 hour or more, or gusts of 58 mph (50 kt) or more, when no tropical cyclone or thunderstorm is present. This is a general wind event, not a Beaufort-scale term. So it maps to <strong>MH0301 (Wind)</strong>, not <strong>MH0303 (Gale)</strong>. This choice follows the existing GLIDE↔EM-DAT↔UNDRR crosswalk in <a href="../../taxonomy/#complete-2025-hazard-list">taxonomy.md</a> (<code>VW</code> → <code>nat-met-sto-sto</code> → <code>MH0301</code>).</p>
 </div>
+<h3 id="scope-by-pdc-type">Scope by PDC type</h3>
+<p>The scope has one rule: <strong>a PDC type is in scope when it is a hazard and one UNDRR-ISC 2025 code
+fits it at the precision that PDC gives.</strong> An impact is not a condition: the PDC hazard and its
+exposure figures are different items. Societal types are in scope by the same rule as natural
+types (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/176">#176</a>).</p>
+<p>"ETL" says if the ETL asks PDC for the type. "Items" says what the transformer does with a real,
+observed record of the type.</p>
+<table>
+<thead>
+<tr>
+<th><code>type_ID</code></th>
+<th>ETL</th>
+<th>Items</th>
+<th>UNDRR-ISC 2025</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AVALANCHE</code>, <code>DROUGHT</code>, <code>EARTHQUAKE</code>, <code>EXTREMETEMPERATURE</code>, <code>FLOOD</code>, <code>HIGHWIND</code>, <code>LANDSLIDE</code>, <code>SEVEREWEATHER</code>, <code>STORM</code>, <code>TORNADO</code>, <code>CYCLONE</code>, <code>TSUNAMI</code>, <code>VOLCANO</code>, <code>WILDFIRE</code>, <code>WINTERSTORM</code></td>
+<td>Fetched</td>
+<td>Yes</td>
+<td>See the <a href="#hazard-type-mapping">mapping</a></td>
+<td>Natural hazard with a code</td>
+</tr>
+<tr>
+<td><code>BIOMEDICAL</code></td>
+<td>Fetched</td>
+<td>Yes, with <code>BI0101</code></td>
+<td><code>BI0101</code>, to change</td>
+<td>Disease outbreaks are in scope. Air quality and water contamination alerts are not infections. The code of each disease is an open decision</td>
+</tr>
+<tr>
+<td><code>CIVILUNREST</code>, <code>POLITICALCONFLICT</code></td>
+<td>Not fetched</td>
+<td>Yes</td>
+<td><code>SO0103</code></td>
+<td>In scope. Not fetched until a sample of each type passes the observed-only rule</td>
+</tr>
+<tr>
+<td><code>ACTIVESHOOTER</code>, <code>TERRORISM</code></td>
+<td>Not fetched</td>
+<td>Yes</td>
+<td><code>SO0301</code></td>
+<td>Same as above. <code>SO0301</code> (Violence) fits the two types and adds no narrower class</td>
+</tr>
+<tr>
+<td><code>COMBAT</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>A hazard, but no code fits. See below</td>
+</tr>
+<tr>
+<td><code>WEAPONS</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>The type does not say which weapon or which use</td>
+</tr>
+<tr>
+<td><code>ACCIDENT</code>, <code>MANMADE</code>, <code>CYBER</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>A hazard, but the Technological type has no general code</td>
+</tr>
+<tr>
+<td><code>HIGHSURF</code>, <code>MARINE</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>Alerts for people at sea or on the shore. No code for wave action or for general marine conditions</td>
+</tr>
+<tr>
+<td><code>OCCURRENCE</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>The type has no hazard meaning</td>
+</tr>
+<tr>
+<td><code>INCIDENT</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>Retired by PDC</td>
+</tr>
+<tr>
+<td><code>EQUIPMENT</code>, <code>UNIT</code></td>
+<td>Not fetched</td>
+<td>No item</td>
+<td>None</td>
+<td>Meaning not known. The names suggest PDC resources, not hazards, and 27 of the 113 exercise records have these types</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to include or exclude societal hazards.</strong> All the societal codes start with <code>SO</code>, and no
+other code does. The event and impact items have the code in <code>monty:hazard_codes</code> with the GLIDE
+code; the hazard item has only the UNDRR-ISC code. The filters below are CQL2 text for the STAC
+API:</p>
+<ul>
+<li>Only societal hazards: <code>a_overlaps("monty:hazard_codes", ('SO0103', 'SO0301'))</code>. Add the other
+  <code>SO</code> codes when a source uses them.</li>
+<li>No societal hazard: <code>NOT a_overlaps("monty:hazard_codes", ('SO0103', 'SO0301'))</code>.</li>
+</ul>
+<p>Do not use the GLIDE code for this: <code>CE</code> is societal, but <code>OT</code> is also the GLIDE code of natural
+types (<code>WINTERSTORM</code>, for example).</p>
+<p><strong><code>COMBAT</code>.</strong> The type is a hazard, and it is the largest of the types with no item (18,228 public
+hazards from 2015). It gives no item because of the code, not because of the scope:</p>
+<ul>
+<li>The Conflict cluster has two codes for armed conflict: <code>SO0101</code> (international) and <code>SO0102</code>
+  (non-international). The PDC type does not say which one applies, and the cluster has no general
+  code. Either code would add a legal classification that PDC does not give.</li>
+<li><code>SO0201</code> (Explosive Ordnance), the old code, is a post-conflict hazard. It is the wrong class.</li>
+<li><code>SO0301</code> (Violence) is in the Behavioural cluster. <code>TERRORISM</code> and <code>ACTIVESHOOTER</code> use it because
+  no narrower code is necessary for them. For <code>COMBAT</code> it would put an armed conflict in the wrong
+  cluster.</li>
+</ul>
+<p>The proposal for <code>COMBAT</code> is in two steps, and the first one is a taxonomy decision
+(<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>): (1) decide if the taxonomy can give a code to an armed conflict whose
+class is not known; (2) only then map <code>COMBAT</code>, and test a sample against the observed-only rule,
+as for the other societal types. Until then, <code>COMBAT</code> gives no item.</p>
 <h2 id="hazard-item">Hazard Item</h2>
 <p>The hazard item is a copy of the event item, with these differences:</p>
 <table>
@@ -2332,22 +2605,72 @@ second.</p>
 <p>All the other fields (geometry, datetime, <code>monty:country_codes</code>, <code>monty:corr_id</code>, keywords, assets)
 are the same as the event.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"severity_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"severity_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PDC Severity Score"</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"severity_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;severity_ID, e.g. WARNING&gt;"</span><span class="p">,</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"severity_value"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"severity_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PDC alert level (rank 1 to 4)"</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"severity_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WARNING"</span><span class="p">,</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">"estimate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"primary"</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
 </code></pre></div>
+<p>PDC has no number for the severity of a hazard. <code>severity_ID</code> is one of four ordered alert levels
+(<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>). The schema requires a number,
+so <code>severity_value</code> is the rank of the level:</p>
+<table>
+<thead>
+<tr>
+<th><code>severity_ID</code></th>
+<th style="text-align: right;"><code>severity_value</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INFORMATION</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>ADVISORY</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>WATCH</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>WARNING</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Another value</td>
+<td style="text-align: right;">0, with a warning in the log</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>severity_value</code> is always <code>0.1</code>. It is a placeholder, because the schema requires a value and PDC
-gives no number. Do not use it. The PDC severity is in <code>severity_label</code>.</p>
+<p>The rank is ordinal. It is not a measure of the hazard: PDC describes the level as the likelihood
+of impact, from the severity and the certainty that the source gives. Do not calculate with it,
+and do not compare it with the severity of another source. Use it only to sort or to filter PDC
+hazards. Before this change, the value was always the placeholder <code>0.1</code>.</p>
 </div>
 <h2 id="impact-item">Impact item</h2>
 <p>The transformer makes one impact item for each snapshot, each <a href="#impact-detail">impact field</a> and each
 row of <code>totalByAdmin</code>, when the field has a value in that row. A field without a value gives no item.
 An invalid snapshot is skipped with a warning; the event and the hazard are still made. When two
 snapshots have the same timestamp, the transformer keeps the last one.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Do not add the impact items of a hazard together.</strong></p>
+<ul>
+<li><strong>Snapshots.</strong> Each snapshot is a new estimate for the same hazard, and it gives its own full
+  set of impact items. A sum over the snapshots counts the same people many times. Use the latest
+  snapshot (the latest <code>datetime</code>), or the maximum.</li>
+<li><strong>Categories.</strong> In one snapshot, <code>people</code> (<code>population.total</code>) is the total of the age groups,
+  not one more group. In the sample data, <code>population.total</code> is 1,620,000 and the 14 age groups
+  (<code>total0_4</code> to <code>total65_Plus</code>) add up to 1,620,000. A sum over the people categories counts
+  each person two times.</li>
+</ul>
+<p>A measured case with six snapshots is in
+<a href="https://github.com/IFRCGo/monty-stac-extension/issues/176#issuecomment-7275677694">#176</a>.</p>
+</div>
 <p>The impact item is a copy of the event item, with these differences:</p>
 <table>
 <thead>
@@ -2572,8 +2895,37 @@ so the item has no <code>unit</code>.</p>
   offered targeted exports of its historical database on request.</li>
 <li><strong>Unchanged snapshots.</strong> The ETL does not send a snapshot that has the same content as the one
   before it, so such a snapshot gives no impact item.</li>
+<li><strong>Exercises, responses and other categories.</strong> A record whose <code>category_ID</code> is not <code>EVENT</code> gives
+  no item (see <a href="#real-events-only">Real events only</a>).</li>
 <li><strong>Warnings.</strong> A hazard that is not observed gives no item (see
   <a href="#observed-hazards-only-temporary-rule">Observed hazards only</a>).</li>
+<li><strong>No observed end.</strong> <code>end_datetime</code> is <code>end_Date</code>. PDC has no observed-end field. <code>end_Date</code> can
+  be a real end, an estimate given by the source, or a placeholder that PDC pushes forward at each
+  update, and nothing in the record says which. When <code>autoexpire</code> is <code>N</code>, PDC sets <code>end_Date</code> far in
+  the future (about the year 2200) for hazards that a person closes by hand. In the sample data,
+  the volcano record starts on 2025-06-27 and its <code>end_Date</code> is 2025-07-18; this is not the end of
+  the volcanic activity. In Monty, <code>end_datetime</code> is the end of the hazard, not the end of the
+  record, so this mapping is not correct. The model rule is proposed in
+  <a href="https://github.com/IFRCGo/monty-stac-extension/pull/280">#280</a>, and the PDC change in
+  <a href="https://github.com/IFRCGo/pystac-monty/pull/324">pystac-monty#324</a>.</li>
+<li><strong>No final exposure.</strong> The exposure of a hazard has no "final" flag. The latest snapshot
+  (<code>hazard/{uuid}/exposure/latest</code>) is the last one that PDC calculated, also for an expired hazard.</li>
+<li><strong>Zero exposure.</strong> An exposure of zero is a real PDC value (a hazard in an area with no
+  population, for example). It is not a sign that the model did not run, and it is not the same
+  case as the 404 of old hazards.</li>
+<li><strong>No exposure area by severity.</strong> PDC plans it for the next version of its API (early 2027).</li>
+<li><strong>No source of the record.</strong> PDC makes its hazards from many feeds (national weather services,
+  USGS, models, its own operations), and the API has no field that names the feed. PDC plans one
+  for version 2 of the API. The items do not say where the hazard comes from.
+  <code>master_Incident_ID</code> is not mapped: it starts with a number that seems to identify the feed
+  (<code>130</code> in the sample data), and PDC gave the meaning of two values only (<code>2000</code> for the AI Hazard
+  Finder and <code>3000</code> for a manual hazard).</li>
+<li><strong>Earthquakes repeat USGS.</strong> PDC confirmed that all its earthquakes come from USGS. A PDC
+  earthquake event and the <a href="../USGS/">USGS</a> event of the same earthquake are two source
+  events, with no <code>related</code> link between them: we have no PDC earthquake record that shows a USGS
+  identifier. The pairing of the two is a task of the cross-source correlation
+  (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/190">#190</a>), not of a <code>monty:corr_id</code>
+  equality.</li>
 <li><strong>Unknown hazard types.</strong> A <code>type_ID</code> that is not in the <a href="#hazard-type-mapping">Hazard Type Mapping</a>
   gives no item. The eight types with no UNDRR-ISC 2025 code give no item too.</li>
 <li><strong>Extreme temperature not clearly heat or cold.</strong> An <code>EXTREMETEMPERATURE</code> hazard whose name and
@@ -2588,6 +2940,147 @@ so the item has no <code>unit</code>.</p>
 <li><strong>No polygon geometry.</strong> All the items have the hazard point as geometry. The hazard area is only
   in the <code>Maps</code> asset.</li>
 </ul>
+<h2 id="decisions-resolved">Decisions (resolved)</h2>
+<p>The reasons are in the linked threads. The open points are below the table and in
+<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Which records are real events</strong></td>
+<td>Only <code>category_ID</code> <code>EVENT</code>. A record of another category (<code>EXERCISE</code>, <code>RESPONSE</code>, <code>OTHER</code>) gives no item. The ETL asks PDC for <code>EVENT</code> only. For the items made before this rule: the 113 <code>EXERCISE</code> items are removed, by ID; the 148 <code>RESPONSE</code> and <code>OTHER</code> items are kept as they are and get no updates, until the decision of <a href="https://github.com/IFRCGo/monty-stac-extension/issues/279">#279</a> (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Observed hazard or warning</strong></td>
+<td>Items only for an observed hazard, by the first sentence of <code>description</code>. Temporary, until PDC has a certainty field or Monty has a forecast qualifier (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/232">#232</a>).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Types with no UNDRR-ISC 2025 code</strong></td>
+<td>The eight types give no item. No code is used that is more specific than the PDC type (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/pull/227">#227</a>).</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>HIGHWIND</code></strong></td>
+<td>In scope, as <code>MH0301</code> (<a href="https://github.com/IFRCGo/pystac-monty/issues/196">pystac-monty#196</a>).</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Item cardinality and ids</strong></td>
+<td>One event and one hazard for each PDC hazard, with ids that have no snapshot time. Impact items for each snapshot (<a href="https://github.com/IFRCGo/pystac-monty/pull/276">pystac-monty#276</a>).</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Country order</strong></td>
+<td>The source order, earliest snapshot first, so <code>monty:corr_id</code> is stable (<a href="https://github.com/IFRCGo/pystac-monty/pull/273">pystac-monty#273</a>).</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>What the figures are</strong></td>
+<td>Modelled exposure, not observed impact: <code>estimate_type</code> <code>modelled</code>, type <code>potentially_affected</code>. Interim values until Monty has an exposure class (<a href="https://github.com/IFRCGo/pystac-monty/pull/306">pystac-monty#306</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/169">#169</a>).</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Units</strong></td>
+<td><code>count</code> for the 18 people and asset counts. No unit for <code>capital.total</code>, because the payload does not name the currency.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Hazard severity</strong></td>
+<td>The rank of the PDC alert level, 1 to 4, with a unit that says so. PDC has no number (<a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>).</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Broad types</strong></td>
+<td><code>STORM</code>, <code>WINTERSTORM</code>, <code>VOLCANO</code> and <code>CYCLONE</code> keep their codes, with the PDC definitions. <code>CYCLONE</code> is <code>MH0306</code>, because the type also holds extra-tropical cyclones. <code>SEVEREWEATHER</code> keeps <code>MH0103</code>, with the family key <code>nat-met-sto-sev</code> (<a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/94">#94</a>).</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Scope</strong></td>
+<td>A type is in scope when it is a hazard and one UNDRR-ISC 2025 code fits it. An impact is not a condition. See <a href="#scope-by-pdc-type">Scope by PDC type</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="open-decisions">Open decisions</h3>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Thread</th>
+<th>What it waits for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the items have as end: <code>end_Date</code> is not the end of the hazard, and it is about the year 2200 when <code>autoexpire</code> is <code>N</code></td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/pull/280">#280</a></td>
+<td>The model decision: no <code>end_datetime</code> for an expiry, and <code>expires</code> of the timestamps extension for the expiry of the record</td>
+</tr>
+<tr>
+<td>What a <code>RESPONSE</code> record is in Monty</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/279">#279</a></td>
+<td>The meaning of <code>RESPONSE</code> from PDC, and a response type in the taxonomy</td>
+</tr>
+<tr>
+<td>How the items show the feed of a hazard (<code>master_Incident_ID</code>)</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a></td>
+<td>The list of prefixes from PDC, and a count in the extraction data</td>
+</tr>
+<tr>
+<td>PDC earthquakes and USGS events</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/190">#190</a></td>
+<td>A PDC earthquake record as fixture</td>
+</tr>
+<tr>
+<td>The four societal types that the ETL does not fetch (<code>CIVILUNREST</code>, <code>POLITICALCONFLICT</code>, <code>ACTIVESHOOTER</code>, <code>TERRORISM</code>)</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/issues/176">#176</a></td>
+<td>A sample of each type, tested with the observed-only rule</td>
+</tr>
+<tr>
+<td>The codes of <code>BIOMEDICAL</code>: one code for each disease that the name states, no item for air quality and water alerts</td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>, <a href="https://github.com/IFRCGo/pystac-monty/pull/321">pystac-monty#321</a></td>
+<td>Crosswalk rows in the taxonomy for the disease codes, as its own change. Then a fixture and the mapping table here</td>
+</tr>
+<tr>
+<td>A code for <code>COMBAT</code></td>
+<td><a href="https://github.com/IFRCGo/pystac-monty/issues/296">pystac-monty#296</a></td>
+<td>A taxonomy decision on an armed conflict whose class is not known</td>
+</tr>
+<tr>
+<td><code>EXTREMETEMPERATURE</code> for a cold event</td>
+<td><a href="https://github.com/IFRCGo/pystac-monty/issues/113">pystac-monty#113</a></td>
+<td>The merge of the text rule, <a href="https://github.com/IFRCGo/pystac-monty/pull/319">pystac-monty#319</a></td>
+</tr>
+<tr>
+<td>The hazard item keeps only the UNDRR-ISC code</td>
+<td><a href="https://github.com/IFRCGo/pystac-monty/issues/309">pystac-monty#309</a></td>
+<td>A decision for PDC</td>
+</tr>
+<tr>
+<td>A text rule for the eight types with no item</td>
+<td><a href="https://github.com/IFRCGo/pystac-monty/issues/304">pystac-monty#304</a></td>
+<td>A decision, mostly for <code>ACCIDENT</code></td>
+</tr>
+<tr>
+<td>The types <code>EQUIPMENT</code> and <code>UNIT</code></td>
+<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a></td>
+<td>The type definitions from PDC</td>
+</tr>
+<tr>
+<td>The <code>Maps</code> asset links</td>
+<td><a href="https://github.com/IFRCGo/montandon-etl/issues/467">montandon-etl#467</a></td>
+<td>Failing sample IDs sent to PDC</td>
+</tr>
+</tbody>
+</table>
 
 
 
