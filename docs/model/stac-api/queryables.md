@@ -38,8 +38,8 @@ The following properties from the `monty:hazard_detail` object can be used as qu
 | Field Name                         | Type   | Description                                                                                              |
 | ---------------------------------- | ------ | -------------------------------------------------------------------------------------------------------- |
 | monty:hazard_detail.cluster        | string | The cluster of the hazard. The possible values are defined in [this table](../taxonomy.md#hazards) |
-| monty:hazard_detail.severity_value | number | The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units          |
-| monty:hazard_detail.severity_unit  | string | The unit of the max_value                                                                                |
+| monty:hazard_detail.severity_value | number | The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units. It is `null` when the source gives no severity: do not use a placeholder value such as `-1` or `0` |
+| monty:hazard_detail.severity_unit  | string | The unit of `severity_value`. It is a string when `severity_value` is a number, and `null` when `severity_value` is `null` |
 | monty:hazard_detail.estimate_type  | string | The type of the estimate. The possible values are `primary`, `secondary` and `modelled`                  |
 
 ### Impact Detail Queryables

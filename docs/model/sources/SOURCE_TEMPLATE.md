@@ -198,7 +198,7 @@ Reference fixtures in `api-files/`: TODO (name them and say what each exercises)
 | — | `collection: "{source}-hazards"` | Required |
 | `{geometry}` | `geometry` | |
 | `{type}` | `monty:hazard_codes` | **One UNDRR-ISC 2025 code set per item** — split multi-hazard into one item per code |
-| `{severity}` | `monty:hazard_detail` | `severity_value` + `severity_unit` where available |
+| `{severity}` | `monty:hazard_detail` | `severity_value` + `severity_unit`. Both are `null` when the source gives no severity: no placeholder value or unit. Say here if the source uses a value such as `0` for "unknown" |
 | parent event | `links[rel=related]` (`roles: ["event"]`) | |
 
 ## Object → Response

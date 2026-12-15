@@ -150,17 +150,42 @@
           ],
           "properties": {
             "severity_value": {
-              "type": "number",
-              "description": "The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units."
+              "type": ["number", "null"],
+              "description": "The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units. It is `null` when the source gives no severity: do not use a placeholder value such as `-1` or `0`."
             },
             "severity_unit": {
-              "type": "string"
+              "type": ["string", "null"],
+              "description": "The unit of `severity_value`. It is a string when `severity_value` is a number, and `null` when `severity_value` is `null`."
             },
             "severity_label": {
               "type": "string"
             },
             "estimate_type": {
               "$ref": "#/definitions/estimate_type"
+            }
+          },
+          "if": {
+            "required": [
+              "severity_value"
+            ],
+            "properties": {
+              "severity_value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "severity_unit": {
+                "type": "string"
+              }
             }
           },
           "additionalProperties": true
