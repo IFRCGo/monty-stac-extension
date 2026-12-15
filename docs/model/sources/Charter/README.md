@@ -373,6 +373,7 @@ Maps to a Monty Hazard item (`charter-hazards`). Declares the Monty extension on
 |------------|------|-----------------------|
 | `Radius (km)` | present (circular AoIs) | `severity_value`, `severity_unit: "km"`, `severity_label: "Area radius"` |
 | `SurfaceArea` | fallback (polygon AoIs, no radius) | `severity_value`, `severity_unit: "km2"`, `severity_label: "Surface area"` |
+| — | no radius and no area | `severity_value: null`, `severity_unit: null`, no `severity_label` |
 
 `Priority` is operational AoI ordering, not a hazard severity, and is not carried
 in the Monty schema. `Lat`/`Long` describe the AoI centre and are already

@@ -215,8 +215,8 @@ The hazard item is a copy of the [event item](#event-item). It has the same geom
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `emdat-hazards` | The collection for EM-DAT hazards |
 | roles | Generated | `["source", "hazard"]` |
 | [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes) | Classification Key | Only the UNDRR-ISC 2025 code of the [Hazard Type Mapping](#hazard-type-mapping): `["MH0600"]`. The event item has the three codes. This will change: see [Decisions (resolved)](#decisions-resolved), item 4 |
-| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_value | Magnitude | The magnitude of the disaster: `56.0`. When EM-DAT gives no magnitude, or a magnitude of `0`, the value is `-1`. See [Known limits](#known-limits), item 6 |
-| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_unit | Magnitude Scale | The unit of the magnitude: `Km2`. When EM-DAT gives no scale, the value is `emdat` |
+| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_value | Magnitude | The magnitude of the disaster: `56.0`. When EM-DAT gives no magnitude, the value is `null`. A magnitude of `0` stays `0` |
+| [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).severity_unit | Magnitude Scale | The unit of the magnitude: `Km2`. When EM-DAT gives no magnitude, the value is `null`, also if EM-DAT gives a scale. When EM-DAT gives a magnitude with no scale, the value is `emdat` |
 | [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail).estimate_type | Generated | Always `primary` |
 
 ### Impact Item
@@ -267,7 +267,7 @@ These questions are open. Each one has an issue.
 | 3 | The hazard item has only the UNDRR 2025 code. EM-DAT subtypes that share a code (forest fire and land fire → EN0205) are then the same on the hazard item | [pystac-monty#309](https://github.com/IFRCGo/pystac-monty/issues/309) |
 | 4 | `Associated Types` is not mapped. EM-DAT gives secondary hazards "cascading from or co-occurring" with the main type for about 14% of the records (EM-DAT documentation). A flood with a landslide is found only as a flood. The model has a rule for multi-hazard events, and this mapping does not apply it yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#246](https://github.com/IFRCGo/monty-stac-extension/issues/246) |
 | 5 | `Historic` is not kept. EM-DAT marks records before 2000 as historic and "of lesser quality". An item does not show this. It will go to a common quality field of the spec, which is not designed yet | [#247](https://github.com/IFRCGo/monty-stac-extension/issues/247), [#245](https://github.com/IFRCGo/monty-stac-extension/issues/245) |
-| 6 | An unknown magnitude is written as `severity_value: -1` with the unit `emdat`. A reader can take `-1` as a real value. A magnitude of `0` also becomes `-1` | [#244](https://github.com/IFRCGo/monty-stac-extension/issues/244) |
+| 6 | A magnitude with no scale gets the unit `emdat`, which has no meaning. The taxonomy does not define the scales and the unit texts yet | [#286](https://github.com/IFRCGo/monty-stac-extension/issues/286) |
 
 ## Decisions (resolved)
 
