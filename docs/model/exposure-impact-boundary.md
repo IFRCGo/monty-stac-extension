@@ -85,6 +85,10 @@ A model does not change the answer. A loss model that estimates deaths gives an 
 `estimate_type: modelled`: its counting rule is "the model estimates that the person died". A model
 that puts a population dataset on a wind field gives an Exposure: its counting rule is a location.
 
+A forecast does not change the answer. "People who live where the wind is expected" is an Exposure, and
+"houses that a model expects the cyclone to destroy" is an Impact. The two are about the future, but only
+the second one applies vulnerability.
+
 **Step 3. Check the result with real figures:**
 
 | Figure | Counting rule: one person is counted if ... | Result |

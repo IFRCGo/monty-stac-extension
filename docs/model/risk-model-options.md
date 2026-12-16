@@ -6,6 +6,8 @@
 > "propose options for an updated data model, with diagrams".
 > Version 2 adds the production analysis of 29 September and the review of 20 October (§1.1, §1.2),
 > and records the answers given so far (§10).
+> Update of 16 December: the outlook (§2), forecast impact (§5.4), losses by return period (§5.5) and
+> food insecurity (§5.6), from the comments and the source list of @arnauroviramuntada.
 > This document is about the **ontology**: the concepts, their definitions and their relations.
 > It does not define schema fields. Schema work starts after the partners choose a level (§7).
 >
@@ -95,28 +97,46 @@ ontology question; forecast is mainly a metadata question.
 
 ![Risk is where hazard, exposure and vulnerability overlap, and capacity reduces it. Montandon today covers the phase after an event; the proposal extends toward the phases before an event](img/risk-model/risk-intro.svg)
 
-## 2. Two meanings of "hazard"
+## 2. Three meanings of "hazard"
 
-The word "hazard" has two meanings. The question "can a hazard exist without an event?" mixes them.
+The word "hazard" has three meanings. The question "can a hazard exist without an event?" mixes them.
 
-| | Hazard **occurrence** | **Baseline** hazard |
-|---|---|---|
-| Example | Cyclone NOUL-26 track, 26 July 2026 | 1-in-100-year flood depth map of Nepal |
-| Time | A date, or a forecast valid time | No occurrence time. A return period or an annual probability |
-| Becomes an event? | Yes, or it is one already | Never. It is a statistic over many possible events |
-| Sources | GDACS, USGS, PDC, IBTrACS | JRC flood hazard maps, GEM seismic hazard, GIRI |
-| In Montandon today | Yes | No |
+| | Hazard **occurrence** (case A) | **Outlook** (case C) | **Baseline** hazard (case B) |
+|---|---|---|---|
+| Example | Cyclone NOUL-26 track, 26 July 2026 | "Less rain than normal is likely in the next three months" | 1-in-100-year flood depth map of Nepal |
+| Time | A date, or a forecast valid time with an issue time | A validity period, with an issue time | No occurrence time |
+| Content | The position or the intensity of one hazard | The probability of conditions, compared with normal | The intensity for a return period, an annual probability, or a hazard class made from them |
+| Becomes an event? | Yes, or it is one already, or it dissipates | Never. But it changes the odds of many events | Never. It is a statistic over many possible events |
+| Sources | GDACS, USGS, PDC, IBTrACS | WMO Global Seasonal Climate Update, GloFAS seasonal outlook, fire danger forecasts (GWIS) | JRC flood hazard maps, GEM seismic hazard, GIRI, ThinkHazard! |
+| In Montandon today | Yes | No | No |
 
-![A hazard occurrence sits on a time axis, observed then forecast; a baseline hazard has only a return period](img/risk-model/hazard-meanings.svg)
+![Three cases. An occurrence has a position at each time, observed then forecast. An outlook gives a probability over a coming period. A baseline hazard has only a return period](img/risk-model/hazard-meanings.svg)
 
-Thus there are two cases of "hazard without an event":
+Thus there are three cases of "hazard without an event":
 
 - **Case A — a pre-event occurrence.** A forecast track exists, but nobody has declared an event yet.
   It becomes an event, or it dissipates.
 - **Case B — a baseline hazard.** It describes a place, not an occurrence. It never becomes an event.
+- **Case C — an outlook.** It describes how likely some conditions are over a coming period
+  (@arnauroviramuntada, [3 December](https://github.com/IFRCGo/monty-stac-extension/pull/180#issuecomment-7382065319)).
+  Many early actions for drought and food insecurity start from an outlook. An outlook is not only
+  seasonal: a fire danger forecast for the next 10 days is an outlook too.
 
-Both cases are a **Hazard without an event**. A qualifier must tell a baseline hazard from an
+Cases A and B are a **Hazard without an event**. A qualifier must tell a baseline hazard from an
 occurrence. Without it, a 100-year flood map is counted in a query such as "hazards in Nepal in 2026".
+The class of case C is open: "less rain than normal" is a driver of drought, not a drought (question 18).
+
+**A hazard class is a baseline, not a fourth case.** ThinkHazard! gives each admin unit a level: high,
+medium, low or very low. For most hazards, the level is made from return periods. It is "high" when the
+hazard is more than a damaging threshold at the shortest return period. For a river flood, this means more than
+0.5 m of water at the 10-year return period
+([ThinkHazard! method](https://gfdrr.github.io/thinkhazardmethods/)). So it is a short form of the same
+statistic. For example, the river flood level of
+[Nepal](https://thinkhazard.org/en/report/175-nepal/FL) is "medium", and the page explains it: a chance of
+more than 20 % that a damaging flood occurs in the next 10 years. It needs no new class and no subclass,
+only a baseline hazard item with a label in place of a number, for example in the existing
+`severity_label` (question 20). ThinkHazard! gives the levels of a country or an admin unit as
+[JSON](https://thinkhazard.org/en/report/175.json), so a link can be sufficient: a copy is not necessary.
 
 ## 3. A risk function with an open signature
 
@@ -296,6 +316,99 @@ If Context holds population, poverty and coping indicators, two answers are poss
 
 In both answers, the glossary gives Vulnerability and Coping capacity one precise definition each.
 
+### 5.4 Forecast exposure and forecast impact
+
+Two questions are independent, and one figure answers the two:
+
+- **What does the figure count?** This gives the **class**: Hazard, Exposure or Impact.
+- **When is it true?** This gives the **time status**: observed, forecast or baseline.
+
+![Grid with the classes Hazard, Exposure and Impact as columns, and observed, forecast, outlook and baseline as rows, with a cyclone example in each cell](img/risk-model/class-and-time.svg)
+
+The change from "observed" to "forecast" moves a figure to a different row. It never moves it to a
+different column. In particular, **a forecast impact is not an exposure**. The two are about the future,
+but they do not count the same thing:
+
+| | Forecast exposure | Forecast impact |
+|---|---|---|
+| One person or house is counted if ... | it is in the area where the hazard is expected | a model expects that the hazard harms or destroys it |
+| Needs | the expected hazard area, and a population or asset dataset | the same, **and** a vulnerability: how people and buildings resist |
+| Example | GDACS `pop39` for a forecast track point | Houses that a typhoon model expects to be completely destroyed (510, Netherlands Red Cross); people that a model expects to be displaced (IDMC) |
+| A common error | To read it as "people who will be affected" | To add it to the reported impact of the same event |
+
+The step from exposure to impact is the vulnerability, for a forecast as for an observation. Thus the
+test of the [Exposure ↔ Impact boundary rules](exposure-impact-boundary.md) does not change.
+
+**Level 2 includes the three classes**: forecast hazard, forecast exposure and forecast impact. The same
+dimension applies to People in need, if this class is added (Level 3). It does not apply to a Response: a
+planned action is a plan, not a forecast, and `monty:response_detail` has the status `planned`.
+
+**The Event is open** (question 22). The glossary (§6.1) says that an event can be "observed or forecast", but
+§2 says that a forecast hazard can exist before anybody declares an event. The two do not agree.
+
+GDACS shows that the question is real. Episode 1 of the event of cyclone NOUL-26 (`1001294`) is
+the first advisory, of 23 July 2026 at 06:00. The storm was then a tropical depression over the sea, with no country and no
+people in its wind field. All the other points of that advisory were forecasts, with people in the Philippines
+and in China. The storm itself was observed, but its effect on land was only forecast.
+
+### 5.5 Losses by return period
+
+Some sources publish a loss that is not the loss of an event, for example the displacement models of
+IDMC and the loss models of GEM and CIMA. This is how to read them. The figures are illustrative:
+
+| A flood of this size occurs on average ... | Chance in each year | Loss in this town |
+|---|---|---|
+| one time in 10 years | 10 % | 1 million USD |
+| one time in 100 years | 1 % | 20 million USD |
+| one time in 1000 years | 0.1 % | 100 million USD |
+
+- **Return period:** "1 in 100 years" is a chance of 1 % in each year. It is not a date, and two such
+  floods can occur in two consecutive years.
+- **Loss exceedance curve:** the line through the points of this table. It answers "what is the chance
+  that the loss of one year is more than X?".
+- **Probable maximum loss:** one point of the curve. Here, the 100-year loss is 20 million USD.
+- **Average annual loss:** the mean loss per year over a very long time. It is the area under the curve.
+  An insurer or a ministry uses it to plan a yearly budget.
+
+The definitions follow the [UNDRR risk metrics](https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology).
+
+Such a figure is the **result** of the risk function of §3: hazard, exposure and vulnerability, over all
+the possible events. It counts an effect, so it looks like an Impact. But nothing occurred and nothing is
+forecast. In a sum of impacts, it would add losses that do not exist. The options (question 19):
+
+| Option | For | Against |
+|---|---|---|
+| (a) Link only: one dataset item per model release, as for Context (§8.2) | No new class. No risk of a false sum. The curve stays complete with its publisher | A query cannot read one loss value |
+| (b) Impact, with the baseline qualifier of §2 | No new class. The same qualifier as for a baseline hazard | Each client must exclude these items from each sum of impacts |
+| (c) A class of its own, "Risk" | The clearest meaning | One more class, for few sources. It belongs to Level 4, which is not in the current phase |
+
+First proposal: option (a). It decides nothing that is difficult to change later.
+
+### 5.6 Food insecurity: exposure, impact or people in need?
+
+IPC and FEWS NET publish the number of people in each phase of food insecurity, for now and for a coming
+period. It is tempting to read it as an exposure. The counting rule says that it is not:
+
+> One person is counted in Phase 3 (Crisis) if the household has food consumption gaps, or can eat only
+> by selling what it needs to make a living.
+
+This is a **condition** of the household, not a location. FEWS NET notes that households in one area can be
+in different phases ([IPC scale, FEWS NET](https://fews.net/about/integrated-phase-classification)). The
+exposure is a different figure, one step before:
+
+| Figure | Class |
+|---|---|
+| People who live in the area of the drought | Exposure |
+| People in IPC Phase 3 or above | Impact, or People in need: open (question 21) |
+| The same figure for the next season | The same class, with the status "forecast" |
+
+Two points make the choice between Impact and People in need difficult:
+
+- **Several causes.** Drought, conflict and prices act together. An Impact has `monty:hazard_codes`, and here
+  there is often no single hazard.
+- **It is already an analysis.** Partners make the phase figures from many inputs. Phase 3 and above is often
+  used as the number of people who need urgent food assistance, which is near to People in need (§4.2).
+
 ## 6. Glossary and crosswalk
 
 ### 6.1 Montandon terms next to other frameworks
@@ -362,7 +475,7 @@ and a path to it. The levels are mostly cumulative. Level 3 can come without lev
 |---|---|---|---|---|---|---|
 | **0 — Today** | Events, hazards, impacts, responses | — (exposure filed as impact, `potentially_affected`) | — | — | Low | Exposure read as impact (credibility) |
 | **1 — Event-linked exposure** | + Exposure for event occurrences | Exposure separate from impact | None | Migrate GDACS, CEMS, USGS PAGER | Exposure available | Small |
-| **2 — Pre-event occurrences** | + forecast hazards and exposure before an event exists | Anticipatory action | "A hazard is always linked to an event" (forecasts) | Forecast feeds (GDACS, PDC) | Early exposure | Links only at query time |
+| **2 — Pre-event occurrences** | + forecast hazards, exposure and impact before an event exists | Anticipatory action | "A hazard is always linked to an event" (forecasts) | Forecast feeds (GDACS, PDC) | Early exposure | Links only at query time |
 | **3 — Analytical results** | + people-in-need estimates, linked to their inputs and versions | North-star figure in the catalogue | None | Write-back from notebooks (open decision, 16 September call) | Result stored | Montandon publishes a people-in-need figure: accountability |
 | **4 — Context catalogue** | + Context (population, vulnerability, coping, boundaries) + baseline hazards | Preparedness with no active event | "A hazard is always linked to an event" (baseline hazards); `monty:hazard_codes` required (not for Context) | Yearly harvests (INFORM, WorldPop, CODs, hazard maps) | All inputs in one place | Scope change; duplicate of INFORM, HDX, RDL catalogues; drift to IFRC-specific needs |
 
@@ -385,6 +498,7 @@ flowchart LR
     Exposure -.-> Impact
     Forecast -.-> Hazard
     Forecast -.-> Exposure
+    Forecast -.-> Impact
     Exposure ==> Need
     Impact -.-> Need
     Context -.-> Need
@@ -442,7 +556,7 @@ The partners agreed to split the work in four chunks, one for each level above L
 | Chunk | Level | Content | Target | Status |
 |---|---|---|---|---|
 | 1 | 1 | Event-linked exposure: exposure is a class of its own, separate from impact | Q1 2027, Monty STAC extension v2.0 | Started, with this proposal, in [pull request #180](https://github.com/IFRCGo/monty-stac-extension/pull/180) |
-| 2 | 2 | Pre-event occurrences: forecast hazards, and exposure before an event exists | Q2 2027, Monty STAC extension v2.1 | Next. One pull request, after chunk 1 |
+| 2 | 2 | Pre-event occurrences: forecast hazards, forecast exposure and forecast impact, before an event exists (§5.4). The examples include one cyclone and one outlook, for example the GloFAS seasonal outlook | Q2 2027, Monty STAC extension v2.1 | Next. One pull request, after chunk 1 |
 | 3 | 3 | Analytical results: people-in-need estimates | To be defined | Not started |
 | 4 | 4 | Context catalogue: population, vulnerability, coping capacity | To be defined | Not started |
 
@@ -510,6 +624,8 @@ The examples of the comment, and the two worked examples of §9:
 | Item | `datetime` (about) | Issue or `published` time | Status |
 |---|---|---|---|
 | NOUL-26 forecast track position (§9.1) | 27 Jul 2026 00:00 | issued 26 Jul 2026 00:00 (`forecast:horizon` = `PT24H`) | Future prediction |
+| Seasonal rainfall outlook (§2, case C) | the period of three months | issued before the period (`forecast:reference_datetime`) | Future prediction |
+| Houses that a typhoon model expects to be destroyed (§5.4) | the time of the landfall | issued before the landfall | Future prediction |
 | PAGER fatalities, us6000pi9w (§9.2) | 7 Jan 2025 01:05 | published after the earthquake | Past estimate |
 | National Society assessment | the period assessed | published after the period | Past estimate |
 | Satellite-derived flood extent | the acquisition time | published after the acquisition | Past estimate |
@@ -545,6 +661,12 @@ The examples of the comment, and the two worked examples of §9:
   Each source transformer must fill the fields before the rule can run.
 - The audit also makes one point above smaller for GDACS: production stores each cyclone track point
   as its own item, so each item gets one status.
+
+- The rule gives the same status to a cyclone forecast and to a seasonal outlook: "future prediction". This is
+  correct, but a client cannot tell the two apart. If the two need different queries, question 18 must also
+  give the field that separates them. The probability of an outlook has no field today
+  ([#127](https://github.com/IFRCGo/monty-stac-extension/issues/127),
+  [#128](https://github.com/IFRCGo/monty-stac-extension/pull/128)).
 
 **Safeguard:** before adoption, apply the rule to one forecast source (GDACS cyclones) and one
 non-forecast source (USGS PAGER) from production. Each item must get one status, and only one. The
@@ -631,6 +753,11 @@ and the review of 20 October
 | 15 | CEMS and Charter items have no `monty:src_event_id`: the activation code is only in the item identifier. Is the activation code the source event identifier? | Yes, proposed by the 20 November audit: without it, a query for all the items of one activation by source identifier returns nothing | New (20 November audit) |
 | 16 | How does Montandon record the versions of a product (CEMS `-m1`, `-m2`), and the three times of a satellite product (start of the event, image acquisition, delivery of the map)? | A version number and a link to the replaced version, so that a query keeps only the last valid version. Related to §8.3 | New (20 November audit) |
 | 17 | Hazards with an extent and no intensity scale (flood extent, burnt area, storm surge zone): what is the threshold of their exposure figure? | No threshold is required. The intensity fields are optional, and they go together. With no intensity, `area_definition` is required: the definition of the area in the words of the source, or `not given by the source`. This also covers the PDC figures, which have a hazard zone and no intensity | **In the draft** (16 December), to confirm in the review of #180 |
+| 18 | Is an **outlook** (§2, case C) a Hazard item, or a kind of Context? Which field separates it from the forecast of one hazard? | — | New (@arnauroviramuntada, 3 December). To decide before chunk 2 |
+| 19 | Where do **losses by return period** go (§5.5): link only, Impact with the baseline qualifier, or a class of their own? | First proposal: link only | New (IFRC source list) |
+| 20 | Does a baseline hazard item accept a **hazard class** (ThinkHazard!: high, medium, low, very low) in place of a return period (§2)? | First proposal: yes, as a label, with no new class. Level 4, not in the current phase | New (IFRC source list) |
+| 21 | Is the number of people in an **IPC phase** an Impact or People in need (§5.6)? Is `monty:hazard_codes` required when no single hazard is the cause? | It is not an exposure: the phase is a condition of the household. The rest is open. Related to question 8 | New (IFRC source list) |
+| 22 | Can an **Event** be a forecast (§5.4)? | First proposal: no. A forecast hazard exists with no event (§2, case A), and the event comes when a source reports it. **Checked on GDACS (§11): a source can report an event before landfall, and also for a storm that never reaches land.** Thus "reported by a source" does not mean "a disaster occurred", and the present glossary text (§6.1), "a real-world disaster occurrence", does not fit these events. The group must select: (a) an event is each occurrence that a source reports, also before any effect on land, or (b) an event needs an effect, and an earlier report gives only a hazard item | New (16 December), GDACS checked (16 December). To decide before chunk 2 |
 
 ## 11. Facts checked, and open points
 
@@ -647,6 +774,12 @@ and the review of 20 October
 | The MapAction method for Use Case 1 follows the rapid form of §4.2 | **To verify** with MapAction |
 | Earthquake `us6000pi9w`: PAGER exposure per MMI, alert levels, building-type comment | Checked (USGS PAGER `exposures.json`, `alerts.json`, `comments.json`, read 25 September 2026) |
 | Earthquake `us6000pi9w`: reported toll of 126 deaths | Checked (Chinese state media, 7 January 2025). Other sources report higher figures |
+| ThinkHazard! levels come from a damaging threshold and return periods. River flood: 0.5 m at 10, 50 and 1000 years | Checked ([method](https://gfdrr.github.io/thinkhazardmethods/), [FAQ](https://thinkhazard.org/en/faq)). Not for all hazards: the landslide level comes from a susceptibility index. The levels have the licence CC-BY ([about](https://thinkhazard.org/en/about), read 16 December 2026) |
+| Average annual loss is the area under the loss exceedance curve. Probable maximum loss goes with a return period | Checked, from the search extract of the [UNDRR page](https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology) |
+| IPC phase: a condition of the household; current and projected figures | Checked, from the search extract of the [FEWS NET page](https://fews.net/about/integrated-phase-classification). **To verify** in the IPC technical manual |
+| GDACS opens a cyclone event before landfall | Checked on the GDACS API (read 16 December 2026). The timeline of episode 1 of event `1001294` (NOUL-26) has 1 observed point, at sea, with no country and 0 people, and 8 forecast points. The time of publication is not in the API; this result comes from the content of the episode |
+| GDACS keeps an event for a cyclone that affects no country | Checked on the GDACS API (read 16 December 2026). Of the 28 cyclone events from 1 October to 16 December 2026, 9 have an empty `country` |
+| GDACS opens a cyclone event from a forecast only, with no observed point | **Not seen** in the event that was read. Not checked for other events or other hazards |
 
 ## References
 
@@ -657,6 +790,7 @@ and the review of 20 October
 - [#169](https://github.com/IFRCGo/monty-stac-extension/issues/169) — exposure across Montandon sources
 - [#174](https://github.com/IFRCGo/monty-stac-extension/issues/174) — impact model restructuring
 - [#178](https://github.com/IFRCGo/monty-stac-extension/issues/178) — hazard data and forecasting interoperability
+- [Risk module data pipeline](https://docs.google.com/spreadsheets/d/18fYUwd-srOHlItI7L4geUNlZn257sBhupm_7w1TwJSY/edit) — source list of the IFRC IM team (2021 to 2025)
 - [Montandon model overview](README.md)
 - [Response ↔ Impact Boundary Rules](response-impact-boundary.md)
 - [STAC-based correlation algorithms](stac-api/correlation_algorithms.md)
