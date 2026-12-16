@@ -339,7 +339,12 @@ but they do not count the same thing:
 The step from exposure to impact is the vulnerability, for a forecast as for an observation. Thus the
 test of the [Exposure ↔ Impact boundary rules](exposure-impact-boundary.md) does not change.
 
-**Level 2 includes the three classes**: forecast hazard, forecast exposure and forecast impact.
+**Level 2 includes the three classes**: forecast hazard, forecast exposure and forecast impact. The same
+dimension applies to People in need, if this class is added (Level 3). It does not apply to a Response: a
+planned action is a plan, not a forecast, and `monty:response_detail` has the status `planned`.
+
+**The Event is open** (question 22). The glossary (§6.1) says that an event can be "observed or forecast", but
+§2 says that a forecast hazard can exist before anybody declares an event. The two do not agree.
 
 ### 5.5 Losses by return period
 
@@ -747,6 +752,7 @@ and the review of 20 October
 | 19 | Where do **losses by return period** go (§5.5): link only, Impact with the baseline qualifier, or a class of their own? | First proposal: link only | New (IFRC source list) |
 | 20 | Does a baseline hazard item accept a **hazard class** (ThinkHazard!: high, medium, low, very low) in place of a return period (§2)? | First proposal: yes, as a label, with no new class. Level 4, not in the current phase | New (IFRC source list) |
 | 21 | Is the number of people in an **IPC phase** an Impact or People in need (§5.6)? Is `monty:hazard_codes` required when no single hazard is the cause? | It is not an exposure: the phase is a condition of the household. The rest is open. Related to question 8 | New (IFRC source list) |
+| 22 | Can an **Event** be a forecast (§5.4)? | First proposal: no. A forecast hazard exists with no event (§2, case A), and the event comes when a source reports it. The glossary (§6.1) then changes to "a real-world disaster occurrence, as reported by a source". To check first: does a source such as GDACS create an event for a cyclone before it has an effect on land? | New (16 December). To decide before chunk 2 |
 
 ## 11. Facts checked, and open points
 
