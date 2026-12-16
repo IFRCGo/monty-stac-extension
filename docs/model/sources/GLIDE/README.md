@@ -112,8 +112,8 @@ The [hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_d
 | STAC field     | GLIDE field | Description            |
 | -------------- | ----------- | ---------------------- |
 | clusters       | event       | Hazard clusters codes  |
-| severity_unit  | `glide`     | GLIDE alert level      |
-| severity_value | magnitude   | The parsed magnitude, or `-1` when it is missing or 0 |
+| severity_value | magnitude   | The magnitude as a number. GLIDE gives an empty text or `0` when the magnitude is unknown: the value is then `null` |
+| severity_unit  | `glide`     | Constant. It is `null` when `severity_value` is `null`. GLIDE does not give the scale of the magnitude ([#286](https://github.com/IFRCGo/monty-stac-extension/issues/286)) |
 
 ##### Mapping from GLIDE event type to Hazard profile
 
