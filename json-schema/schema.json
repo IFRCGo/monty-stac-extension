@@ -472,7 +472,6 @@
         "aid_general",
         "ifrc_contribution",
         "ifrc_requested",
-        "alertscore",
         "total_affected",
         "households"
       ]

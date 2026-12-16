@@ -1030,7 +1030,6 @@ UNDRR-ISC code. The review of these codes is in
 | aid_general            | General Aid Contributions                         |
 | ifrc_contribution      | IFRC Appeal Contribution                          |
 | ifrc_requested         | IFRC Appeal Requested                             |
-| alertscore             | Alertscore                                        |
 | total_affected         | Total Affected                                    |
 | households             | Households                                        |
 
