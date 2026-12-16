@@ -236,10 +236,11 @@ It has the [shared figure fields](#shared-figure-fields) and these fields:
 
 | Field Name      | Type   | Description |
 | --------------- | ------ | ----------- |
-| intensity_value | number | **REQUIRED** The hazard intensity that the figure counts, as a number, without the units. For example `39` for a wind field of 39 kt, or `6` for a shaking intensity of MMI VI |
-| intensity_unit  | string | **REQUIRED** The unit of `intensity_value`. For example `kt` or `mmi` |
-| intensity_range | string | **REQUIRED** How the figure relates to `intensity_value`. `at_or_above`: the figure counts all the people or assets where the intensity is at this value or above it. `band`: the figure counts only the people or assets at this intensity level. Figures with `at_or_above` for two values of one hazard overlap, and MUST NOT be added |
+| intensity_value | number | **REQUIRED** if the source gives an intensity. The hazard intensity that the figure counts, as a number, without the units. For example `39` for a wind field of 39 kt, or `6` for a shaking intensity of MMI VI |
+| intensity_unit  | string | **REQUIRED** with `intensity_value`. The unit of `intensity_value`. For example `kt` or `mmi` |
+| intensity_range | string | **REQUIRED** with `intensity_value`. How the figure relates to `intensity_value`. `at_or_above`: the figure counts all the people or assets where the intensity is at this value or above it. `band`: the figure counts only the people or assets at this intensity level. Figures with `at_or_above` for two values of one hazard overlap, and MUST NOT be added |
 | intensity_label | string | A label for the intensity, as the source gives it. For example `MMI VI (strong)` |
+| area_definition | string | **REQUIRED** if there is no `intensity_value`. The definition of the area that the figure covers, as the source gives it. For example `PDC Volcano Hazard Zone`. If the source gives no definition, the value is `not given by the source` |
 
 ##### Shared figure fields
 
@@ -397,9 +398,10 @@ The rules that separate an exposure from an impact are in the [Exposure ↔ Impa
 - Examples:
   - [Population exposed to MMI VI shaking in China](examples/usgs-exposure/us6000pi9w-exposure-CHN-mmi6.json): Shows usage of the extension for a population exposure from USGS PAGER
 
-The exposure class represents the people or assets that are inside the area of a hazard, for a stated intensity of this hazard. It counts presence. It does not count harm.
+The exposure class represents the people or assets that are inside the area of a hazard, for a stated intensity of this hazard or for an area that the source defines. It counts presence. It does not count harm.
 
 - An exposure object **MUST** have the [`monty:exposure_detail`](#montyexposure_detail) field. The JSON Schema enforces this rule.
+- `monty:exposure_detail` **MUST** say what the figure covers. If the source gives a hazard intensity, the object has `intensity_value`, `intensity_unit` and `intensity_range` together. If it does not, the object has `area_definition`. The JSON Schema enforces this rule. Do not put an alert level or a distance in `intensity_value`.
 - An exposure object **MUST** have a `related` link with `roles: ["hazard"]` to the Hazard item that it refers to. The JSON Schema enforces this rule.
 - An exposure object **MUST NOT** have the `impact` role, and it is in a `<source>-exposure` collection.
 - The `geometry` of an exposure object is the area that the figure covers. When the source does not give this area, and the transformer cannot compute it from the Hazard item, the `geometry` **MUST** be `null`. It **MUST NOT** be a point copied from the hazard, and it **MUST NOT** be an area larger than the area that the figure covers (for example a full country for a figure that covers a part of it). An item with a `null` geometry is not found by a spatial search: use the hazard link, `monty:country_codes` or `monty:corr_id`.

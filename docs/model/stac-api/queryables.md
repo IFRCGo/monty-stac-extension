@@ -68,6 +68,7 @@ The following properties from the `monty:exposure_detail` object can be used as 
 | monty:exposure_detail.intensity_value | number | The hazard intensity that the figure counts, as a number, without the units |
 | monty:exposure_detail.intensity_unit  | string | The unit of `intensity_value` |
 | monty:exposure_detail.intensity_range | string | `at_or_above` or `band` |
+| monty:exposure_detail.area_definition | string | The definition of the area that the figure covers, when the source gives no intensity |
 
 ## Example Queryables Definition
 

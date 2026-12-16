@@ -69,8 +69,8 @@ flowchart TD
     B -- "a judgement about the future:<br/>it is at risk, it can be affected" --> N["Not mapped (N1)"]
     C -- "the area of the hazard" --> D{"Does the source state<br/>the hazard intensity<br/>of this area?"}
     C -- "a different area: a mapped area,<br/>an admin unit, a country" --> X["Not mapped (X4)"]
-    D -- "yes" --> E["Exposure"]
-    D -- "no" --> O["Open point (X3)"]
+    D -- "yes" --> E["Exposure, with the<br/>intensity (X1, X2)"]
+    D -- "no" --> O["Exposure, with the<br/>area definition (X3)"]
 ```
 
 The first question is the important one. It has three answers, and they do not overlap:
@@ -78,7 +78,7 @@ The first question is the important one. It has three answers, and they do not o
 | The condition is about | Example of a counting rule | Class |
 | ---------------------- | -------------------------- | ----- |
 | **An effect** on the person or the asset | "... if the person died" | Impact |
-| **A location** of the person or the asset | "... if the person lives where the wind is 39 kt or more" | Exposure, if the area is the hazard area and the intensity is stated |
+| **A location** of the person or the asset | "... if the person lives where the wind is 39 kt or more" | Exposure, if the area is the hazard area |
 | **A judgement** about what can occur | "... if the person is at high risk" | Not mapped |
 
 A model does not change the answer. A loss model that estimates deaths gives an Impact with
@@ -93,7 +93,8 @@ that puts a population dataset on a wind field gives an Exposure: its counting r
 | USGS PAGER, population at MMI VI | ... the person lives where the shaking intensity is MMI VI | Exposure |
 | USGS PAGER, estimated fatalities | ... the loss model estimates that the person died | Impact, modelled |
 | Deaths in a situation report | ... an authority reports that the person died | Impact |
-| GDACS `popstormsurge` | ... the person lives in the storm surge zone (no intensity stated) | Open point (X3) |
+| GDACS `popstormsurge` | ... the person lives in the storm surge zone (no intensity stated) | Exposure, with an area definition (X3) |
+| PDC `population.total` | ... the person lives in the hazard zone that PDC defines (no intensity stated) | Exposure, with an area definition (X3) |
 | Population of the area of interest of a satellite map | ... the person lives in the mapped area | Not mapped (X4) |
 | People at highest risk in a field report | ... the report judges that the person is at risk | Not mapped (N1) |
 
@@ -103,12 +104,12 @@ that puts a population dataset on a wind field gives an Exposure: its counting r
 | - | ------- | ------- | ----- | ---- |
 | X1 | Population or assets inside a hazard area, with a stated intensity threshold | People in the wind field of 39 kt or more of a cyclone | Exposure | `intensity_range: at_or_above` |
 | X2 | Population or assets per intensity level | People per level of shaking intensity (MMI) of an earthquake | Exposure | `intensity_range: band`. One item per level |
-| X3 | Population or assets inside a hazard area, with no stated intensity | People in a storm surge zone; people in a burnt area | Open point (§5) | The class requires an intensity |
+| X3 | Population or assets inside a hazard area, with no stated intensity | People in a storm surge zone; people in a burnt area; people in the hazard zone of a volcano | Exposure | `area_definition`, and no `intensity_*` field |
 | X4 | Total population or assets of a mapped area | The population of an area of interest of a satellite map | Not Exposure, not Impact | The area is the area of the map, not the area of the hazard |
 | I1 | Reported effect | Deaths that an authority reports | Impact | |
 | I2 | Modelled effect | Fatalities or economic losses that a loss model estimates | Impact | `estimate_type: modelled`. A loss model already applies vulnerability to the exposure. Its result is not an exposure |
 | I3 | Observed damage | Buildings destroyed in a damage grading map | Impact | See also the [Response ↔ Impact boundary rules](response-impact-boundary.md) |
-| N1 | Risk or alert indicator: people at risk before or outside a hazard area, an alert score | People at highest risk in a field report; the alert score of a track point | Not Exposure, not Impact | It is not an effect, and it is not a count inside a hazard area for a stated intensity. Monty has no class for it, and it is not mapped |
+| N1 | Risk or alert indicator: people at risk before or outside a hazard area, an alert score | People at highest risk in a field report; the alert score of a track point | Not Exposure, not Impact | It is not an effect, and it is not a count inside a hazard area. Monty has no class for it, and it is not mapped |
 | N2 | People or assets with no effect | The unaffected buildings of a damage grading map | Not Impact | An impact figure counts an effect. A figure of no effect is not mapped |
 | R1 | Reach of a response | People assisted by an operation | Not Exposure | It measures the response. See the [Response ↔ Impact boundary rules](response-impact-boundary.md) |
 
@@ -116,14 +117,23 @@ that puts a population dataset on a wind field gives an Exposure: its counting r
 
 1. **The hazard link is mandatory.** An Exposure item has a `related` link with
    `roles: ["hazard"]` to the Hazard item that it refers to. The JSON Schema enforces this rule.
-2. **The intensity is mandatory.** `intensity_value`, `intensity_unit` and `intensity_range` say
-   which intensity of the hazard the figure counts. A count without an intensity cannot be compared
-   with a different count.
+2. **The item says what the figure covers.** There are two cases, and the JSON Schema enforces them:
+   - The source gives the intensity. `intensity_value`, `intensity_unit` and `intensity_range` are
+     mandatory, and they go together.
+   - The source gives no intensity. `area_definition` is mandatory: it has the definition of the
+     area in the words of the source, for example `PDC Volcano Hazard Zone`. If the source gives
+     no definition, the value is `not given by the source`.
+
+   Do not fill `intensity_value` with a value that is not an intensity of the hazard: an alert
+   level, an alert score, or a distance from the hazard. A distance goes in `area_definition`. A
+   count without an intensity cannot be compared with a count of a different source.
 3. **One item for each intensity.** A source that gives a figure for two thresholds, or for six
    intensity levels, produces one Exposure item for each.
 4. **Do not add figures that overlap.** Figures with `intensity_range: at_or_above` for two
    thresholds of one hazard overlap: the people at 74 kt or more are also at 39 kt or more.
-   Figures with `intensity_range: band` do not overlap, and a client can add them.
+   Figures with `intensity_range: band` do not overlap, and a client can add them. Figures can also
+   overlap with no intensity: two snapshots of one hazard, or a total and its age groups. The source
+   document says which figures of the source overlap.
 5. **The geometry is the area that the figure covers.** If the source does not give this area, and
    the transformer cannot compute it from the Hazard item, the geometry is `null`. The geometry is
    never a point copied from the hazard: a point is a location, not an area. The geometry is never
@@ -145,17 +155,19 @@ of the hazard:
 
 In these cases:
 
-- The Exposure item keeps the hazard link, the intensity and the method information that the
+- The Exposure item keeps the hazard link, the intensity or the area definition, and the method information that the
   source gives.
 - Its `geometry` is `null`.
 - A client cannot check the figure or compute it again. A client finds the item through the hazard
   link, `monty:country_codes` or `monty:corr_id`. A spatial search does not return it.
 
-## 5. Open point
+## 5. Known limit
 
-- **Hazards with an extent and no intensity scale (pattern X3).** For a flood extent, a burnt area
-  or a storm surge zone, the source gives a count inside the area and no intensity value. The
-  class requires an intensity. Until this point is decided, such a figure has no mapping.
+- **Figures with an area definition are not comparable between sources (pattern X3).** A storm surge
+  zone, a burnt area and the hazard zone of a volcano are different areas, and each source defines its
+  own. The area definition is free text: it tells a person what the figure covers, but a query cannot
+  compare two definitions. If a source starts to publish an intensity, the item gets the
+  `intensity_*` fields, with no change of the class.
 
 ## See also
 

@@ -268,12 +268,12 @@
       "types": [
         "event",
         "hazard",
-        "impact"
+        "exposure"
       ],
       "collections": [
         "pdc-events",
         "pdc-hazards",
-        "pdc-impacts"
+        "pdc-exposure"
       ],
       "doc": "https://ifrcgo.org/monty-stac-extension/model/sources/PDC/",
       "etl": "https://github.com/IFRCGo/pystac-monty/blob/main/pystac_monty/sources/pdc.py"

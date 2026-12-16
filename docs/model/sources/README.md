@@ -46,7 +46,7 @@ Run it after editing `sources.yml`; CI runs it with `--check` and fails on drift
 | [IDMC — Global Internal Displacement Database (GIDD)](./IDMC/README.md) | ✓ | - | ✓ | - | - |
 | [IDMC — Internal Displacement Updates (IDU)](./IDU/README.md) | ✓ | - | ✓ | - | - |
 | [IFRC DREF](./IFRC-DREF/README.md) | ✓ | ✓ | ✓ | - | - |
-| [Pacific Disaster Center (PDC)](./PDC/README.md) | ✓ | ✓ | ✓ | - | - |
+| [Pacific Disaster Center (PDC)](./PDC/README.md) | ✓ | ✓ | - | ✓ | - |
 | Reference Events | ✓ | - | - | - | - |
 | [USGS Earthquake Catalog](./USGS/README.md) | ✓ | ✓ | ✓ | ✓ | - |
 <!-- gen_sources_index.py: END data-types-by-source -->

@@ -34,7 +34,7 @@ In STAC, they will be represented as an item. Then for each event,
 - **Hazard**: The type of hazard, its location and the intensity
 - **Impact**: All type of impact affecting the population, the infrastructure, the environment, etc
   in terms of number of people affected, financial loss, dmaage to infrastructure, etc.
-- **Exposure**: The people or assets that are inside the area of a hazard, for a stated intensity.
+- **Exposure**: The people or assets that are inside the area of a hazard, for a stated intensity or for an area that the source defines.
   It counts presence, not harm
 - **Response**: Anticipatory measures and actions taken in response to the event
 
@@ -182,6 +182,7 @@ classDiagram
         +intensity_unit: string
         +intensity_range: string
         +intensity_label: string
+        +area_definition: string
     }
 
     ExposureDetail --|> FigureDetail
@@ -331,7 +332,7 @@ The impact class has the following attributes:
 
 ### Exposure
 
-Exposure data is a count of the people or assets that are inside the area of a hazard, for a stated intensity of this hazard. It counts presence. It does not count harm: a person can be in an exposure figure and have no harm. An exposure figure and an impact figure must not be added. The rules that separate the two are in the [Exposure ↔ Impact boundary rules](exposure-impact-boundary.md).
+Exposure data is a count of the people or assets that are inside the area of a hazard, for a stated intensity of this hazard or for an area that the source defines. It counts presence. It does not count harm: a person can be in an exposure figure and have no harm. An exposure figure and an impact figure must not be added. The rules that separate the two are in the [Exposure ↔ Impact boundary rules](exposure-impact-boundary.md).
 
 The exposure class has the following attributes:
 
@@ -346,8 +347,9 @@ The exposure class has the following attributes:
   - **value**: The value of the figure, as a number, without the units.
   - **unit**: The units of the figure.
   - **estimate_type**: The type of data source that was used to create this figure (primary, secondary or modelled data).
-  - **intensity_value** and **intensity_unit**: The hazard intensity that the figure counts. For example 39 kt of wind, or a shaking intensity of MMI VI. **REQUIRED**
-  - **intensity_range**: `at_or_above` if the figure counts all the people or assets at this intensity or above it, `band` if it counts only the people or assets at this intensity level. **REQUIRED**
+  - **intensity_value** and **intensity_unit**: The hazard intensity that the figure counts. For example 39 kt of wind, or a shaking intensity of MMI VI. **REQUIRED** if the source gives an intensity.
+  - **intensity_range**: `at_or_above` if the figure counts all the people or assets at this intensity or above it, `band` if it counts only the people or assets at this intensity level. **REQUIRED** with `intensity_value`.
+  - **area_definition**: The definition of the area that the figure covers, as the source gives it, for example `PDC Volcano Hazard Zone`. **REQUIRED** if there is no `intensity_value`. If the source gives no definition, the value is `not given by the source`.
 
 The fields `category`, `value`, `unit` and `estimate_type` have the same definition in the impact and in the exposure. The two classes stay separate: they have different roles, different detail objects and different collections.
 

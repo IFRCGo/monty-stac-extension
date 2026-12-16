@@ -227,7 +227,7 @@ GDACS carries figures in two different places. The mapping to use depends on the
 | ---------------- | ---------------------------------------- | ----------- | --------------------------------------------------------------------------- |
 | FL               | `properties.sendai`                      | Impact      | [Sendai indicators](#sendai-indicators)                                     |
 | TC               | `properties.impacts[].resource.timeline` | Exposure    | [Tropical cyclone advisory timeline](#tropical-cyclone-advisory-timeline)   |
-| WF               | `properties.impacts[].resource.impact`   | Not mapped  | [Wildfire population exposure](#wildfire-population-exposure)               |
+| WF               | `properties.impacts[].resource.impact`   | Exposure    | [Wildfire population exposure](#wildfire-population-exposure)               |
 | EQ, DR, TS, VO   | none                                     | None        | See [Event types without an impact mapping](#event-types-without-an-impact-mapping) |
 
 > [!IMPORTANT]
@@ -367,15 +367,15 @@ it, use `pop39` and `pop74`, which the GDACS
 
 ##### Mapping
 
-Each timeline entry shall produce **one exposure item for each non-zero wind band**
-(`pop39` and `pop74`). An entry with `pop39` and `pop74` both above zero therefore
-produces 2 items. An entry with the two bands at zero produces none.
-`popstormsurge` is not mapped: see rule 7.
+Each timeline entry shall produce **one exposure item for each non-zero figure** of
+`pop39`, `pop74` and `popstormsurge`. An entry with only `pop39` and `pop74` above zero
+therefore produces 2 items. An entry with the three figures at zero produces none.
+`popstormsurge` has no intensity: see rule 7.
 
 | STAC field                                                                                                             | GDACS field                                                       | Description                                                                    |
 | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id)                                  | `gdacs-exposure-` + properties.eventid + `-` + item.id + `-` + band | Band is `pop39` or `pop74`. **The episode is not part of the id.** See rule 1 |
-| [geometry](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#geometry)                      | `null`                                                             | GDACS does not publish the wind field of a track point. A point is a location, not an area. See rule 8 |
+| [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id)                                  | `gdacs-exposure-` + properties.eventid + `-` + item.id + `-` + band | Band is `pop39`, `pop74` or `popstormsurge`. **The episode is not part of the id.** See rule 1 |
+| [geometry](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#geometry)                      | `null`                                                             | GDACS does not publish the wind field or the storm surge zone of a track point. A point is a location, not an area. See rule 8 |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection)                  | `gdacs-exposure`                                                   | The collection for GDACS exposure                                              |
 | [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time)             | item.advisory_datetime                                             | Validity time of the advisory point, converted to UTC ISO 8601                 |
 | [start_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time-range) | item.advisory_datetime                                             | The same value. The entry describes an instant, not a period                   |
@@ -396,13 +396,14 @@ The `monty:exposure_detail` object:
 | Field             | Value                                                                           |
 | ----------------- | ------------------------------------------------------------------------------- |
 | `category`        | `people`                                                                        |
-| `value`           | `pop39` or `pop74`, as an integer, for the band of the item                     |
+| `value`           | `pop39`, `pop74` or `popstormsurge`, as an integer, for the band of the item    |
 | `unit`            | `count`                                                                         |
 | `estimate_type`   | `modelled`                                                                      |
-| `intensity_value` | `39` or `74`                                                                    |
-| `intensity_unit`  | `kt`                                                                            |
-| `intensity_range` | `at_or_above`                                                                   |
-| `intensity_label` | The band, in words. For example `Wind field of 39 kt or more`                   |
+| `intensity_value` | `39` or `74`. Not present for `popstormsurge`                                   |
+| `intensity_unit`  | `kt`. Not present for `popstormsurge`                                           |
+| `intensity_range` | `at_or_above`. Not present for `popstormsurge`                                  |
+| `intensity_label` | The band, in words. For example `Wind field of 39 kt or more`. Not present for `popstormsurge` |
+| `area_definition` | `Storm surge zone`, for `popstormsurge` only                                    |
 
 For example, entry `271323` of
 [`api-files/1001294-13-gettimeline-source.json`](api-files/1001294-13-gettimeline-source.json)
@@ -422,7 +423,8 @@ Rules:
 3. **`estimate_type` is always `modelled`.** The `actual` field describes the track
    position, not the exposure figure. GDACS models the exposure for observed positions
    in the same way as for forecast positions.
-4. **`intensity_range` is always `at_or_above`.** `pop74` is a part of `pop39`.
+4. **`intensity_range` is always `at_or_above` for a wind band.** `pop74` is a part of `pop39`.
+   The storm surge zone and the wind fields can overlap too. Do not add the three figures.
 5. **`monty:episode_number` is the episode being processed.** Because observed entries
    repeat, this field can change on re-ingestion. It carries the last episode that
    published the entry, not the first.
@@ -430,9 +432,11 @@ Rules:
    timeline entry, it skips that entry and logs a warning. The other entries of the
    episode are still mapped. The transformer does this since
    [IFRCGo/pystac-monty#261](https://github.com/IFRCGo/pystac-monty/pull/261).
-7. **`popstormsurge` is not mapped.** GDACS gives a count for the storm surge zone and
-   no intensity value. The Exposure class requires an intensity. This is an open point of the
-   [Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#5-open-point).
+7. **`popstormsurge` has an area definition and no intensity.** GDACS gives a count for the
+   storm surge zone and no intensity value (pattern X3 of the
+   [Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue)).
+   The value is `0` in all the entries of the two reference files, so no committed payload
+   shows a figure above zero.
 8. **The geometry is `null`.** The count covers the wind field, and GDACS does not publish
    the wind field of each track point. If the hazard item gives the wind field of the same
    track point, a transformer can use it.
@@ -468,15 +472,35 @@ The `POP` datum carries a series of scalars:
 | `SUMPOP5.0`   | Population within 5 km                              |
 | `SUMPOP10.0`  | Population within 10 km                             |
 
-`POPAFFECTED` is an exposure figure: it counts the population in the burnt area. The
-burnt area is available (the `Shape` WKT of the `INPUT PARAMETERS` datum), but a burnt
-area has no intensity value, and the Exposure class requires one. **This figure is not
-mapped** until the open point of the
-[Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#5-open-point) is
-decided. It must not become an impact item.
+`POPAFFECTED` is an exposure figure: it counts the population in the burnt area. A burnt
+area has no intensity value, so the item has an area definition (pattern X3 of the
+[Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue)).
+
+Each `getimpact` document shall produce **one exposure item** from `POPAFFECTED`.
+
+| STAC field | GDACS field                                                                          | Description                                                          |
+| ---------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| id         | `gdacs-exposure-` + properties.eventid + `-` + properties.episodeid + `-popaffected` | The impact document has no identifier of its own                     |
+| geometry   | the `Shape` WKT of the `INPUT PARAMETERS` datum                                       | The burnt area. `null` if `Shape` is absent, and never the event point |
+| datetime   | properties.fromdate of the episode                                                    | The document has no observation time, only a model run time          |
+| collection | `gdacs-exposure`                                                                      | The collection for GDACS exposure                                    |
+
+The item has a `related` link with `roles: ["hazard"]` to the hazard item of the episode.
+
+The `monty:exposure_detail` object:
+
+| Field             | Value                         |
+| ----------------- | ----------------------------- |
+| `category`        | `people`                      |
+| `value`           | `POPAFFECTED`, as an integer  |
+| `unit`            | `count`                       |
+| `estimate_type`   | `modelled`                    |
+| `area_definition` | `Burnt area`                  |
+
+The `SUMPOP` figures are not mapped: they count the population near the burnt area, not in it.
 
 The `modelname`, `modelrun` and `modelstatus` fields show that GDACS derived this
-figure from a model. Its `estimate_type` is `modelled`, and never `primary`.
+figure from a model. `estimate_type` is therefore `modelled`, and never `primary`.
 
 #### Event types without an impact mapping
 

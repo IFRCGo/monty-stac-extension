@@ -344,11 +344,34 @@
               "$ref": "#/definitions/figure_detail"
             }
           ],
-          "required": [
-            "intensity_value",
-            "intensity_unit",
-            "intensity_range"
+          "anyOf": [
+            {
+              "required": [
+                "intensity_value",
+                "intensity_unit",
+                "intensity_range"
+              ]
+            },
+            {
+              "required": [
+                "area_definition"
+              ]
+            }
           ],
+          "dependencies": {
+            "intensity_value": [
+              "intensity_unit",
+              "intensity_range"
+            ],
+            "intensity_unit": [
+              "intensity_value",
+              "intensity_range"
+            ],
+            "intensity_range": [
+              "intensity_value",
+              "intensity_unit"
+            ]
+          },
           "properties": {
             "category": true,
             "value": true,
@@ -370,6 +393,10 @@
                 "at_or_above",
                 "band"
               ]
+            },
+            "area_definition": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "additionalProperties": false

@@ -211,8 +211,8 @@ sources:
     contact: info@pdc.org
     license: Restricted — disaster/emergency management use only, no redistribution without authorization (PDC Terms & Conditions)
     status: production
-    types: [event, hazard, impact]
-    collections: [pdc-events, pdc-hazards, pdc-impacts]
+    types: [event, hazard, exposure]
+    collections: [pdc-events, pdc-hazards, pdc-exposure]
     doc: PDC/README.md
     etl: https://github.com/IFRCGo/pystac-monty/blob/main/pystac_monty/sources/pdc.py
 
