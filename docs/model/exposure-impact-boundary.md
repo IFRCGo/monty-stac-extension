@@ -33,8 +33,9 @@ Southern Tibetan Plateau ([`us6000pi9w`](sources/USGS/README.md#exposure-items-f
 | People who felt strong shaking or more (MMI VI to IX) | 99 126 | Exposure |
 | Fatalities, as the PAGER loss model estimates them | 858 | Impact, modelled |
 
-The 130.9 million people were in the shaking area. They were not harmed. A user who reads the first
-figure as "people affected" is wrong by five orders of magnitude.
+The 130.9 million people were in the shaking area. To be in the shaking area does not mean to be
+harmed, and the figure does not say how many of them were harmed. A user who reads it as "people
+affected" mixes presence and effect.
 
 Why Monty needs a rule: sources publish the two kinds of figure in the same way, as a number with a
 label such as "population" or "affected". When a catalogue stores the two as one class, a sum of the
@@ -56,8 +57,16 @@ satisfy to be in the figure.
 
 > One person (or one asset) is counted if ...
 
-Use the method document of the source, not the name of the field. If the source does not give the
-counting rule, the figure is not mapped.
+Use the method document of the source, not only the name of the field.
+
+**If the source does not give the counting rule,** the result depends on what the source says that the
+figure is:
+
+- **A reported effect** (deaths, people affected, buildings damaged): the figure stays an Impact, with
+  the meaning that the source gives. Many sources do not explain how they count "affected". This
+  does not remove their impact figures.
+- **A figure that can be presence or effect,** for example "population" with no explanation: the figure
+  is not mapped. It must not become an Exposure or an Impact by a guess.
 
 **Step 2. Read the sentence, and follow the tree:**
 
@@ -143,7 +152,7 @@ that puts a population dataset on a wind field gives an Exposure: its counting r
 7. **Never add an Exposure figure to an Impact figure.** The two are in different collections
    (`<source>-exposure` and `<source>-impacts`) and in different objects
    (`monty:exposure_detail` and `monty:impact_detail`), so that a query does not mix them by
-   accident.
+   accident. The JSON Schema rejects an item that has the two objects.
 
 ## 4. When the footprint is not available
 

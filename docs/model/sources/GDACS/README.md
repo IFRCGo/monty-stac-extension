@@ -218,8 +218,8 @@ The following table shows the magnitude scale and unit to be used for each event
 
 ### Impact Item
 
-According to the event type and the fields available in the GDACS event, one or more [**impact STAC items**](https://github.com/IFRCGo/monty-stac-extension#impact) can be created.
-The following sections describe the mapping of specific GDACS event information to the STAC impact item.
+According to the event type and the fields available in the GDACS event, one or more [**impact STAC items**](https://github.com/IFRCGo/monty-stac-extension#impact) or [**exposure STAC items**](https://github.com/IFRCGo/monty-stac-extension#exposure) can be created.
+The following sections describe the mapping of specific GDACS event information to these two items.
 
 GDACS carries figures in two different places. The mapping to use depends on the event type:
 
