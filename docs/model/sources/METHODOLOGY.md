@@ -18,6 +18,94 @@ The five stages below are reverse-engineered from the Charter and CEMS
 integrations, which are identical in shape. Each stage has a concrete **output**,
 a **home**, and a **gate** that must hold before the next stage starts.
 
+Before the five stages, [stage 0](#stage-0-source-selection-and-acceptance)
+records why Montandon takes the source and who agreed.
+
+## Stage 0: source selection and acceptance
+
+The five stages tell how a source enters Montandon. Stage 0 tells why, and who
+agreed. It comes from
+[Discussion #166](https://github.com/IFRCGo/monty-stac-extension/discussions/166)
+and from the Technical Working Group (TWG) meeting of 2026-10-29.
+
+Persons do stage 0. An agent can collect the evidence. It does not give the
+scores and it does not make the decision.
+
+| Stage | Output | Where |
+|-------|--------|-------|
+| 0. Selection and acceptance | assessment + acceptance record | the "Selection and acceptance" section of `docs/model/sources/<SOURCE>/README.md` |
+
+Write one assessment for each **product**, not for each provider. One provider
+can supply products with different answers (for example an event feed and an
+impact database). [`SOURCE_TEMPLATE.md`](./SOURCE_TEMPLATE.md) has the tables to
+fill in. [GDACS](./GDACS/README.md#selection-and-acceptance) is the first
+reference case.
+
+### Assessment dimensions
+
+| Dimension | Question |
+|-----------|----------|
+| Humanitarian relevance | Is the source relevant to humanitarian and disaster-risk work, for operations, analysis or research? Who will probably use it? The source does not have to answer a specific request that exists now. |
+| Added value | What does the source add to the sources that Montandon has? Does it fill a gap, complete a source, or corroborate one? |
+| Credibility and transparency | Are the origin, the methods and the evidence of the source clear and trustworthy? |
+| Fitness for intended use | Are the coverage, the timeliness and the quality sufficient for the intended use? Are the limits known? |
+| Responsible use | Can Montandon use and share the data with the necessary permissions and with acceptable risks? |
+| Sustainability | Is continued access probable? If not, are the coverage period and the methods documented, so that the data stays usable? |
+| Fit with the Monty model | Which parts of the model does the source supply (events, hazards, impacts, response)? Can its classifications map to the [taxonomy](../taxonomy.md) without loss and without guesswork? |
+
+### Scoring guide
+
+| Score | Interpretation |
+|-------|----------------|
+| 1 | Does not meet the criteria |
+| 2 | Meets the criteria with major limitations |
+| 3 | Meets the criteria with known caveats |
+| 4 | Fit for the intended use |
+| 5 | Fully meets the needs of the intended use |
+| N/A | Not applicable. Give the reason |
+| Not assessed | The evidence is not sufficient for a judgement |
+
+### Rules for the assessment
+
+1. **Each score has a rationale.** Write the evidence and the limits. Give a
+   link to the source documentation or to a fixture where one exists.
+2. **The scores support the discussion.** No sum and no average decides the
+   acceptance.
+3. **Sustainability sets scope and priority.** It is not, alone, a reason to
+   decline a source. A time-bound or discontinued source can be accepted if its
+   coverage period and its methods are documented.
+4. **The source does not change the model.** If the source needs a hazard,
+   impact or response code that does not exist, that is a taxonomy proposal. It
+   gets its own discussion and its own decision first (rule 1 of
+   [the source-doc rules](#rules-every-source-doc-follows)). Until then, the
+   decision can be "Accept with conditions".
+5. **A gap stays a gap.** If a part of the source does not fit the model, record
+   it as a known limit. Do not fill it with an approximate code.
+6. **The model-fit dimension needs a first look only.** The full mapping is the
+   work of stage 2.
+
+### Decision and governance
+
+The decision is one of **Accept in principle**, **Accept with conditions**,
+**Defer** or **Decline**. "Accept in principle" means agreement to include the
+source for the stated use. The technical analysis of stages 1 and 2 can change
+the scope.
+
+The Core Technical Partners make the decision, with input from the TWG members.
+The pull request that adds or changes the acceptance record is the trace of the
+decision: it shows the reviewers, the date and the conditions.
+
+A funding opportunity, a partner initiative or available technical capacity can
+start an assessment. The record then also says how these conditions set the
+scope and the schedule of the implementation.
+
+The sources that were in Montandon before this stage existed get a retrospective
+assessment. These records are the reference cases for new requests.
+
+**Gate:** the acceptance record has a decision of "Accept in principle" or
+"Accept with conditions", and the reviewers approved the pull request that
+contains it.
+
 ## The five-stage pipeline
 
 | Stage | Output | Where |
@@ -206,7 +294,7 @@ change being re-reported.
 
 [`SOURCE_TEMPLATE.md`](./SOURCE_TEMPLATE.md) is the skeleton for a source README,
 capturing the structure [CEMS](./CEMS/README.md) and [Charter](./Charter/README.md)
-converged on: Collections → Object model (+ Mermaid) → per-type field-carriage
+converged on: Selection and acceptance → Collections → Object model (+ Mermaid) → per-type field-carriage
 tables → Tracking over time → Cross-source linkage → Hazard codes → Examples →
 Reference files → Decisions → Resources. Copy it to
 `docs/model/sources/<SOURCE>/README.md` and fill it in. CEMS and Charter are the

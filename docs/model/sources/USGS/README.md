@@ -183,7 +183,7 @@ The following fields from the [STAC Earthquake Extension](https://github.com/sta
 | ----------------- | ------------------ | ------------------------------------------------------------------------------------------------ |
 | eq:magnitude      | properties.mag     | The magnitude value of the earthquake                                                            |
 | eq:magnitude_type | properties.magType | The type of magnitude measurement (e.g., "ml" for local magnitude, "mb" for body wave magnitude) |
-| eq:depth          | properties.depth   | Depth of the earthquake in kilometers                                                            |
+| eq:depth          | `products.shakemap[0].properties.depth`, else `geometry.coordinates[2]` (hypocentre depth, km) | Depth of the earthquake in kilometers. Always a number; omitted when neither is available (never a placeholder like `-`) |
 | eq:status         | properties.status  | Status of the event (reviewed, automatic)                                                        |
 | eq:tsunami        | properties.tsunami | Whether a tsunami was generated (0 = no, 1 = yes)                                                |
 | eq:felt           | properties.felt    | Number of "Did You Feel It?" reports                                                              |

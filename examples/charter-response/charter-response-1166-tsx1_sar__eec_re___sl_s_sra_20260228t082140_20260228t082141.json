@@ -1081,7 +1081,6 @@
     "overview-hh-low-res": {
       "href": "https://supervisor.disasterscharter.org/assets/calls/1166/acquisitions/calibratedDatasets/TSX1_SAR__EEC_RE___SL_S_SRA_20260228T082140_20260228T082141-calibrated/overview-hh-low-res.tif",
       "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "s_expressions": "",
       "raster:bands": [
         {
           "spatial_resolution": 17.500000000000004,

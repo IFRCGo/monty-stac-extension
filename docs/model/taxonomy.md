@@ -847,11 +847,20 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 > ([correlation identifier](./correlation_identifier.md)). Decided in
 > [#94](https://github.com/IFRCGo/monty-stac-extension/issues/94).
 
+> [!IMPORTANT]
+> **The default row.** Some EM-DAT keys have several rows with different
+> UNDRR-ISC 2025 codes. For each of these keys, one row has the mark
+> **(default)** in the `Name` column. A source that gives only the EM-DAT key
+> takes the default row. A source that states a more specific hazard takes the
+> row of that hazard. For these keys, the `Name` of a row is the name of its
+> UNDRR-ISC hazard, not the general EM-DAT label. The default is not always an
+> equivalence: see [Known limits of the EM-DAT crosswalk](#known-limits-of-the-em-dat-crosswalk).
+
 | GLIDE Code | EM-DAT Classification Key | Name                                    | UNDRR-ISC 2025 Code |
 | ---------- | ------------------------- | --------------------------------------- | ------------------- |
 | CW         | nat-met-ext-col           | Cold wave                               | MH0502              |
 | DR         | nat-cli-dro-dro           | Drought                                 | MH0401              |
-| EQ         | nat-geo-ear-gro           | Earthquake                              | GH0101              |
+| EQ         | nat-geo-ear-gro           | Earthquake **(default)**                | GH0101              |
 | EQ         | nat-geo-ear-gro           | Ground shaking                          | GH0101              |
 | EQ         | nat-geo-ear-gro           | Liquefaction                            | GH0307              |
 | EQ         | nat-geo-ear-gro           | Surface rupture                         | GH0311              |
@@ -869,7 +878,7 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | FF         | nat-hyd-flo-fla           | Flash flood                             | MH0603              |
 | FL         | nat-hyd-flo-riv           | Riverine flood                          | MH0604              |
 | FL         | nat-hyd-flo-coa           | Coastal flood                           | MH0601              |
-| FL         | nat-hyd-flo-flo           | General flood                           | MH0600              |
+| FL         | nat-hyd-flo-flo           | General flood **(default)**             | MH0600              |
 | FL         | nat-hyd-flo-ice           | Ice jam flood                           | MH0608              |
 | FL         | nat-cli-glo-glo           | Glacial lake outburst flood             | MH0607              |
 | FL         | nat-hyd-flo-flo           | Groundwater flood                       | MH0605              |
@@ -877,8 +886,8 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | FL         | nat-hyd-flo-flo           | Snowmelt flood                          | MH0610              |
 | FL         | tec-mis-col-col           | Dam/levee break flood                   | TL0205              |
 | HT         | nat-met-ext-hea           | Heat wave                               | MH0501              |
+| IN         | nat-bio-inf-loc           | Locust infestation **(default)**        | BI0402              |
 | IN         | nat-bio-inf-loc           | Insect pest infestation                 | BI0401              |
-| IN         | nat-bio-inf-loc           | Locust infestation                      | BI0402              |
 | IN         | nat-bio-inf-gra           | Grasshopper infestation                 | BI0401              |
 | IN         | nat-bio-inf-wor           | Worms infestation                       | BI0401              |
 | IN         | nat-bio-inf-inf           | General infestation                     | BI0401              |
@@ -886,7 +895,7 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | LS         | nat-geo-mmd-lan           | Landslide (volcanic trigger)            | GH0300              |
 | LS         | nat-hyd-mmw-lan           | Landslide (wet)                         | GH0304              |
 | MS         | nat-hyd-mmw-mud           | Mud flow/slide                          | GH0303              |
-| ST         | nat-met-sto-sto           | Severe local storm                      | MH0103              |
+| ST         | nat-met-sto-sto           | Thunderstorm **(default)**              | MH0103              |
 | ST         | nat-met-sto-lig           | Lightning                               | MH0102              |
 | ST         | nat-met-sto-hai           | Hail                                    | MH0404              |
 | ST         | nat-met-sto-sev           | Severe weather                          | MH0103              |
@@ -895,7 +904,7 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | SS         | nat-met-sto-sur           | Storm surge                             | MH0703              |
 | SS         | nat-hyd-wav-rog           | Storm tides                             | MH0704              |
 | TO         | nat-met-sto-tor           | Tornado                                 | MH0305              |
-| TC         | nat-met-sto-tro           | Tropical cyclone                        | MH0309              |
+| TC         | nat-met-sto-tro           | Tropical cyclone **(default)**          | MH0309              |
 | TC         | nat-met-sto-tro           | Tropical storm                          | MH0309              |
 | TC         | nat-met-sto-tro           | Depression or cyclone                   | MH0306              |
 | TC         | nat-met-sto-tro           | Sub-tropical cyclone                    | MH0308              |
@@ -908,19 +917,19 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | VW         | nat-met-sto-san           | Sand/dust storm                         | MH0201              |
 | VO         | nat-geo-vol-lav           | Lava flows                              | GH0201              |
 | VO         | nat-geo-vol-ash           | Ash/tephra fall                         | GH0202              |
-| VO         | nat-geo-vol-vol           | Volcanic activity (general)             | GH0201              |
+| VO         | nat-geo-vol-vol           | Lava flows **(default)**                | GH0201              |
 | VO         | nat-geo-vol-pyr           | Pyroclastic flow                        | GH0203              |
 | VO         | nat-geo-vol-lah           | Lahar                                   | GH0204              |
 | VO         | nat-geo-vol-vol           | Volcanic gases                          | GH0205              |
 | WF         | nat-cli-wil-for           | Forest fire                             | EN0205              |
 | WF         | nat-cli-wil-lan           | Land fire                               | EN0205              |
 | WF         | nat-cli-wil-wil           | Wildfire (general)                      | EN0205              |
-| AC         | tec-mis-col-col           | Building collapse                       | TL0201              |
+| AC         | tec-mis-col-col           | Building collapse **(default)**         | TL0201              |
 | AC         | tec-ind-rad-rad           | Radiation                               | TL0601              |
 | AC         | tec-ind-che-che           | Chemical spill                          | TL0301              |
 | AC         | tec-ind-exp-exp           | Industrial explosion                    | TL0304              |
 | AC         | tec-ind-gas-gas           | Gas leak                                | TL0301              |
-| AC         | tec-ind-oil-oil           | Oil spill                               | CH0203              |
+| AC         | tec-ind-oil-oil           | Oil spill                               | TL0301              |
 | AC         | tec-ind-poi-poi           | Poisoning                               | CH0602              |
 | AC         | tec-ind-ind-ind           | General industrial accident             | TL0309              |
 | AC         | tec-tra-air-air           | Air transport accident                  | TL0401              |
@@ -933,7 +942,8 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | CE         | Multiple codes            | Explosive remnants of war               | SO0201              |
 | CE         | Multiple codes            | Environmental degradation from conflict | SO0202              |
 | OT         | nat-met-fog-fog           | Fog                                     | MH0202              |
-| OT         | nat-met-ext-sev           | Severe winter conditions                | MH0503              |
+| OT         | nat-met-ext-sev           | Cold wave **(default)**                 | MH0502              |
+| OT         | nat-met-ext-sev           | Dzud                                    | MH0503              |
 | OT         | nat-met-ext-sev           | Freeze                                  | MH0504              |
 | OT         | nat-met-ext-sev           | Frost                                   | MH0505              |
 | OT         | nat-met-ext-sev           | Freezing rain                           | MH0506              |
@@ -948,13 +958,35 @@ This mapping uses the updated 2025 UNDRR-ISC codes. Key changes from 2020 includ
 | OT         | nat-ext-spa-rad           | Radio disturbance                       | ET0103              |
 | OT         | nat-ext-spa-sho           | Shockwave                               | ET0204              |
 | OT         | nat-ext-imp-col           | Space object collision                  | ET0203              |
-| OT         | nat-hyd-wav-rog           | Rogue wave                              | MH0701              |
+| OT         | nat-hyd-wav-rog           | Rogue wave **(default)**                | MH0701              |
 | OT         | nat-hyd-wav-sei           | Seiche                                  | MH0702              |
 | OT         | nat-geo-mmd-sub           | Sinkhole                                | GH0308              |
 | OT         | nat-geo-env-soi           | Soil erosion                            | GH0403              |
 | OT         | nat-geo-env-sed           | Coastal erosion & accretion             | GH0405              |
 | OT         | nat-geo-env-des           | Desertification                         | EN0206              |
 | OT         | nat-geo-env-slr           | Salinity & sodicity                     | EN0303              |
+
+#### Known limits of the EM-DAT crosswalk
+
+A hazard item must have exactly one UNDRR-ISC 2025 code. For the EM-DAT keys
+below, no UNDRR-ISC 2025 code is correct for all the records of the key. The
+code in the table is then the least wrong code, and it can be wrong for one
+record. The EM-DAT key in `monty:hazard_codes` keeps the meaning of the source,
+so search and correlation must use the EM-DAT key for these hazards, not the
+UNDRR-ISC code. The review of these codes is in
+[#243](https://github.com/IFRCGo/monty-stac-extension/issues/243).
+
+| EM-DAT Classification Key | EM-DAT label | Code | Limit |
+| ------------------------- | ------------ | ---- | ----- |
+| `nat-bio-epi-vir`, `nat-bio-epi-bac`, `nat-bio-epi-fun` | Viral, bacterial, fungal disease | BI0101 | EM-DAT classifies epidemics by pathogen. UNDRR-ISC 2025 classifies them by transmission route. BI0101 (Airborne Diseases) is wrong for an epidemic that is not airborne. Example: cholera is a bacterial disease, and its profile is BI0103 (Diarrhoeal Diseases). |
+| `nat-bio-epi-par` | Parasitic disease | BI0105 | Same cause. BI0105 (Neglected Tropical Diseases) is wrong for malaria. |
+| `nat-bio-epi-dis` | Infectious disease (General) | BI0101 | General key. UNDRR-ISC 2025 has no chapeau profile for infectious diseases. |
+| `nat-met-sto-sto` | Storm (General) | MH0103 | General key. UNDRR-ISC 2025 has no chapeau profile for storms. MH0103 (Thunderstorm) is wrong for a storm that is not convective. |
+| `nat-met-ext-sev` | Severe winter conditions | MH0502 | General key. MH0502 (Cold Wave) is the least specific code of the cluster. The default was MH0503 (Dzud) before, which is a specific phenomenon of the steppe. |
+| `nat-geo-vol-vol` | Volcanic activity (General) | GH0201 | General key. UNDRR-ISC 2025 has no chapeau profile for volcanic activity. GH0201 (Lava Flows) is wrong for an eruption with ash only. |
+| `tec-ind-ind-ind` | Industrial accident (General) | TL0309 | General key. UNDRR-ISC 2025 has no chapeau profile for industrial accidents. TL0309 (Natech) is an accident that a natural hazard causes, so it is wrong for most records. |
+| `tec-ind-poi-poi` | Poisoning | CH0602 | CH0602 (Substandard & Falsified Medical Products) is too narrow for most poisonings. |
+| `nat-bio-inf-wor` | Worms infestation | BI0401 | BI0401 is Insect Pest Infestations. It is correct only when the worm is an insect larva. |
 
 ## Impact
 

@@ -18,6 +18,8 @@ The first step in the process is to normalize the Monty model.
 This is done by converting the Monty model into a format that is easier to work with and compliant with the STAC specifications model.
 The normalized model must keep all the information from the Monty model and cover the applications intented that will use the eoAPI risk data.
 
+A source-specific property must keep one JSON type across a collection. Use `null` or omit the property for unknown values, never placeholder strings such as `"-"` or `""`: the STAC GeoParquet export infers one Arrow type per column, and a property that holds a number in one item and a string in another makes the export fail.
+
 ### Data Overview
 
 ![Block diagram of the five classes of the Monty model: an Event has Hazards; the area of a Hazard holds Exposure; a Hazard causes Impact; a Response addresses the Event and informs Impact](img/model-overview.svg)
@@ -188,6 +190,30 @@ classDiagram
 
     
 ```
+
+### Time of the fact and time of the record
+
+An item has two kinds of time, and they must not be mixed:
+
+- **The time of the fact.** `datetime`, `start_datetime` and `end_datetime` say when the thing that
+  the item describes occurs: the event, the hazard, the period of the impact estimate, or the
+  window of the response. For a forecast, they say when it is expected to occur.
+- **The time of the record.** A source can also say until when its record is valid or active: an
+  alert that expires, or a record that the source closes. This is not the end of the hazard.
+
+The rules:
+
+1. `end_datetime` is the end of the fact. A source that does not give the end of the event or of
+   the hazard gives no `end_datetime`. STAC requires `start_datetime` and `end_datetime` together,
+   so the item then has `datetime` only.
+2. The time when the record of the source expires goes in `expires`, of the
+   [timestamps extension](https://github.com/stac-extensions/timestamps). The item then declares
+   that extension. `expires` is **OPTIONAL**. No other field is used for this, and Monty adds no
+   field of its own, by the extension layering principle.
+3. A placeholder of the source (a date far in the future for "no end yet") is not written, in
+   `end_datetime` or in `expires`.
+4. `expires` says nothing about the item in the Monty catalogue. An item with an `expires` in the
+   past stays in the catalogue as the record of what the source said.
 
 ### Event
 

@@ -35,6 +35,12 @@ to Monty STAC items.
 >    [v1.1.0](#the-terradue-disaster-extension) (lowercase `disaster:class`,
 >    plural `disaster:types` / `disaster:regions`), set `stac_version`, drop
 >    null/internal bookkeeping fields, and repair anything that fails STAC validation.
+>    It also normalises:
+>    - `sat:absolute_orbit` / `sat:relative_orbit` are cast to integers, as the
+>      sat extension requires (upstream sometimes sends strings like `"43044"`);
+>      values that can't be cast are dropped.
+>    - The Terradue asset field `s_expressions` is always a list: a single string
+>      is wrapped in a list, and an empty string is removed.
 > 2. **Add the Montandon specifics** — the `monty` extension plus `monty:corr_id`,
 >    `monty:country_codes`, `monty:hazard_codes`, `monty:response_detail`, the
 >    `event` / `hazard` / `response` `roles`, the Monty `id` and `collection`, and

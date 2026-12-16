@@ -36,9 +36,11 @@
 #                 render it as "not stated by the source" — NOT as "Unknown",
 #                 which wrongly implies we simply haven't looked. Verified as of
 #                 2026-07: GLIDE publishes no terms at all; IDMC (GIDD and IDU)
-#                 and IFRC DREF have terms-of-use pages that grant no
-#                 identifiable reuse license. Those three are worth asking
-#                 directly via `contact` — if an answer lands, record it here.
+#                 and IFRC DREF had terms-of-use pages that grant no
+#                 identifiable reuse license. Those were worth asking directly
+#                 via `contact` — if an answer lands, record it here. IDMC
+#                 answered: its data is CC BY-NC-SA 3.0 IGO (see the
+#                 idmc-gidd and idmc-idu entries).
 #   status      - undocumented | analysis | templates | etl | production
 #                   undocumented - example collections exist, no source doc yet
 #                   analysis     - source and data model researched, no STAC
@@ -168,7 +170,7 @@ sources:
     org_type: International NGO
     url: https://www.internal-displacement.org/database
     contact: info@idmc.ch
-    license: null
+    license: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO) — non-commercial use only, attribution to IDMC required; no bilateral Data Use Agreement needed
     status: production
     types: [event, impact]
     collections: [idmc-gidd-events, idmc-gidd-impacts]
@@ -181,7 +183,7 @@ sources:
     org_type: International NGO
     url: https://www.internal-displacement.org/internal-displacement-updates/
     contact: info@idmc.ch
-    license: null
+    license: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO) — non-commercial use only, attribution to IDMC required; no bilateral Data Use Agreement needed
     status: production
     types: [event, impact]
     collections: [idmc-idu-events, idmc-idu-impacts]

@@ -22,7 +22,7 @@
   "properties": {
     "title": "FL in Spain on 2024, 10, 27",
     "description": "GDACS - Medium humanitarian impact in for Spain.According to the authorities (CENEM), as of 30 October at 14.00 UTC , the number of deaths stands at 62 in the Autonomous Region of Valencia (eastern Spain), with an undetermined number of missing in Autonomous Region of Valencia, in Albacete province in Castilla La Mancha autonomous Region. Dozens have been rescued and several have been displaced in Valencia province. In addition, a bridge collapsed in Ribarroja del Turia (Valencia province), several roads have been closed, including some in Granada and Malaga cities in the Andalucia region, and train disruptions have been recorded in the affected area. ",
-    "magnitude": "0",
+    "magnitude": 0,
     "source": "GDACS",
     "docid": 23388,
     "status": "A",

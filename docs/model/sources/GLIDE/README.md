@@ -51,6 +51,7 @@ Here is a table with the fields that are mapped from the GDACS event to the STAC
 | [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes)                                                 | event                                                                        | List of hazard codes converted following the [GLIDE event type to Hazard profile mapping](#mapping-from-glide-event-type-to-hazard-profile) |
 | [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Derived + geocode | The hazard keywords of `monty:hazard_codes`, then the raw `geocode` value, with no duplicates and in this order: `["Flooding", "Meteorological & Hydrological", "Water-related", "ESP"]`. The hazard item has the same list as the event item |
 | [monty:src_event_id](https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json#monty:src_event_id) | Source event ID | Unique identifier of the event |
+| magnitude | magnitude | GLIDE `magnitude` parsed to a number. Omitted when blank (e.g. `" "`) or not numeric (e.g. `"Category 4"`). Never a string |
 | [asset.report](https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md)                    | `https://www.glidenumber.net/glide/public/search/details.jsp?glide=` + docid | Asset with the link to the GDACS report                                                                                                     |
 | [`via` link](https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md) in [links]           | source url                                                                   | Link to the GDACS event details page                                                                                                        |
 | [processing:version](https://github.com/stac-extensions/processing) | Generated | Semantic version of the transformer that generated the item, via the `processing:` extension |
@@ -78,6 +79,7 @@ Here is a table with the STAC fields that are mapped from the GDACS event to the
 | [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes)                                                 | event                                                                        | List of hazard codes converted following the [GLIDE event type to Hazard profile mapping](#mapping-from-glide-event-type-to-hazard-profile) |
 | [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Derived + geocode | The hazard keywords of `monty:hazard_codes`, then the raw `geocode` value, with no duplicates and in this order: `["Flooding", "Meteorological & Hydrological", "Water-related", "ESP"]`. The hazard item has the same list as the event item |
 | [monty:src_event_id](https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json#monty:src_event_id) | Source event ID | Unique identifier of the event |
+| magnitude | magnitude | GLIDE `magnitude` parsed to a number. Omitted when blank (e.g. `" "`) or not numeric (e.g. `"Category 4"`). Never a string |
 | [asset.report](https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md)                    | `https://www.glidenumber.net/glide/public/search/details.jsp?glide=` + docid | Asset with the link to the GDACS report                                                                                                     |
 | [`via` link](https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md) in [links]           | source url                                                                   | Link to the GDACS event details page                                                                                                        |
 | [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail)                                               | ?                                                                            | Detailed description of the hazard (more details in next section)                                                                           |
@@ -111,7 +113,7 @@ The [hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_d
 | -------------- | ----------- | ---------------------- |
 | clusters       | event       | Hazard clusters codes  |
 | severity_unit  | `glide`     | GLIDE alert level      |
-| severity_value | magnitude   | Magnitude of the event |
+| severity_value | magnitude   | The parsed magnitude, or `-1` when it is missing or 0 |
 
 ##### Mapping from GLIDE event type to Hazard profile
 

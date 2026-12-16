@@ -88,6 +88,7 @@ IGNORED_PROPERTIES = ("created", "updated", "processing:version", "processing:so
 UNORDERED_LISTS = ("properties.keywords", "properties.roles")
 
 MAX_DIFFS_PER_ITEM = 12
+NOT_IMPORTABLE = "pystac-monty is not importable"
 MAX_ITEMS_REPORTED = 8
 
 
@@ -120,7 +121,7 @@ def regenerate(batch: str, input_path: Path, output_dir: Path) -> None:
         from pystac_monty.sources import batch_export
         from pystac_monty.sources.common import MontyDataTransformer
     except ImportError as error:  # pragma: no cover - depends on the environment
-        raise Skip(f"pystac-monty is not importable ({error})")
+        raise Skip(f"{NOT_IMPORTABLE} ({error})")
 
     if batch not in batch_export.BATCH_EXPORTS:
         raise Skip(
@@ -482,7 +483,7 @@ def write_examples(result: Result, recipe: dict[str, Any]) -> list[Path]:
 
 def publish(result: Result, recipe: dict[str, Any], watch: dict[str, Any]) -> str:
     labels = list((watch.get("defaults") or {}).get("labels") or ["documentation"])
-    assignees, _ = resolve_assignees([], watch)
+    assignees = resolve_assignees([], watch)
     return upsert_issue(
         title=f"Examples no longer reproducible: {result.source['name']} ({result.source['id']})",
         body=render_issue(result, recipe),
@@ -531,10 +532,13 @@ def main() -> int:
     publishing = not (args.dry_run or args.diff or args.write)
     print(f"Regenerating with {upstream_provenance()}")
     exit_code = 0
+    not_importable = False
     for result, recipe in results:
         sid = result.source["id"]
         if result.skipped:
             print(f"{sid}: skipped — {result.skipped}")
+            if NOT_IMPORTABLE in result.skipped:
+                not_importable = True
             continue
         if not result.drifted:
             print(f"{sid}: {len(committed_items(result.source, recipe))} committed example(s) still "
@@ -571,6 +575,12 @@ def main() -> int:
 
     # Filing an issue is this tool doing its job, so a scheduled run stays
     # green. Run as a local check (--dry-run/--diff), drift is a failure.
+    if not_importable:
+        # A check that cannot run is not a check that passed. Without this, a
+        # missing dependency of pystac-monty skips every source and the
+        # scheduled run stays green.
+        print("ERROR: pystac-monty is not importable, so no example was compared.", file=sys.stderr)
+        return 1
     return 0 if publishing else exit_code
 
 
