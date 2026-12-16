@@ -31,7 +31,7 @@ collections. An arrow shows the meaning of a relation. A dashed arrow is an opti
 
 Each class has one colour, in all the visuals of this repository:
 
-![Colour chart of the five classes: Event is dark grey, Hazard is orange, Exposure is green, Impact is red, Response is blue. Forecast is yellow with a dotted border, because it is provisional](img/class-colours.svg)
+![Colour chart of the five classes: Event is dark grey, Hazard is orange, Exposure is green, Impact is red, Response is blue. The last tile is a Hazard with a yellow tag, forecast. The tag has a dotted border, because it is provisional](img/class-colours.svg)
 
 | Class | Colour | Code |
 | ----- | ------ | ---- |
@@ -40,11 +40,11 @@ Each class has one colour, in all the visuals of this repository:
 | Exposure | Green | `#128a5f` |
 | Impact | Red | `#b3261e` |
 | Response | Blue | `#2a78d6` |
-| Forecast (marker, provisional) | Yellow, dotted border | `#f2b705` |
+| Forecast (tag on a class, provisional) | Yellow, dotted border | `#f2b705` |
 
-**Forecast is a marker, not a class.** A forecast hazard is still a Hazard, and a forecast impact is still an
-Impact. So the element keeps the colour of its class, and it gets a yellow tag or a yellow border with the word
-"forecast". The border is dotted until the specification has the forecast fields (chunk 2 of the
+**Forecast is a dimension, not a class.** The class says what a figure counts, and forecast says when it is
+true. A forecast hazard is still a Hazard, and a forecast impact is still an Impact. So the element keeps the
+colour of its class, and it gets a yellow tag with the word "forecast". The border of the tag is dotted until the specification has the forecast fields (chunk 2 of the
 [risk model proposal](risk-model-options.md), planned for v2.1). Then it becomes a solid line.
 
 Rules for a visual:
