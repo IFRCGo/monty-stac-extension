@@ -40,11 +40,12 @@ docs/model/sources/       # per-source analyses + sources.yml (the manifest)
 
 ```bash
 npm install      # once
-npm test         # markdown lint + example validation + link types + hazard codes + impact categories
+npm test         # markdown lint + example validation + schema rules + link types + hazard codes + impact categories
 ```
 
 `npm test` runs: markdown lint (root and `docs/` under a relaxed profile),
 `stac-node-validator` over every `examples/**` file against the schema,
+`check-schema-rules.mjs` (cases that the schema must accept or reject),
 `check-link-types.mjs`, `check_hazard_codes.py`, and
 `check_impact_categories.py`. CI additionally runs `mkdocs build --strict`,
 `python scripts/gen_sources_index.py --check`, and

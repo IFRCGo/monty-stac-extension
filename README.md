@@ -206,11 +206,16 @@ More information about the correlation identifier is available in the [event cor
 It is an object that contains the details of the hazard. Preferably used only in a Hazard item.
 The following defined fields are available in the object:
 
-| Field Name     | Type   | Description                                                                                                  |
-| -------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
-| severity_value | number | **REQUIRED** The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units |
-| severity_unit  | string | **REQUIRED** The unit of the max_value                                                                       |
-| estimate_type  | string | The type of the estimate. The possible values are `primary`, `secondary` and `modelled`                      |
+| Field Name     | Type           | Description                                                                                                                                                                                                      |
+| -------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| severity_value | number \| null | **REQUIRED** The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units. It is `null` when the source gives no severity: do not use a placeholder value such as `-1` or `0` |
+| severity_unit  | string \| null | **REQUIRED** The unit of `severity_value`. It is a string when `severity_value` is a number, and `null` when `severity_value` is `null`                                                                          |
+| estimate_type  | string         | The type of the estimate. The possible values are `primary`, `secondary` and `modelled`                                                                                                                          |
+
+An unknown severity is explicit: `{"severity_value": null, "severity_unit": null}`.
+`null` means only that the source gives no severity. A real `0` of the source stays `0`, and a value that a transformer cannot read is a defect of the transformer, not an unknown severity.
+When a source itself uses a value such as `0` for "unknown", its source document states this, and the item has `null`.
+A client that computes a maximum or a mean **MUST** skip the `null` values.
 
 Any other field can be added to the object to provide more details about the hazard.
 For instance, `category` and `pressure` can be added to provide the category and the pressure of a cyclone.

@@ -237,7 +237,7 @@ This allows clients to resolve item relationships without custom fields.
 
 The hazard class represents a process, phenomenon or human activity that may cause loss of life, injury or other health impacts, property damage, social and economic disruption or environmental degradation. UNDRR - <https://www.undrr.org/terminology/hazard>.
 In the Monty model, a hazard is always linked to an event and as per event, every hazard is recorded from multiple sources.
-A hazard can be observed or forecasted and **MUST** contains details on its severity or magnitude.
+A hazard can be observed or forecasted. It **MUST** contain the details on its severity or magnitude that the source gives. When the source gives no severity, the severity is unknown (`null`), and never a placeholder value.
 
 The hazard class has the following attributes:
 
@@ -251,8 +251,8 @@ The hazard class has the following attributes:
 - **source_event_id**: The identifier of the source event to which is associated the hazard. **OPTIONAL**
 - **source**: Information about the organization and the database capturing, producing, processing, hosting or publishing this data.
 - **hazard_detail**: A detailed description of the hazard including:
-  - **severity_value**: The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units.
-  - **severity_unit**: The unit of the estimated maximum hazard intensity/magnitude/severity value.
+  - **severity_value**: The estimated maximum hazard intensity/magnitude/severity value, as a number, without the units. It is `null` when the source gives no severity: do not use a placeholder value such as `-1` or `0`.
+  - **severity_unit**: The unit of `severity_value`. It is a string when `severity_value` is a number, and `null` when `severity_value` is `null`.
   - **estimate_type**: The type of data source that was used to create this hazard intensity/magnitude/severity estimate:
     - Primary data
     - Secondary data
