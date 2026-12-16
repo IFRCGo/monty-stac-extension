@@ -27,6 +27,45 @@ A source-specific property must keep one JSON type across a collection. Use `nul
 Each block is one class of the model, with the question that it answers and the name of its
 collections. An arrow shows the meaning of a relation. A dashed arrow is an optional relation.
 
+#### Class colours
+
+Each class has one colour, in all the visuals of this repository:
+
+![Colour chart of the five classes: Event is dark grey, Hazard is orange, Exposure is green, Impact is red, Response is blue. Hazard, Exposure and Impact have a yellow tag, forecast. The tag has a dotted border, because it is provisional](img/class-colours.svg)
+
+| Class | Colour | Code |
+| ----- | ------ | ---- |
+| Event | Dark grey | `#3f3f3f` |
+| Hazard | Orange | `#cf3f02` |
+| Exposure | Green | `#128a5f` |
+| Impact | Red | `#b3261e` |
+| Response | Blue | `#2a78d6` |
+| Forecast (tag on Hazard, Exposure or Impact, provisional) | Yellow, dotted border | `#f2b705` |
+
+**Forecast is a dimension, not a class.** The class says what a figure counts, and forecast says when it is
+true. It applies to Hazard, Exposure and Impact: a forecast impact is still an Impact. So the element keeps the
+colour of its class, and it gets a yellow tag with the word "forecast". The border of the tag is dotted until the specification has the forecast fields (chunk 2 of the
+[risk model proposal](risk-model-options.md), planned for v2.1). Then it becomes a solid line.
+
+Rules for a visual:
+
+1. **Use the colour of the class** for each element that shows a class: a block, a column, a curve. For a
+   light background, use the same colour with a low opacity.
+2. **Do not use a class colour for a different meaning** in a visual that shows classes. Use a neutral
+   grey for the other elements.
+3. **Always write the name of the class.** The colour is an aid, not the only sign: some readers cannot
+   tell the orange from the red, or the red from the green.
+4. **Keep the text easy to read.** White text on a class colour is for the name of the class only, large
+   and bold. Other text is dark, on a light background. On yellow, all the text is dark.
+5. **A concept with no agreed class has no colour.** Forecast is the only exception, because the partners agreed
+   that Monty must identify it. Context and People in need are proposals: show them
+   in neutral grey until the class is agreed. A new class gets its colour in this table, in the same
+   change that adds the class.
+
+A visual on a dark background can use a lighter grey for Event. The visuals of the
+[risk model proposal](risk-model-options.md) are older than this chart, and some of them use a different
+green for Exposure, or blue for another meaning. Correct a visual when you change it.
+
 The Monty model is based on **Event** data type that consititutes the core of the model.
 In STAC, they will be represented as an item. Then for each event,
 4 kinds of data are collected:

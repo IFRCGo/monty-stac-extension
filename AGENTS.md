@@ -154,6 +154,13 @@ named doc sections against the upstream code, regenerate the examples, and bump
 that source's `reviewed` sha in [`.github/etl-watch.yml`](.github/etl-watch.yml)
 in the same change.
 
+## Making or changing a visual
+
+Each class of the model has one colour. Use the
+[class colours](docs/model/README.md#class-colours) and the rules below that chart: the table is the only
+place that defines them, so do not copy the codes to a different document. Before you commit a
+visual, render it in a browser and look at the result. Give it an `alt` text that says what it shows.
+
 ## Adding or changing a source
 
 Follow the five-stage [methodology](docs/model/sources/METHODOLOGY.md) and write

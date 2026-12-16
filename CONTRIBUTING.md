@@ -33,6 +33,10 @@ automatically. One approval from one of the listed owners is enough:
 - All other changes (source analyses, examples): one approval from anybody
   with write access.
 
+If a PR adds or changes a visual, the reviewer also checks the
+[class colours](docs/model/README.md#class-colours): each class has its colour
+and its name, and no class colour has a different meaning.
+
 Nobody approves their own PR, code owners included. Tag a reviewer if a PR
 goes quiet.
 
