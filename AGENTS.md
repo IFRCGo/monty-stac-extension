@@ -3,6 +3,54 @@
 Brief for AI agents working in this repository. Read this first, then the file
 the task points at. Keep changes small, grounded, and verified with `npm test`.
 
+## This branch: `v2-risk-model`
+
+This section applies only to `v2-risk-model` and to the branches made from it.
+Remove it in the final pull request to `main`.
+
+`v2-risk-model` is the shared branch for the definition of the risk model
+(exposure, then forecast hazards), for Monty STAC v2. It holds breaking changes
+that must not go to `main` before v2.0 is ready. `main` stays free for v1.x
+releases.
+
+**Where a change goes:**
+
+- A change of the risk model, or a change that breaks v1: a small pull request
+  with the base `v2-risk-model`.
+- A change that is also correct for v1 (a source doc, an example, a correction):
+  a pull request to `main`. It comes here with the next sync.
+
+**How to work on it:**
+
+1. Start from the shared branch, with no upstream on it:
+   `git switch --no-track -c <your-branch> origin/v2-risk-model`.
+2. Open the pull request with `gh pr create --base v2-risk-model`. The default
+   base is `main`, which is wrong here.
+3. Do not push directly to `v2-risk-model`, and do not force-push it.
+4. Ask for the review of a code owner. For `json-schema/` and `scripts/`, ask
+   for it on each pull request, not only at the final merge to `main`.
+
+**How to sync with `main`** (each week, and after each schema change on `main`):
+
+1. Make a branch from `origin/v2-risk-model`, and run `git merge origin/main`.
+2. Solve the conflicts, run `npm test`, and open a pull request with the base
+   `v2-risk-model`.
+3. Merge that pull request with a **merge commit**. Do not squash it and do not
+   rebase it: the next sync would show the same conflicts again.
+4. Publish with `git push`. Do not use `git pull --rebase` or an IDE sync button
+   that rebases: it removes the merge commit.
+
+**What to know before a change:**
+
+- The proposal and its open questions are in
+  [pull request #180](https://github.com/IFRCGo/monty-stac-extension/pull/180)
+  (`docs/model/risk-model-options.md`, §10). An open question is a decision that
+  stays with people. Do not settle it in a schema or a mapping.
+- Keep the `v1.3.0` schema address in the examples. The version changes in the
+  release pull request. Record each breaking change under `[Unreleased]` in
+  [`CHANGELOG.md`](CHANGELOG.md).
+- The daily drift check reads only `main`. It does not check this branch.
+
 ## What this repo is
 
 The **Monty STAC Extension** — three pillars that build on each other:
