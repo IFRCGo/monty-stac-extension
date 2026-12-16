@@ -1694,9 +1694,9 @@
 <p>This document maps one EM-DAT record (one <code>DisNo.</code>) to one <a href="#event-item">event item</a>, one <a href="#hazard-item">hazard item</a> and zero to six <a href="#impact-item">impact items</a>.</p>
 <ul>
 <li><strong>Mapped:</strong> the EM-DAT classification keys that have a code in the <a href="#hazard-type-mapping">Hazard Type Mapping</a> of the transformer.</li>
-<li><strong>Not mapped now:</strong> 11 keys have an UNDRR 2025 code in the <a href="../../taxonomy/#cross-classification-mapping">taxonomy</a>, but the transformer has no mapping for them. A record with one of these keys gives no item. See <a href="#known-limits">Known limits</a>, item 1.
+<li><strong>Not mapped now:</strong> 11 keys have an UNDRR 2025 code in the <a href="../../taxonomy/#cross-classification-mapping">taxonomy</a>, but the transformer has no mapping for them. The transformer skips a record with one of these keys, and it gives no item. See <a href="#known-limits">Known limits</a>, item 1.
   <code>nat-bio-epi-bac</code>, <code>nat-bio-epi-fun</code>, <code>nat-bio-epi-par</code>, <code>nat-bio-epi-pri</code>, <code>nat-bio-epi-vir</code>, <code>nat-bio-inf-gra</code>, <code>nat-bio-inf-inf</code>, <code>nat-bio-inf-wor</code>, <code>nat-ext-spa-ene</code>, <code>tec-ind-gas-gas</code>, <code>tec-ind-poi-poi</code></li>
-<li><strong>Not mapped:</strong> 5 keys have no UNDRR 2025 code in the taxonomy: <code>nat-bio-ani-ani</code>, <code>nat-geo-mmd-roc</code>, <code>nat-hyd-mmw-roc</code>, <code>nat-hyd-mmw-sub</code>, <code>tec-mis-mis-mis</code>.</li>
+<li><strong>Not mapped:</strong> 8 keys have no UNDRR 2025 code in the taxonomy: <code>nat-bio-ani-ani</code>, <code>nat-geo-env-coa</code>, <code>nat-geo-mmd-roc</code>, <code>nat-hyd-mmw-roc</code>, <code>nat-hyd-mmw-sub</code>, <code>tec-ind-col-col</code>, <code>tec-mis-exp-exp</code>, <code>tec-mis-mis-mis</code>. The transformer also skips a record with one of these keys.</li>
 <li><strong>Columns not mapped:</strong> <code>Associated Types</code>, <code>Historic</code> (see <a href="#known-limits">Known limits</a>), and the impact columns listed in <a href="#impact-field-mapping">Impact Field Mapping</a>.</li>
 </ul>
 <h2 id="collection-emdat-events">Collection: <code>emdat-events</code></h2>
@@ -2222,7 +2222,7 @@ Include historical events in the results (they are by default excluded unless th
 <tbody>
 <tr>
 <td>1</td>
-<td>11 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see <a href="#scope">Scope</a>). A record with one of these keys fails, and the transformer only writes a warning to the log. The <a href="../SOURCE_TEMPLATE/">source template</a> asks that an unmapped category goes to manual review. Some of the crosswalk codes for these keys must be reviewed first</td>
+<td>11 classification keys have an UNDRR 2025 code, but the transformer has no mapping for them (see <a href="#scope">Scope</a>). The transformer skips a record with one of these keys: it makes no item, counts the record as skipped, and writes the <code>DisNo.</code> and the key to the log for manual review. Some of the crosswalk codes for these keys must be reviewed first</td>
 <td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/243">#243</a>, <a href="https://github.com/IFRCGo/pystac-monty/issues/309">pystac-monty#309</a></td>
 </tr>
 <tr>
