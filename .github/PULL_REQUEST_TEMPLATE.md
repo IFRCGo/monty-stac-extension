@@ -35,3 +35,10 @@ See CONTRIBUTING.md for the contribution paths and the release procedure.
 <!-- Delete this section if not applicable. -->
 
 - [ ] Relevant page(s) under `docs/model/` updated; hazard/impact code changes reconcile with `docs/model/taxonomy.md`.
+
+### Adding or changing a visual
+
+<!-- Delete this section if not applicable. -->
+
+- [ ] Each class has the colour and the name of the [class colours](https://ifrcgo.org/monty-stac-extension/model/#class-colours) chart.
+- [ ] The visual was rendered in a browser, and it has an `alt` text.
