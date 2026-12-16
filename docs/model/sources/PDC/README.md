@@ -185,7 +185,7 @@ second.
 | [bbox](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#bbox) | `longitude`, `latitude` | The bbox of the point |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-events` | |
 | [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date` | Milliseconds since epoch, converted to UTC |
-| [start_datetime, end_datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `start_Date`, `end_Date` | Milliseconds since epoch, converted to UTC. `end_Date` is **not** an observed end of the hazard, and this mapping must change (see [Limitations](#limitations-and-exclusions)) |
+| [expires](https://github.com/stac-extensions/timestamps) | `end_Date`, `autoexpire` | Only when `autoexpire` is `Y`: `end_Date`, milliseconds since epoch, converted to UTC. It is the time when the PDC record expires, not the end of the hazard. The item then declares the timestamps extension. The items have no `start_datetime` and no `end_datetime`, because PDC gives no end of the hazard (see [Limitations](#limitations-and-exclusions)) |
 | [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `hazard_Name` | |
 | [description](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | `description` | HTML converted to Markdown. `NA` when it is empty |
 | roles | Fixed | `["source", "event"]` |
@@ -406,7 +406,7 @@ The impact item is a copy of the event item, with these differences:
 | --- | --- | --- |
 | [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id) | Generated | `pdc-impact-{uuid}-{hazard_ID}-{timestamp_ms}-{episode}-{group}-{field}-{admin}`, see below |
 | [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-impacts` | |
-| [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `timestamp` of the snapshot | Converted to UTC. `start_datetime` and `end_datetime` stay the same as the event |
+| [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `timestamp` of the snapshot | Converted to UTC. `expires` stays the same as the event |
 | roles | Fixed | `["source", "impact"]` |
 | [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The title of the event, then the title text of the [impact field](#impact-detail), then the place of the row in parentheses (`admin2`, `admin1`, `country`, when they have a value): `Volcano - Popocatepetl, Mexico - Total population (MEX)` |
 | [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The keywords of the event, then the label of the impact type and the label of the exposure category from the [taxonomy](../../taxonomy.md#impact): `["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico", "Total Affected", "People (All Demographics)"]` |
@@ -485,15 +485,16 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
   no item (see [Real events only](#real-events-only)).
 - **Warnings.** A hazard that is not observed gives no item (see
   [Observed hazards only](#observed-hazards-only-temporary-rule)).
-- **No observed end.** `end_datetime` is `end_Date`. PDC has no observed-end field. `end_Date` can
-  be a real end, an estimate given by the source, or a placeholder that PDC pushes forward at each
-  update, and nothing in the record says which. When `autoexpire` is `N`, PDC sets `end_Date` far in
-  the future (about the year 2200) for hazards that a person closes by hand. In the sample data,
-  the volcano record starts on 2025-06-27 and its `end_Date` is 2025-07-18; this is not the end of
-  the volcanic activity. In Monty, `end_datetime` is the end of the hazard, not the end of the
-  record, so this mapping is not correct. The model rule is proposed in
-  [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280), and the PDC change in
-  [pystac-monty#324](https://github.com/IFRCGo/pystac-monty/pull/324).
+- **No observed end.** PDC has no observed-end field. `end_Date` can be a real end, an estimate
+  given by the source, or a placeholder that PDC pushes forward at each update, and nothing in the
+  record says which. In the sample data, the volcano record starts on 2025-06-27 and its `end_Date`
+  is 2025-07-18; this is not the end of the volcanic activity. In Monty, `end_datetime` is the end
+  of the hazard, not the end of the record (see
+  [Time of the fact and time of the record](../../README.md#time-of-the-fact-and-time-of-the-record)).
+  So the items have `datetime` only, and `end_Date` goes in `expires` when `autoexpire` is `Y`.
+  When `autoexpire` is `N`, PDC says that it sets `end_Date` far in the future (about the year
+  2200) for a hazard that a person closes by hand. This placeholder is not written. No record of
+  the sample data has `autoexpire` `N`, so this case has no example.
 - **No final exposure.** The exposure of a hazard has no "final" flag. The latest snapshot
   (`hazard/{uuid}/exposure/latest`) is the last one that PDC calculated, also for an expired hazard.
 - **Zero exposure.** An exposure of zero is a real PDC value (a hazard in an area with no
@@ -544,12 +545,12 @@ The reasons are in the linked threads. The open points are below the table and i
 | 9 | **Hazard severity** | The rank of the PDC alert level, 1 to 4, with a unit that says so. PDC has no number ([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). |
 | 10 | **Broad types** | `STORM`, `WINTERSTORM`, `VOLCANO` and `CYCLONE` keep their codes, with the PDC definitions. `CYCLONE` is `MH0306`, because the type also holds extra-tropical cyclones. `SEVEREWEATHER` keeps `MH0103`, with the family key `nat-met-sto-sev` ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296), [#94](https://github.com/IFRCGo/monty-stac-extension/issues/94)). |
 | 11 | **Scope** | A type is in scope when it is a hazard and one UNDRR-ISC 2025 code fits it. An impact is not a condition. See [Scope by PDC type](#scope-by-pdc-type). |
+| 12 | **End date** | `end_Date` is the expiry of the PDC record, not the end of the hazard. No `start_datetime` and no `end_datetime`. `expires` of the timestamps extension when `autoexpire` is `Y`; nothing when it is `N` ([#280](https://github.com/IFRCGo/monty-stac-extension/pull/280)). |
 
 ### Open decisions
 
 | Point | Thread | What it waits for |
 | --- | --- | --- |
-| What the items have as end: `end_Date` is not the end of the hazard, and it is about the year 2200 when `autoexpire` is `N` | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257), [#280](https://github.com/IFRCGo/monty-stac-extension/pull/280) | The model decision: no `end_datetime` for an expiry, and `expires` of the timestamps extension for the expiry of the record |
 | What a `RESPONSE` record is in Monty | [#279](https://github.com/IFRCGo/monty-stac-extension/issues/279) | The meaning of `RESPONSE` from PDC, and a response type in the taxonomy |
 | How the items show the feed of a hazard (`master_Incident_ID`) | [#257](https://github.com/IFRCGo/monty-stac-extension/issues/257) | The list of prefixes from PDC, and a count in the extraction data |
 | PDC earthquakes and USGS events | [#190](https://github.com/IFRCGo/monty-stac-extension/issues/190) | A PDC earthquake record as fixture |
