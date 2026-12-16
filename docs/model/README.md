@@ -31,7 +31,7 @@ collections. An arrow shows the meaning of a relation. A dashed arrow is an opti
 
 Each class has one colour, in all the visuals of this repository:
 
-![Colour chart of the five classes: Event is dark grey, Hazard is orange, Exposure is green, Impact is red, Response is blue](img/class-colours.svg)
+![Colour chart of the five classes: Event is dark grey, Hazard is orange, Exposure is green, Impact is red, Response is blue. Forecast is yellow with a dotted border, because it is provisional](img/class-colours.svg)
 
 | Class | Colour | Code |
 | ----- | ------ | ---- |
@@ -40,6 +40,12 @@ Each class has one colour, in all the visuals of this repository:
 | Exposure | Green | `#128a5f` |
 | Impact | Red | `#b3261e` |
 | Response | Blue | `#2a78d6` |
+| Forecast (marker, provisional) | Yellow, dotted border | `#f2b705` |
+
+**Forecast is a marker, not a class.** A forecast hazard is still a Hazard, and a forecast impact is still an
+Impact. So the element keeps the colour of its class, and it gets a yellow tag or a yellow border with the word
+"forecast". The border is dotted until the specification has the forecast fields (chunk 2 of the
+[risk model proposal](risk-model-options.md), planned for v2.1). Then it becomes a solid line.
 
 Rules for a visual:
 
@@ -50,8 +56,9 @@ Rules for a visual:
 3. **Always write the name of the class.** The colour is an aid, not the only sign: some readers cannot
    tell the orange from the red, or the red from the green.
 4. **Keep the text easy to read.** White text on a class colour is for the name of the class only, large
-   and bold. Other text is dark, on a light background.
-5. **A concept with no agreed class has no colour.** Context and People in need are proposals: show them
+   and bold. Other text is dark, on a light background. On yellow, all the text is dark.
+5. **A concept with no agreed class has no colour.** Forecast is the only exception, because the partners agreed
+   that Monty must identify it. Context and People in need are proposals: show them
    in neutral grey until the class is agreed. A new class gets its colour in this table, in the same
    change that adds the class.
 
