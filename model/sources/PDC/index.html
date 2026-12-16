@@ -2013,9 +2013,9 @@ second.</p>
 <td>Milliseconds since epoch, converted to UTC</td>
 </tr>
 <tr>
-<td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time">start_datetime, end_datetime</a></td>
-<td><code>start_Date</code>, <code>end_Date</code></td>
-<td>Milliseconds since epoch, converted to UTC. <code>end_Date</code> is <strong>not</strong> an observed end of the hazard, and this mapping must change (see <a href="#limitations-and-exclusions">Limitations</a>)</td>
+<td><a href="https://github.com/stac-extensions/timestamps">expires</a></td>
+<td><code>end_Date</code>, <code>autoexpire</code></td>
+<td>Only when <code>autoexpire</code> is <code>Y</code>: <code>end_Date</code>, milliseconds since epoch, converted to UTC. It is the time when the PDC record expires, not the end of the hazard. The item then declares the timestamps extension. The items have no <code>start_datetime</code> and no <code>end_datetime</code>, because PDC gives no end of the hazard (see <a href="#limitations-and-exclusions">Limitations</a>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics">title</a></td>
@@ -2694,7 +2694,7 @@ snapshots have the same timestamp, the transformer keeps the last one.</p>
 <tr>
 <td><a href="https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time">datetime</a></td>
 <td><code>timestamp</code> of the snapshot</td>
-<td>Converted to UTC. <code>start_datetime</code> and <code>end_datetime</code> stay the same as the event</td>
+<td>Converted to UTC. <code>expires</code> stays the same as the event</td>
 </tr>
 <tr>
 <td>roles</td>
@@ -2899,15 +2899,16 @@ so the item has no <code>unit</code>.</p>
   no item (see <a href="#real-events-only">Real events only</a>).</li>
 <li><strong>Warnings.</strong> A hazard that is not observed gives no item (see
   <a href="#observed-hazards-only-temporary-rule">Observed hazards only</a>).</li>
-<li><strong>No observed end.</strong> <code>end_datetime</code> is <code>end_Date</code>. PDC has no observed-end field. <code>end_Date</code> can
-  be a real end, an estimate given by the source, or a placeholder that PDC pushes forward at each
-  update, and nothing in the record says which. When <code>autoexpire</code> is <code>N</code>, PDC sets <code>end_Date</code> far in
-  the future (about the year 2200) for hazards that a person closes by hand. In the sample data,
-  the volcano record starts on 2025-06-27 and its <code>end_Date</code> is 2025-07-18; this is not the end of
-  the volcanic activity. In Monty, <code>end_datetime</code> is the end of the hazard, not the end of the
-  record, so this mapping is not correct. The model rule is proposed in
-  <a href="https://github.com/IFRCGo/monty-stac-extension/pull/280">#280</a>, and the PDC change in
-  <a href="https://github.com/IFRCGo/pystac-monty/pull/324">pystac-monty#324</a>.</li>
+<li><strong>No observed end.</strong> PDC has no observed-end field. <code>end_Date</code> can be a real end, an estimate
+  given by the source, or a placeholder that PDC pushes forward at each update, and nothing in the
+  record says which. In the sample data, the volcano record starts on 2025-06-27 and its <code>end_Date</code>
+  is 2025-07-18; this is not the end of the volcanic activity. In Monty, <code>end_datetime</code> is the end
+  of the hazard, not the end of the record (see
+  <a href="../../#time-of-the-fact-and-time-of-the-record">Time of the fact and time of the record</a>).
+  So the items have <code>datetime</code> only, and <code>end_Date</code> goes in <code>expires</code> when <code>autoexpire</code> is <code>Y</code>.
+  When <code>autoexpire</code> is <code>N</code>, PDC says that it sets <code>end_Date</code> far in the future (about the year
+  2200) for a hazard that a person closes by hand. This placeholder is not written. No record of
+  the sample data has <code>autoexpire</code> <code>N</code>, so this case has no example.</li>
 <li><strong>No final exposure.</strong> The exposure of a hazard has no "final" flag. The latest snapshot
   (<code>hazard/{uuid}/exposure/latest</code>) is the last one that PDC calculated, also for an expired hazard.</li>
 <li><strong>Zero exposure.</strong> An exposure of zero is a real PDC value (a hazard in an area with no
@@ -3007,6 +3008,11 @@ so the item has no <code>unit</code>.</p>
 <td><strong>Scope</strong></td>
 <td>A type is in scope when it is a hazard and one UNDRR-ISC 2025 code fits it. An impact is not a condition. See <a href="#scope-by-pdc-type">Scope by PDC type</a>.</td>
 </tr>
+<tr>
+<td>12</td>
+<td><strong>End date</strong></td>
+<td><code>end_Date</code> is the expiry of the PDC record, not the end of the hazard. No <code>start_datetime</code> and no <code>end_datetime</code>. <code>expires</code> of the timestamps extension when <code>autoexpire</code> is <code>Y</code>; nothing when it is <code>N</code> (<a href="https://github.com/IFRCGo/monty-stac-extension/pull/280">#280</a>).</td>
+</tr>
 </tbody>
 </table>
 <h3 id="open-decisions">Open decisions</h3>
@@ -3019,11 +3025,6 @@ so the item has no <code>unit</code>.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>What the items have as end: <code>end_Date</code> is not the end of the hazard, and it is about the year 2200 when <code>autoexpire</code> is <code>N</code></td>
-<td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/257">#257</a>, <a href="https://github.com/IFRCGo/monty-stac-extension/pull/280">#280</a></td>
-<td>The model decision: no <code>end_datetime</code> for an expiry, and <code>expires</code> of the timestamps extension for the expiry of the record</td>
-</tr>
 <tr>
 <td>What a <code>RESPONSE</code> record is in Monty</td>
 <td><a href="https://github.com/IFRCGo/monty-stac-extension/issues/279">#279</a></td>
