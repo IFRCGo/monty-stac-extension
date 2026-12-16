@@ -346,6 +346,11 @@ planned action is a plan, not a forecast, and `monty:response_detail` has the st
 **The Event is open** (question 22). The glossary (§6.1) says that an event can be "observed or forecast", but
 §2 says that a forecast hazard can exist before anybody declares an event. The two do not agree.
 
+GDACS shows that the question is real. Episode 1 of the event of cyclone NOUL-26 (`1001294`) is
+the first advisory, of 23 July 2026 at 06:00. The storm was then a tropical depression over the sea, with no country and no
+people in its wind field. All the other points of that advisory were forecasts, with people in the Philippines
+and in China. The storm itself was observed, but its effect on land was only forecast.
+
 ### 5.5 Losses by return period
 
 Some sources publish a loss that is not the loss of an event, for example the displacement models of
@@ -752,7 +757,7 @@ and the review of 20 October
 | 19 | Where do **losses by return period** go (§5.5): link only, Impact with the baseline qualifier, or a class of their own? | First proposal: link only | New (IFRC source list) |
 | 20 | Does a baseline hazard item accept a **hazard class** (ThinkHazard!: high, medium, low, very low) in place of a return period (§2)? | First proposal: yes, as a label, with no new class. Level 4, not in the current phase | New (IFRC source list) |
 | 21 | Is the number of people in an **IPC phase** an Impact or People in need (§5.6)? Is `monty:hazard_codes` required when no single hazard is the cause? | It is not an exposure: the phase is a condition of the household. The rest is open. Related to question 8 | New (IFRC source list) |
-| 22 | Can an **Event** be a forecast (§5.4)? | First proposal: no. A forecast hazard exists with no event (§2, case A), and the event comes when a source reports it. The glossary (§6.1) then changes to "a real-world disaster occurrence, as reported by a source". To check first: does a source such as GDACS create an event for a cyclone before it has an effect on land? | New (16 December). To decide before chunk 2 |
+| 22 | Can an **Event** be a forecast (§5.4)? | First proposal: no. A forecast hazard exists with no event (§2, case A), and the event comes when a source reports it. **Checked on GDACS (§11): a source can report an event before landfall, and also for a storm that never reaches land.** Thus "reported by a source" does not mean "a disaster occurred", and the present glossary text (§6.1), "a real-world disaster occurrence", does not fit these events. The group must select: (a) an event is each occurrence that a source reports, also before any effect on land, or (b) an event needs an effect, and an earlier report gives only a hazard item | New (16 December), GDACS checked (16 December). To decide before chunk 2 |
 
 ## 11. Facts checked, and open points
 
@@ -772,6 +777,9 @@ and the review of 20 October
 | ThinkHazard! levels come from a damaging threshold and return periods. River flood: 0.5 m at 10, 50 and 1000 years | Checked ([method](https://gfdrr.github.io/thinkhazardmethods/), [FAQ](https://thinkhazard.org/en/faq)). Not for all hazards: the landslide level comes from a susceptibility index. The levels have the licence CC-BY ([about](https://thinkhazard.org/en/about), read 16 December 2026) |
 | Average annual loss is the area under the loss exceedance curve. Probable maximum loss goes with a return period | Checked, from the search extract of the [UNDRR page](https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology) |
 | IPC phase: a condition of the household; current and projected figures | Checked, from the search extract of the [FEWS NET page](https://fews.net/about/integrated-phase-classification). **To verify** in the IPC technical manual |
+| GDACS opens a cyclone event before landfall | Checked on the GDACS API (read 16 December 2026). The timeline of episode 1 of event `1001294` (NOUL-26) has 1 observed point, at sea, with no country and 0 people, and 8 forecast points. The time of publication is not in the API; this result comes from the content of the episode |
+| GDACS keeps an event for a cyclone that affects no country | Checked on the GDACS API (read 16 December 2026). Of the 28 cyclone events from 1 October to 16 December 2026, 9 have an empty `country` |
+| GDACS opens a cyclone event from a forecast only, with no observed point | **Not seen** in the event that was read. Not checked for other events or other hazards |
 
 ## References
 
