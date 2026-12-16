@@ -55,8 +55,13 @@ new collection appears in both places from a single edit to `sources.yml`.
 - [idmc-gidd-impacts](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/idmc-gidd-impacts) — IDMC — Global Internal Displacement Database (GIDD)
 - [idmc-idu-impacts](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/idmc-idu-impacts) — IDMC — Internal Displacement Updates (IDU)
 - [ifrcevent-impacts](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/ifrcevent-impacts) — IFRC DREF
-- [pdc-impacts](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts) — Pacific Disaster Center (PDC)
 - [usgs-impacts](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/usgs-impacts) — USGS Earthquake Catalog
+
+### Exposure
+
+- [gdacs-exposure](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/gdacs-exposure) — GDACS
+- [pdc-exposure](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-exposure) — Pacific Disaster Center (PDC)
+- [usgs-exposure](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/usgs-exposure) — USGS Earthquake Catalog
 
 ### Response
 

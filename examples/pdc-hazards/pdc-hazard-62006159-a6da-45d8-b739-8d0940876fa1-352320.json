@@ -66,18 +66,18 @@
     },
     {
       "rel": "related",
-      "href": "../pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0.json",
+      "href": "../pdc-exposure/pdc-exposure-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0.json",
       "type": "application/geo+json",
       "roles": [
-        "impact"
+        "exposure"
       ]
     },
     {
       "rel": "related",
-      "href": "../pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-capital-total-MEX-0.json",
+      "href": "../pdc-exposure/pdc-exposure-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-capital-total-MEX-0.json",
       "type": "application/geo+json",
       "roles": [
-        "impact"
+        "exposure"
       ]
     },
     {

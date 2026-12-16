@@ -1,0 +1,87 @@
+{
+  "id": "pdc-exposure",
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://ifrcgo.org/monty-stac-extension/v1.3.0/schema.json"
+  ],
+  "title": "PDC Exposure",
+  "description": "Exposure records from the Pacific Disaster Center (PDC). Each record gives the modelled number of people or assets, or the replacement value of the assets, inside the hazard zone that PDC defines for one hazard. An exposure record counts presence in the hazard zone. It does not count harm. PDC gives no hazard intensity for the zone, so each record has the PDC definition of the zone. Do not add the records of a hazard: the snapshots repeat the same people, and the total includes the age groups. More information on the PDC mapping in Monty can be found in the [PDC Exposure Source Mappings](https://github.com/IFRCGo/monty-stac-extension/tree/main/docs/model/sources/PDC#exposure-item). Access to items in this collection requires accepting the PDC Terms of Use and an API token from an IFRC GO account (https://go.ifrc.org), sent as `Authorization: Bearer <token>`.",
+  "license": "other",
+  "private": true,
+  "roles": [
+    "exposure",
+    "source"
+  ],
+  "providers": [
+    {
+      "name": "Pacific Disaster Center",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.pdc.org"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180,
+          -90,
+          180,
+          90
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2024-01-01T00:00:00Z",
+          null
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "roles": [
+      "exposure",
+      "source"
+    ],
+    "monty:country_codes": [
+      "MEX"
+    ],
+    "monty:hazard_codes": [
+      "GH0201",
+      "VO",
+      "nat-geo-vol-vol"
+    ]
+  },
+  "assets": {
+    "thumbnail": {
+      "href": "https://edit.uia.org/img/org_logos/XG9728.jpg",
+      "type": "image/jpeg",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "Pacific Disaster Center Logo"
+    }
+  },
+  "links": [
+    {
+      "href": "pdc-exposure.json",
+      "rel": "self"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://github.com/IFRCGo/monty-stac-extension/tree/main/docs/model/sources/PDC#exposure-item",
+      "type": "text/html",
+      "title": "PDC Exposure Item Source Mappings"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.pdc.org/terms-and-conditions/",
+      "type": "text/html",
+      "title": "PDC Terms of Use"
+    }
+  ]
+}

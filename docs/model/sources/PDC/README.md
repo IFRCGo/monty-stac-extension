@@ -12,6 +12,12 @@ two countries and an unknown hazard type. The examples and the sample data of th
 hazard `352320`, an observed volcano in Mexico, because the transformer now makes no item for a
 warning (see [Observed hazards only](#observed-hazards-only-temporary-rule)).
 
+> [!IMPORTANT]
+> The [Exposure item](#exposure-item) section is the mapping for Monty v2. The transformer at the commit
+> above does not follow it yet: it writes the same figures as impact items, in the collection
+> `pdc-impacts`, with the type `potentially_affected` or `cost`. The two exposure examples are the
+> transformer output, changed by hand to the v2 mapping.
+
 ## Collection: `pdc-events`
 
 A STAC collection hold all the PDC events.
@@ -24,18 +30,18 @@ A STAC collection hold all the PDC events.
 - Source organization email: <info@pdc.org>
 - Source URL: <https://www.pdc.org/>
 - Source Data License: Restricted — disaster/emergency management use only, no redistribution without authorization (PDC Terms & Conditions)
-- Source for: event, hazard, impact
+- Source for: event, hazard, exposure
 
-The three PDC collections (`pdc-events`, `pdc-hazards`, `pdc-impacts`) are marked private
+The three PDC collections (`pdc-events`, `pdc-hazards`, `pdc-exposure`) are marked private
 ([#195](https://github.com/IFRCGo/monty-stac-extension/pull/195)), because of this license.
 
 Examples: the transformer output for the sample data of this folder, with the `self`, `collection` and
-`related` links changed to point into this repository, and only two of the 19 impact items:
+`related` links changed to point into this repository, and only two of the 19 exposure items:
 
 - Event: [pdc-event-62006159-a6da-45d8-b739-8d0940876fa1-352320.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-events/pdc-event-62006159-a6da-45d8-b739-8d0940876fa1-352320.json)
 - Hazard: [pdc-hazard-62006159-a6da-45d8-b739-8d0940876fa1-352320.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-hazards/pdc-hazard-62006159-a6da-45d8-b739-8d0940876fa1-352320.json)
-- Impact, total population: [pdc-impact-…-population-total-MEX-0.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0.json)
-- Impact, capital: [pdc-impact-…-capital-total-MEX-0.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-impacts/pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-capital-total-MEX-0.json)
+- Exposure, total population: [pdc-exposure-…-population-total-MEX-0.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-exposure/pdc-exposure-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0.json)
+- Exposure, capital: [pdc-exposure-…-capital-total-MEX-0.json](https://github.com/IFRCGo/monty-stac-extension/tree/main/examples/pdc-exposure/pdc-exposure-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-capital-total-MEX-0.json)
 
 The fixture is in this folder, as sample data: the hazard record
 [352320-hazard_data.json](352320-hazard_data.json) and the exposure snapshot
@@ -75,7 +81,7 @@ PDC publishes two kinds of hazard record with the same fields:
 - a **warning**: an agency or a model says that a hazard is expected or possible (a flood watch, a
   fire weather statement, a landslide warning from a model, a tropical cyclone forecast).
 
-Monty has no field that says "this is a forecast", and no class for exposure
+Monty has no field that says "this is a forecast"
 ([Discussion #110](https://github.com/IFRCGo/monty-stac-extension/discussions/110),
 [Discussion #168](https://github.com/IFRCGo/monty-stac-extension/discussions/168)). Before this rule,
 the transformer wrote a warning as an observed event and hazard. So, as a temporary rule, **the
@@ -124,7 +130,7 @@ warning in the log, so a new PDC template shows as a count that rises.
 > - Most observed wildfire records are satellite heat detections that PDC calls "potential". The
 >   heat can come from an industrial source or from agricultural burning.
 > - The population and capital figures of an observed hazard are still exposure from a model, not
->   observed impacts (see [Impact Detail](#impact-detail)).
+>   observed impacts (see [Exposure Detail](#exposure-detail)).
 
 ## Data flow
 
@@ -169,11 +175,11 @@ PDCDataSourceType(
 | --- | --- | --- |
 | Event | 1 | When the record is a [real event](#real-events-only), the hazard is [observed](#observed-hazards-only-temporary-rule) and `type_ID` is in the [Hazard Type Mapping](#hazard-type-mapping) |
 | Hazard | 1 | Same as the event |
-| Impact | One per snapshot × [impact field](#impact-detail) × `totalByAdmin` row | Only for a valid snapshot, and only when the field has a value |
+| Exposure | One per snapshot × [exposure field](#exposure-detail) × `totalByAdmin` row | Only for a valid snapshot, and only when the field has a value |
 
 For the sample data (one snapshot, one `totalByAdmin` row), the transformer makes 21 items: the
-event, the hazard and 19 impact items. With a second snapshot that has three `totalByAdmin` rows,
-it makes 78 items: the event, the hazard, 19 impact items for the first snapshot and 57 for the
+event, the hazard and 19 exposure items. With a second snapshot that has three `totalByAdmin` rows,
+it makes 78 items: the event, the hazard, 19 exposure items for the first snapshot and 57 for the
 second.
 
 ## Event Item
@@ -197,7 +203,7 @@ second.
 | [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Derived | The hazard keywords, then the `admin0` names of `totalByCountry` of all the snapshots, with no duplicates, e.g. `["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico"]`. Without exposure data, no country name |
 | `Maps` asset | `geojson_path` | The hazard area GeoJSON, with `type: geojson`. The ETL stores a copy of the `get_mags` response and gives its URL. The examples use the PDC `get_mags` URL. The response is the PDC Smart Alert, a FeatureCollection that can be empty (see [Data flow](#data-flow)) |
 | `report` asset | `snc_url` | The PDC report page, with `type: html`. Only when `snc_url` has a value |
-| `related` links | Generated | To the hazard item and to each impact item |
+| `related` links | Generated | To the hazard item and to each exposure item |
 | [processing:version](https://github.com/stac-extensions/processing) | Generated | Semantic version of the transformer that generated the item, via the `processing:` extension |
 | [processing:software](https://github.com/stac-extensions/processing) | Generated | Dependency/provenance chain (`{"pystac-monty": "<version>"}`), via the `processing:` extension |
 
@@ -309,7 +315,7 @@ observed record of the type.
 | `EQUIPMENT`, `UNIT` | Not fetched | No item | None | Meaning not known. The names suggest PDC resources, not hazards, and 27 of the 113 exercise records have these types |
 
 **How to include or exclude societal hazards.** All the societal codes start with `SO`, and no
-other code does. The event and impact items have the code in `monty:hazard_codes` with the GLIDE
+other code does. The event and exposure items have the code in `monty:hazard_codes` with the GLIDE
 code; the hazard item has only the UNDRR-ISC code. The filters below are CQL2 text for the STAC
 API:
 
@@ -347,7 +353,7 @@ The hazard item is a copy of the event item, with these differences:
 | roles | Fixed | `["source", "hazard"]` |
 | [monty:hazard_codes](https://github.com/IFRCGo/monty-stac-extension#montyhazard_codes) | Derived | The UNDRR-ISC 2025 code only, e.g. `["GH0300"]` |
 | [monty:hazard_detail](https://github.com/IFRCGo/monty-stac-extension#montyhazard_detail) | `severity_ID` | See below |
-| `related` links | Generated | To the event item and to each impact item |
+| `related` links | Generated | To the event item and to each exposure item |
 
 All the other fields (geometry, datetime, `monty:country_codes`, `monty:corr_id`, keywords, assets)
 are the same as the event.
@@ -379,18 +385,23 @@ so `severity_value` is the rank of the level:
 > and do not compare it with the severity of another source. Use it only to sort or to filter PDC
 > hazards. Before this change, the value was always the placeholder `0.1`.
 
-## Impact item
+## Exposure item
 
-The transformer makes one impact item for each snapshot, each [impact field](#impact-detail) and each
+Each PDC figure is an exposure: it counts the people or the assets in the hazard zone, not an effect
+on them (pattern X3 of the
+[Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue)). PDC gives
+no impact figure, so this source has no impact collection.
+
+There is one exposure item for each snapshot, each [exposure field](#exposure-detail) and each
 row of `totalByAdmin`, when the field has a value in that row. A field without a value gives no item.
 An invalid snapshot is skipped with a warning; the event and the hazard are still made. When two
 snapshots have the same timestamp, the transformer keeps the last one.
 
 > [!IMPORTANT]
-> **Do not add the impact items of a hazard together.**
+> **Do not add the exposure items of a hazard together.**
 >
 > - **Snapshots.** Each snapshot is a new estimate for the same hazard, and it gives its own full
->   set of impact items. A sum over the snapshots counts the same people many times. Use the latest
+>   set of exposure items. A sum over the snapshots counts the same people many times. Use the latest
 >   snapshot (the latest `datetime`), or the maximum.
 > - **Categories.** In one snapshot, `people` (`population.total`) is the total of the age groups,
 >   not one more group. In the sample data, `population.total` is 1,620,000 and the 14 age groups
@@ -400,87 +411,107 @@ snapshots have the same timestamp, the transformer keeps the last one.
 > A measured case with six snapshots is in
 > [#176](https://github.com/IFRCGo/monty-stac-extension/issues/176#issuecomment-7275677694).
 
-The impact item is a copy of the event item, with these differences:
+The exposure item is a copy of the event item, with these differences:
 
 | STAC field | Value | Description |
 | --- | --- | --- |
-| [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id) | Generated | `pdc-impact-{uuid}-{hazard_ID}-{timestamp_ms}-{episode}-{group}-{field}-{admin}`, see below |
-| [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-impacts` | |
+| [id](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#id) | Generated | `pdc-exposure-{uuid}-{hazard_ID}-{timestamp_ms}-{episode}-{group}-{field}-{admin}`, see below |
+| [collection](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#collection) | `pdc-exposure` | |
+| [geometry](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md#geometry) | `null` | The payload gives no geometry for the area of the figure. The item has no `bbox`. The hazard point is not copied: a point is a location, not an area |
 | [datetime](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#date-and-time) | `timestamp` of the snapshot | Converted to UTC. `expires` stays the same as the event |
-| roles | Fixed | `["source", "impact"]` |
-| [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The title of the event, then the title text of the [impact field](#impact-detail), then the place of the row in parentheses (`admin2`, `admin1`, `country`, when they have a value): `Volcano - Popocatepetl, Mexico - Total population (MEX)` |
-| [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The keywords of the event, then the label of the impact type and the label of the exposure category from the [taxonomy](../../taxonomy.md#impact): `["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico", "Total Affected", "People (All Demographics)"]` |
+| roles | Fixed | `["source", "exposure"]` |
+| [title](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The title of the event, then the title text of the [exposure field](#exposure-detail), then the place of the row in parentheses (`admin2`, `admin1`, `country`, when they have a value): `Volcano - Popocatepetl, Mexico - Total population (MEX)` |
+| [keywords](https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#basics) | Generated | The keywords of the event, then the label of the exposure category from the [taxonomy](../../taxonomy.md#exposure-category): `["Geological", "Lava Flows (Lava Domes)", "Volcanic", "Mexico", "People (All Demographics)"]` |
 | [monty:country_codes](https://github.com/IFRCGo/monty-stac-extension#montycountry_codes) | `totalByAdmin[].country` | The country of the row. One code |
-| [monty:impact_detail](https://github.com/IFRCGo/monty-stac-extension#montyimpact_detail) | The field | See [Impact Detail](#impact-detail) |
-| `related` links | Generated | To the event item and to the hazard item |
+| [monty:exposure_detail](https://github.com/IFRCGo/monty-stac-extension#montyexposure_detail) | The field | See [Exposure Detail](#exposure-detail) |
+| `related` links | Generated | To the event item and to the hazard item. The link to the hazard item is **required** |
 
-The geometry (the hazard point), `monty:hazard_codes` (all three codes), `monty:corr_id` and the
+`monty:hazard_codes` (all three codes), `monty:corr_id` and the
 assets are the same as the event. The first keywords are those of the event, so the keywords of an
-impact item can name other countries than its `monty:country_codes`.
+exposure item can name other countries than its `monty:country_codes`.
 
-The parts of the impact id:
+The parts of the exposure id:
 
 - `{timestamp_ms}`: the snapshot `timestamp` in milliseconds. PDC sends milliseconds or seconds
   with decimals (`1751032040.9863468` in the fixture). A value below 10¹¹ is read as seconds.
 - `{episode}`: always `1`.
-- `{group}-{field}`: the impact field, e.g. `population-total0_4`, `capital-total`.
+- `{group}-{field}`: the exposure field, e.g. `population-total0_4`, `capital-total`.
 - `{admin}`: the `country` of the row, then `admin1` and `admin2` when they have a value, in
   lowercase ASCII (`San Martín` → `san-martin`), then `-0`. When a row has the same
   `country`/`admin1`/`admin2` as a row before it, `-0` becomes the row index (`-1`, `-2`, …).
 
-Example: `pdc-impact-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0`.
+Example: `pdc-exposure-62006159-a6da-45d8-b739-8d0940876fa1-352320-1751032040986-1-population-total-MEX-0`.
 
-### Impact Detail
+### Exposure Detail
 
-Each impact field is read from `totalByAdmin[].{group}.{field}.value`. `estimate_type` is always
+Each exposure field is read from `totalByAdmin[].{group}.{field}.value`. `estimate_type` is always
 `modelled`. `unit` is `count` for the 18 people and asset counts. `capital.total` has no `unit`.
 
-| `{group}.{field}` | Title text | category | type |
-| --- | --- | --- | --- |
-| `population.total0_4` | Population aged 0 to 4 | `children_0_4` | `potentially_affected` |
-| `population.total5_9` | Population aged 5 to 9 | `children_5_9` | `potentially_affected` |
-| `population.total10_14` | Population aged 10 to 14 | `children_10_14` | `potentially_affected` |
-| `population.total15_19` | Population aged 15 to 19 | `children_15_19` | `potentially_affected` |
-| `population.total20_24` | Population aged 20 to 24 | `adult_20_24` | `potentially_affected` |
-| `population.total25_29` | Population aged 25 to 29 | `adult_25_29` | `potentially_affected` |
-| `population.total30_34` | Population aged 30 to 34 | `adult_30_34` | `potentially_affected` |
-| `population.total35_39` | Population aged 35 to 39 | `adult_35_39` | `potentially_affected` |
-| `population.total40_44` | Population aged 40 to 44 | `adult_40_44` | `potentially_affected` |
-| `population.total45_49` | Population aged 45 to 49 | `adult_45_49` | `potentially_affected` |
-| `population.total50_54` | Population aged 50 to 54 | `adult_50_54` | `potentially_affected` |
-| `population.total55_59` | Population aged 55 to 59 | `adult_55_59` | `potentially_affected` |
-| `population.total60_64` | Population aged 60 to 64 | `adult_60_64` | `potentially_affected` |
-| `population.total65_Plus` | Population aged 65 and over | `elderly` | `potentially_affected` |
-| `population.total` | Total population | `people` | `potentially_affected` |
-| `population.households` | Households | `households` | `potentially_affected` |
-| `capital.total` | Total capital | `global_currency` | `cost` |
-| `capital.school` | School capital | `schools` | `potentially_affected` |
-| `capital.hospital` | Hospital capital | `hospitals` | `potentially_affected` |
+| `{group}.{field}` | Title text | category |
+| --- | --- | --- |
+| `population.total0_4` | Population aged 0 to 4 | `children_0_4` |
+| `population.total5_9` | Population aged 5 to 9 | `children_5_9` |
+| `population.total10_14` | Population aged 10 to 14 | `children_10_14` |
+| `population.total15_19` | Population aged 15 to 19 | `children_15_19` |
+| `population.total20_24` | Population aged 20 to 24 | `adult_20_24` |
+| `population.total25_29` | Population aged 25 to 29 | `adult_25_29` |
+| `population.total30_34` | Population aged 30 to 34 | `adult_30_34` |
+| `population.total35_39` | Population aged 35 to 39 | `adult_35_39` |
+| `population.total40_44` | Population aged 40 to 44 | `adult_40_44` |
+| `population.total45_49` | Population aged 45 to 49 | `adult_45_49` |
+| `population.total50_54` | Population aged 50 to 54 | `adult_50_54` |
+| `population.total55_59` | Population aged 55 to 59 | `adult_55_59` |
+| `population.total60_64` | Population aged 60 to 64 | `adult_60_64` |
+| `population.total65_Plus` | Population aged 65 and over | `elderly` |
+| `population.total` | Total population | `people` |
+| `population.households` | Households | `households` |
+| `capital.total` | Total capital | `global_currency` |
+| `capital.school` | School capital | `schools` |
+| `capital.hospital` | Hospital capital | `hospitals` |
 
-For the fixture, `capital.total` gives `{"category": "global_currency", "type": "cost", "value": 39725685500.0, "estimate_type": "modelled"}`.
+These fields are the same for the 19 figures of a snapshot:
+
+| Field | Value |
+| --- | --- |
+| `area_definition` | `exposureDescription` of the snapshot, for example `PDC Volcano Hazard Zone`. When the field is empty, or has the internal value `fme_exposure`, the value is `not given by the source` |
+| `intensity_value`, `intensity_unit`, `intensity_range` | Not present: PDC gives no intensity for the area |
+
+`capital.total` is the replacement value of the assets in the area, not a loss. Its `description` says
+so. The text of the hazard gives the value in USD, but the payload does not name the currency, so the
+item has no `unit`. For the sample data, it gives:
+
+```json
+{
+  "category": "global_currency",
+  "value": 39725685500,
+  "estimate_type": "modelled",
+  "description": "Replacement value of the assets in the area",
+  "area_definition": "PDC Volcano Hazard Zone"
+}
+```
 
 > [!NOTE]
-> These values are PDC **exposure** estimates from a model: the people and the assets in the hazard
-> area. They are not observed impacts, and for a warning they describe an area where the hazard can
-> still occur. Until Monty has a class for exposure and a forecast qualifier
-> ([#169](https://github.com/IFRCGo/monty-stac-extension/issues/169),
-> [Discussion #110](https://github.com/IFRCGo/monty-stac-extension/discussions/110)), the items say
-> this with two existing values: `estimate_type` is `modelled`, and the type of the people and
-> asset counts is `potentially_affected`. GDACS uses the same two values for its exposure figures.
-> Do not add these values to observed impacts. The `capital.total` value is the replacement value
-> of the assets in the area, in USD; its type stays `cost`. The payload does not name the currency,
-> so the item has no `unit`.
+> **What we know about the area.**
+>
+> - `exposureDescription` is the only field that describes it. The
+>   [sample data](352320-exposure_detail.json) has `PDC Volcano Hazard Zone`. The landslide of the
+>   [upstream fixture](https://github.com/IFRCGo/pystac-monty/blob/main/tests/data/pdc/exposure_detail.json)
+>   has `fme_exposure`, which does not describe an area. We have no payload of another hazard type.
+> - The `description` of the volcano says that the same 1.62 million people are "within 10 km". No field
+>   links this distance to the exposure figures, so it is not in `area_definition`.
+> - `severity_ID` is the alert level of the hazard. It is not an intensity of the area. Do not put it in
+>   `intensity_value`.
 
 ## Limitations and exclusions
 
 - **Hazards without exposure data.** Such a hazard gives an event item and a hazard item, but no
-  impact item ([IFRCGo/pystac-monty#274](https://github.com/IFRCGo/pystac-monty/pull/274)).
+  exposure item ([IFRCGo/pystac-monty#274](https://github.com/IFRCGo/pystac-monty/pull/274)).
 - **Historical hazards.** For most old hazards (e.g. 2010 or 2015), the exposure list endpoint
   returns `404 Not Found` ([IFRCGo/montandon-etl#425](https://github.com/IFRCGo/montandon-etl/issues/425)).
   There is no other endpoint for this data. These hazards can have event and hazard items only. PDC
   offered targeted exports of its historical database on request.
 - **Unchanged snapshots.** The ETL does not send a snapshot that has the same content as the one
-  before it, so such a snapshot gives no impact item.
+  before it, so such a snapshot gives no exposure item.
 - **Exercises, responses and other categories.** A record whose `category_ID` is not `EVENT` gives
   no item (see [Real events only](#real-events-only)).
 - **Warnings.** A hazard that is not observed gives no item (see
@@ -518,14 +549,15 @@ For the fixture, `capital.total` gives `{"category": "global_currency", "type": 
 - **Extreme temperature not clearly heat or cold.** An `EXTREMETEMPERATURE` hazard whose name and
   description have words of both heat and cold, or of neither, gives no item (see the
   [Hazard Type Mapping](#hazard-type-mapping) note).
-- **Fields not mapped.** A `totalByAdmin` row has more fields than the 19 in [Impact Detail](#impact-detail).
+- **Fields not mapped.** A `totalByAdmin` row has more fields than the 19 in [Exposure Detail](#exposure-detail).
   These are not mapped: the other `population` groups (`total0_14`, `total15_64`, `total65_69` to
   `total95_99`, `total100AndOver`, `vulnerable`, `vulnerable0_14`, `vulnerable15_64`,
   `vulnerable65_Plus`), and the needs (`foodNeeds`, `waterNeeds`, `wasteNeeds`, `shelterNeeds`)
   with their units. `total65_Plus` (mapped) and `total65_69` to `total100AndOver` (not mapped)
   overlap.
-- **No polygon geometry.** All the items have the hazard point as geometry. The hazard area is only
-  in the `Maps` asset.
+- **No polygon geometry.** The event and hazard items have the hazard point as geometry, and the
+  exposure items have none. The alert area is only in the `Maps` asset. No PDC text says that the
+  figures are counted in this alert area, so it is not the geometry of the exposure items.
 
 ## Decisions (resolved)
 
@@ -538,9 +570,9 @@ The reasons are in the linked threads. The open points are below the table and i
 | 2 | **Observed hazard or warning** | Items only for an observed hazard, by the first sentence of `description`. Temporary, until PDC has a certainty field or Monty has a forecast qualifier ([#232](https://github.com/IFRCGo/monty-stac-extension/issues/232)). |
 | 3 | **Types with no UNDRR-ISC 2025 code** | The eight types give no item. No code is used that is more specific than the PDC type ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296), [#227](https://github.com/IFRCGo/monty-stac-extension/pull/227)). |
 | 4 | **`HIGHWIND`** | In scope, as `MH0301` ([pystac-monty#196](https://github.com/IFRCGo/pystac-monty/issues/196)). |
-| 5 | **Item cardinality and ids** | One event and one hazard for each PDC hazard, with ids that have no snapshot time. Impact items for each snapshot ([pystac-monty#276](https://github.com/IFRCGo/pystac-monty/pull/276)). |
+| 5 | **Item cardinality and ids** | One event and one hazard for each PDC hazard, with ids that have no snapshot time. Exposure items for each snapshot ([pystac-monty#276](https://github.com/IFRCGo/pystac-monty/pull/276)). |
 | 6 | **Country order** | The source order, earliest snapshot first, so `monty:corr_id` is stable ([pystac-monty#273](https://github.com/IFRCGo/pystac-monty/pull/273)). |
-| 7 | **What the figures are** | Modelled exposure, not observed impact: `estimate_type` `modelled`, type `potentially_affected`. Interim values until Monty has an exposure class ([pystac-monty#306](https://github.com/IFRCGo/pystac-monty/pull/306), [#169](https://github.com/IFRCGo/monty-stac-extension/issues/169)). |
+| 7 | **What the figures are** | Modelled exposure, not observed impact: exposure items with `estimate_type` `modelled`, `area_definition` from `exposureDescription`, and no intensity. Before Monty v2: impact items with the type `potentially_affected` ([pystac-monty#306](https://github.com/IFRCGo/pystac-monty/pull/306), [#169](https://github.com/IFRCGo/monty-stac-extension/issues/169)). |
 | 8 | **Units** | `count` for the 18 people and asset counts. No unit for `capital.total`, because the payload does not name the currency. |
 | 9 | **Hazard severity** | The rank of the PDC alert level, 1 to 4, with a unit that says so. PDC has no number ([#257](https://github.com/IFRCGo/monty-stac-extension/issues/257)). |
 | 10 | **Broad types** | `STORM`, `WINTERSTORM`, `VOLCANO` and `CYCLONE` keep their codes, with the PDC definitions. `CYCLONE` is `MH0306`, because the type also holds extra-tropical cyclones. `SEVEREWEATHER` keeps `MH0103`, with the family key `nat-met-sto-sev` ([pystac-monty#296](https://github.com/IFRCGo/pystac-monty/issues/296), [#94](https://github.com/IFRCGo/monty-stac-extension/issues/94)). |
