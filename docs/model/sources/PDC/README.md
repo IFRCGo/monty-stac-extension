@@ -389,8 +389,9 @@ so `severity_value` is the rank of the level:
 
 Each PDC figure is an exposure: it counts the people or the assets in the hazard zone, not an effect
 on them (pattern X3 of the
-[Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue)). PDC gives
-no impact figure, so this source has no impact collection.
+[Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue)). The
+payloads that we have (the sample data and the upstream fixtures) contain no impact figure, so this
+source has no impact collection.
 
 There is one exposure item for each snapshot, each [exposure field](#exposure-detail) and each
 row of `totalByAdmin`, when the field has a value in that row. A field without a value gives no item.

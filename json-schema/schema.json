@@ -54,7 +54,7 @@
             }
           },
           "if": {
-            "$comment": "An Exposure item must carry monty:exposure_detail and a related link to its hazard item.",
+            "$comment": "An Exposure item must carry monty:exposure_detail and a related link to its hazard item, and it must not carry monty:impact_detail. No other item can carry monty:exposure_detail.",
             "required": [
               "properties"
             ],
@@ -82,7 +82,10 @@
               "properties": {
                 "required": [
                   "monty:exposure_detail"
-                ]
+                ],
+                "properties": {
+                  "monty:impact_detail": false
+                }
               },
               "links": {
                 "contains": {
@@ -102,6 +105,15 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "properties": {
+                "properties": {
+                  "monty:exposure_detail": false
                 }
               }
             }
@@ -300,6 +312,9 @@
               "$ref": "#/definitions/figure_detail"
             }
           ],
+          "required": [
+            "type"
+          ],
           "properties": {
             "category": true,
             "type": {
@@ -457,7 +472,6 @@
         "aid_general",
         "ifrc_contribution",
         "ifrc_requested",
-        "alertscore",
         "total_affected",
         "households"
       ]

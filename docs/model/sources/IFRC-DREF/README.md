@@ -172,9 +172,15 @@ the first), with multiple impact types per report:
 
 The fields `num_potentially_affected` and `num_highest_risk` (with their `gov_` and `other_`
 variants) are **not mapped**. They count people at risk, not an effect of the hazard, so they are
-not impact items. They are not exposure items: the field report gives no hazard intensity for
-them. See patterns X3 and N1 of the
+not impact items. They are not exposure items: the figure is a judgement about what can occur, not a
+count inside a hazard area. See pattern N1 of the
 [Exposure ↔ Impact boundary rules](../../exposure-impact-boundary.md#2-pattern-catalogue).
+
+> [!NOTE]
+> **Known limit: `num_assisted` will change.** The number of people assisted measures the response,
+> not an effect of the hazard (pattern R1 of the same rules). It stays an impact item with the type
+> `assisted` for now, because Monty has no agreed place for this figure in the Response class. Do not
+> add it to the other impact figures.
 
 Each field report yields one item per impact type that has at least one
 truthy (non-zero, non-empty) source field — a field report where all three

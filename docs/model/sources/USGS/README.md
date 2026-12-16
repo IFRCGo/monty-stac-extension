@@ -373,7 +373,7 @@ The [monty:exposure_detail](https://github.com/IFRCGo/monty-stac-extension#monty
 | ----- | ----- |
 | `category` | `people` |
 | `value` | country_exposures[].exposure[i], for the MMI level `mmi[i]` |
-| `unit` | `people` |
+| `unit` | `count` |
 | `estimate_type` | `modelled` |
 | `intensity_value` | The MMI level, from 4 to 10 |
 | `intensity_unit` | `mmi` |
