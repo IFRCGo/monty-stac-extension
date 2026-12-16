@@ -101,7 +101,7 @@ sources:
 
   emdat:
     extra_paths: [pystac_monty/validators/em_dat.py]
-    reviewed: b1b5cee59de0bf04fbe247e265ebad0becc109a0
+    reviewed: 751ae84871cd95024d6c6ffb25cf26b138faa643
     regenerate:
       batch: emdat
       # A custom request export of the EM-DAT site, with one record (2024-0796-ESP).
