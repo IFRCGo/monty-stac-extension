@@ -149,7 +149,9 @@ that puts a population dataset on a wind field gives an Exposure: its counting r
    an area larger than the area that the figure covers.
 6. **`estimate_type` says where the figure comes from.** An exposure figure is usually
    `modelled`: a model puts a population dataset on the hazard area.
-7. **Never add an Exposure figure to an Impact figure.** The two are in different collections
+7. **The unit of a count is `count`.** `category` says what is counted (`people`, `hospitals`), so the
+   unit does not repeat it.
+8. **Never add an Exposure figure to an Impact figure.** The two are in different collections
    (`<source>-exposure` and `<source>-impacts`) and in different objects
    (`monty:exposure_detail` and `monty:impact_detail`), so that a query does not mix them by
    accident. The JSON Schema rejects an item that has the two objects.

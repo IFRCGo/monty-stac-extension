@@ -405,6 +405,7 @@ The exposure class represents the people or assets that are inside the area of a
 - An exposure object **MUST** have a `related` link with `roles: ["hazard"]` to the Hazard item that it refers to. The JSON Schema enforces this rule.
 - An exposure object **MUST NOT** have the `impact` role or the `monty:impact_detail` field, and it is in a `<source>-exposure` collection. An item with a different role **MUST NOT** have the `monty:exposure_detail` field. The JSON Schema enforces the rules on the role and the two fields.
 - The `geometry` of an exposure object is the area that the figure covers. When the source does not give this area, and the transformer cannot compute it from the Hazard item, the `geometry` **MUST** be `null`. It **MUST NOT** be a point copied from the hazard, and it **MUST NOT** be an area larger than the area that the figure covers (for example a full country for a figure that covers a part of it). An item with a `null` geometry is not found by a spatial search: use the hazard link, `monty:country_codes` or `monty:corr_id`.
+- When the figure is a count of people or assets, its `unit` **MUST** be `count`. The `category` says what is counted.
 - The `datetime` of an exposure object is the time of the hazard situation that the figure describes.
 
 ### Response

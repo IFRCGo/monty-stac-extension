@@ -32,7 +32,7 @@
     "monty:exposure_detail": {
       "category": "people",
       "value": 61485,
-      "unit": "people",
+      "unit": "count",
       "estimate_type": "modelled",
       "intensity_value": 6,
       "intensity_unit": "mmi",
